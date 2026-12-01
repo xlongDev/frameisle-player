@@ -7,6 +7,7 @@
 #include <atomic>
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <mach/mach_time.h>
 #include <os/lock.h>
 #include <vector>
@@ -1118,6 +1119,162 @@ NSString *SPSubtitleInlineTagsToASS(NSString *s) {
     _mainOrigin = _pubOrigin;
     os_unfair_lock_unlock(&_pubLock);
     return tex;
+}
+
+@end
+
+namespace {
+
+struct SPCopiedBitmapRect {
+    int x = 0;
+    int y = 0;
+    int width = 0;
+    int height = 0;
+    std::vector<uint8_t> bgra;
+};
+
+struct SPBitmapSubtitleCue {
+    int64_t startUs = 0;
+    int64_t endUs = INT64_MAX;
+    std::vector<SPCopiedBitmapRect> rects;
+};
+
+static inline uint8_t SPPremultiply(uint8_t color, uint8_t alpha) {
+    return (uint8_t)((unsigned)color * alpha / 255u);
+}
+
+} // namespace
+
+@implementation SPBitmapSubtitleRenderer {
+    id<MTLDevice> _device;
+    id<MTLTexture> _texture;
+    int _texWidth;
+    int _texHeight;
+    int _frameWidth;
+    int _frameHeight;
+    std::vector<SPBitmapSubtitleCue> _cues;
+}
+
+- (instancetype)initWithDevice:(id<MTLDevice>)device {
+    self = [super init];
+    if (self) {
+        _device = device;
+        _texWidth = _texHeight = 0;
+        _frameWidth = _frameHeight = 0;
+    }
+    return self;
+}
+
+- (void)setFrameWithRects:(const SPBitmapSubtitleRect *)rects
+                    count:(NSInteger)count
+               frameWidth:(int)frameWidth
+              frameHeight:(int)frameHeight
+                    ptsUs:(int64_t)ptsUs
+                durationUs:(int64_t)durationUs {
+    @synchronized (self) {
+        _frameWidth = frameWidth > 0 ? frameWidth : 0;
+        _frameHeight = frameHeight > 0 ? frameHeight : 0;
+
+        SPBitmapSubtitleCue cue;
+        cue.startUs = ptsUs;
+        cue.endUs = durationUs > 0 ? ptsUs + durationUs : INT64_MAX;
+        if (cue.endUs <= cue.startUs) cue.endUs = INT64_MAX;
+
+        for (NSInteger i = 0; i < count; ++i) {
+            const SPBitmapSubtitleRect &src = rects[i];
+            if (src.width <= 0 || src.height <= 0 || !src.indices || !src.palette) continue;
+            const size_t pixels = (size_t)src.width * (size_t)src.height;
+            // ponytail: cap a single cue at 16 MP; larger pics can be added with
+            // downsampling if 4K bitmap subtitles show up in real media.
+            if (pixels > 16u * 1024u * 1024u) continue;
+
+            SPCopiedBitmapRect rect;
+            rect.x = src.x;
+            rect.y = src.y;
+            rect.width = src.width;
+            rect.height = src.height;
+            rect.bgra.resize(pixels * 4);
+            for (int y = 0; y < src.height; ++y) {
+                const uint8_t *row = src.indices + (size_t)y * (size_t)src.linesize;
+                uint8_t *dst = rect.bgra.data() + (size_t)y * (size_t)src.width * 4;
+                for (int x = 0; x < src.width; ++x) {
+                    const uint8_t *p = src.palette + (size_t)row[x] * 4;
+                    const uint8_t alpha = p[3];
+                    dst[0] = SPPremultiply(p[0], alpha); // B
+                    dst[1] = SPPremultiply(p[1], alpha); // G
+                    dst[2] = SPPremultiply(p[2], alpha); // R
+                    dst[3] = alpha;
+                    dst += 4;
+                }
+            }
+            cue.rects.push_back(std::move(rect));
+        }
+
+        // Demuxer reads ahead: keep every cue and let playback time pick the
+        // active one. A new cue supersedes the previous one at its start time.
+        if (!_cues.empty() && cue.startUs > _cues.back().startUs &&
+            _cues.back().endUs > cue.startUs) {
+            _cues.back().endUs = cue.startUs;
+        }
+        _cues.push_back(std::move(cue));
+        static const size_t kMaxCues = 64;
+        if (_cues.size() > kMaxCues) {
+            _cues.erase(_cues.begin(), _cues.end() - kMaxCues);
+        }
+    }
+}
+
+- (id<MTLTexture>)textureForTime:(int64_t)us {
+    @synchronized (self) {
+        const SPBitmapSubtitleCue *active = nullptr;
+        for (auto it = _cues.rbegin(); it != _cues.rend(); ++it) {
+            if (us >= it->startUs && us < it->endUs) { active = &*it; break; }
+        }
+        if (!active || active->rects.empty()) return nil;
+        const int w = _frameWidth > 0 ? _frameWidth : 1;
+        const int h = _frameHeight > 0 ? _frameHeight : 1;
+        if (!_texture || _texWidth != w || _texHeight != h) {
+            MTLTextureDescriptor *desc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatBGRA8Unorm
+                                                                                           width:w
+                                                                                          height:h
+                                                                                       mipmapped:NO];
+            _texture = [_device newTextureWithDescriptor:desc];
+            _texWidth = w;
+            _texHeight = h;
+        }
+        if (!_texture) return nil;
+
+        std::vector<uint8_t> clear((size_t)w * (size_t)h * 4, 0);
+        [_texture replaceRegion:MTLRegionMake2D(0, 0, w, h)
+                    mipmapLevel:0
+                      withBytes:clear.data()
+                    bytesPerRow:(NSUInteger)w * 4];
+
+        for (const SPCopiedBitmapRect &rect : active->rects) {
+            const int x0 = std::max(0, rect.x);
+            const int y0 = std::max(0, rect.y);
+            const int x1 = std::min(w, rect.x + rect.width);
+            const int y1 = std::min(h, rect.y + rect.height);
+            if (x1 <= x0 || y1 <= y0) continue;
+            const size_t offset = ((size_t)(y0 - rect.y) * (size_t)rect.width +
+                                   (size_t)(x0 - rect.x)) * 4;
+            [_texture replaceRegion:MTLRegionMake2D(x0, y0, x1 - x0, y1 - y0)
+                        mipmapLevel:0
+                          withBytes:rect.bgra.data() + offset
+                        bytesPerRow:(NSUInteger)rect.width * 4];
+        }
+        return _texture;
+    }
+}
+
+- (void)reset {
+    @synchronized (self) {
+        _cues.clear();
+    }
+}
+
+- (BOOL)hasSubtitles {
+    @synchronized (self) { return !_cues.empty(); }
 }
 
 @end

@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
+#include <stdint.h>
 
 @interface SPSubtitleRenderer : NSObject
 
@@ -32,3 +33,27 @@
 @end
 
 FOUNDATION_EXPORT NSString *SPSubtitleInlineTagsToASS(NSString *line);
+
+// One already-decoded palette bitmap. `palette` holds 256 BGRA entries.
+typedef struct {
+    int x;
+    int y;
+    int width;
+    int height;
+    int linesize;
+    const uint8_t *indices;
+    const uint8_t *palette;
+} SPBitmapSubtitleRect;
+
+@interface SPBitmapSubtitleRenderer : NSObject
+- (instancetype)initWithDevice:(id<MTLDevice>)device;
+- (void)setFrameWithRects:(const SPBitmapSubtitleRect *)rects
+                    count:(NSInteger)count
+               frameWidth:(int)frameWidth
+              frameHeight:(int)frameHeight
+                    ptsUs:(int64_t)ptsUs
+                durationUs:(int64_t)durationUs;
+- (id<MTLTexture>)textureForTime:(int64_t)us;
+- (void)reset;
+@property (nonatomic, readonly) BOOL hasSubtitles;
+@end

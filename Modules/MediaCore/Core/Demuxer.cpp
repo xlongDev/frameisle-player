@@ -2589,6 +2589,22 @@ static bool isTextSubtitleStream(const AVStream* s) {
     }
 }
 
+static bool isBitmapSubtitleStream(const AVStream* s) {
+    switch (s->codecpar->codec_id) {
+        case AV_CODEC_ID_HDMV_PGS_SUBTITLE:
+        case AV_CODEC_ID_DVD_SUBTITLE:
+        case AV_CODEC_ID_DVB_SUBTITLE:
+        case AV_CODEC_ID_XSUB:
+            return true;
+        default:
+            return false;
+    }
+}
+
+static bool isPlayableSubtitleStream(const AVStream* s) {
+    return isTextSubtitleStream(s) || isBitmapSubtitleStream(s);
+}
+
 void Demuxer::close() {
     dovi_.reset();
     if (openingSource_) openingSource_->openingViewActive.store(false, std::memory_order_release);
@@ -3337,7 +3353,7 @@ void Demuxer::selectStreams() {
             if (defAudio < 0 && isDefault) defAudio = (int)i;
             if (decAudio < 0 && decodable) decAudio = (int)i;
             if (defDecAudio < 0 && isDefault && decodable) defDecAudio = (int)i;
-        } else if (t == AVMEDIA_TYPE_SUBTITLE && isTextSubtitleStream(s)) {
+        } else if (t == AVMEDIA_TYPE_SUBTITLE && isPlayableSubtitleStream(s)) {
             if (subtitleStream_ < 0) subtitleStream_ = (int)i;
             if (defSub < 0 && isDefault) defSub = (int)i;
         }
@@ -3564,6 +3580,7 @@ void Demuxer::buildStreamInfo(AVStream* s) {
     }
     if (info.type == AVMEDIA_TYPE_SUBTITLE) {
         info.isTextSubtitle = isTextSubtitleStream(s);
+        info.isBitmapSubtitle = isBitmapSubtitleStream(s);
     }
     streams_.push_back(std::move(info));
 }

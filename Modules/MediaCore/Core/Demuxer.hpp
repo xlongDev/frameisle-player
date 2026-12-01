@@ -151,6 +151,7 @@ struct StreamInfo {
     std::string language;
     std::string title;
     bool isTextSubtitle = false;
+    bool isBitmapSubtitle = false;
 };
 
 class Demuxer {

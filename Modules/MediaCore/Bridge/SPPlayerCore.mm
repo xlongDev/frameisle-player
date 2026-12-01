@@ -38,6 +38,18 @@ static BOOL spPlanarOutputEnabled(void) {
 #include "SPGopReadback.hpp"
 #include <memory>
 
+static BOOL SPIsBitmapSubtitleCodec(enum AVCodecID codecId) {
+    switch (codecId) {
+        case AV_CODEC_ID_HDMV_PGS_SUBTITLE:
+        case AV_CODEC_ID_DVD_SUBTITLE:
+        case AV_CODEC_ID_DVB_SUBTITLE:
+        case AV_CODEC_ID_XSUB:
+            return YES;
+        default:
+            return NO;
+    }
+}
+
 @interface SPDamageSnapshot ()
 - (instancetype)initWithGeneration:(uint64_t)generation durationUs:(int64_t)durationUs
                     availableEndUs:(int64_t)availableEndUs main:(NSData *)main perTrack:(NSData *)perTrack
@@ -587,6 +599,11 @@ static bool spFlacNativeMd5Wanted(const AVCodecParameters *par, spresil::FlacStr
     int _subtitleStreamIndex;
     BOOL _subtitleActive;
     SPSubtitleRenderer *_subtitleRenderer;
+    SPBitmapSubtitleRenderer *_bitmapSubtitleRenderer;
+    AVCodecContext *_bitmapSubtitleCtx;
+    int _bitmapSubtitleWidth;
+    int _bitmapSubtitleHeight;
+    std::atomic<bool> _subtitleIsBitmap;
     BOOL _subtitleIsSRT;
     BOOL _subtitleIsMovText;
     BOOL _subtitleIsVTT;
@@ -616,7 +633,7 @@ static bool spFlacNativeMd5Wanted(const AVCodecParameters *par, spresil::FlacStr
     std::vector<uint8_t> _audioParFixBytes;
     std::atomic<bool> _audioParFixPending;
     std::map<int, AVRational> _audioTrackTimeBases;
-    struct SPSubTrackMeta { int codecId; AVRational tb; };
+    struct SPSubTrackMeta { int codecId; AVRational tb; AVCodecParameters *par; };
     std::map<int, SPSubTrackMeta> _subTrackMeta;
     NSMutableDictionary<NSNumber *, NSData *> *_subTrackPrivate;
 
@@ -1280,6 +1297,7 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
         _currentSubtitleTrackPub = -1;
         _subtitleScale = 1.0;
         _subtitleActive = NO;
+        _subtitleIsBitmap.store(false);
         _subtitleIsSRT = NO;
         _subtitleRefreshPending.store(false);
         _scrubHintUs.store(-1);
@@ -2627,13 +2645,47 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
     return YES;
 }
 
+- (void)resetBitmapSubtitleDecoder {
+    if (_bitmapSubtitleCtx) avcodec_free_context(&_bitmapSubtitleCtx);
+    _bitmapSubtitleWidth = 0;
+    _bitmapSubtitleHeight = 0;
+    [_bitmapSubtitleRenderer reset];
+    _subtitleIsBitmap.store(false);
+}
+
+- (BOOL)setupBitmapSubtitleWithParameters:(AVCodecParameters *)par {
+    if (!par) return NO;
+    [self resetBitmapSubtitleDecoder];
+    const AVCodec *codec = avcodec_find_decoder(par->codec_id);
+    if (!codec) return NO;
+    AVCodecContext *ctx = avcodec_alloc_context3(codec);
+    if (!ctx) return NO;
+    if (avcodec_parameters_to_context(ctx, par) < 0 ||
+        avcodec_open2(ctx, codec, NULL) < 0) {
+        avcodec_free_context(&ctx);
+        return NO;
+    }
+    _bitmapSubtitleCtx = ctx;
+    _bitmapSubtitleWidth = par->width > 0 ? par->width : 0;
+    _bitmapSubtitleHeight = par->height > 0 ? par->height : 0;
+    if (!_bitmapSubtitleRenderer) {
+        _bitmapSubtitleRenderer = [[SPBitmapSubtitleRenderer alloc]
+            initWithDevice:_renderer.device];
+    }
+    [_subtitleRenderer resetTrack];
+    _subtitleIsBitmap.store(true);
+    return YES;
+}
+
 - (void)prepareSubtitleWithContext:(AVFormatContext *)ctx {
+    [self resetBitmapSubtitleDecoder];
     _subtitleActive = NO;
     if (_subtitleStreamIndex >= 0) {
         AVCodecParameters *spar = ctx->streams[_subtitleStreamIndex]->codecpar;
-        _subtitleIsSRT = (spar->codec_id == AV_CODEC_ID_SUBRIP);
-        _subtitleIsMovText = (spar->codec_id == AV_CODEC_ID_MOV_TEXT);
-        _subtitleIsVTT = (spar->codec_id == AV_CODEC_ID_WEBVTT);
+        const BOOL bitmap = SPIsBitmapSubtitleCodec(spar->codec_id);
+        _subtitleIsSRT = !bitmap && (spar->codec_id == AV_CODEC_ID_SUBRIP);
+        _subtitleIsMovText = !bitmap && (spar->codec_id == AV_CODEC_ID_MOV_TEXT);
+        _subtitleIsVTT = !bitmap && (spar->codec_id == AV_CODEC_ID_WEBVTT);
         _subtitleTimeBase = ctx->streams[_subtitleStreamIndex]->time_base;
         _subReadOrder = 0;
 
@@ -2642,16 +2694,19 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
         _subCueCount = 0;
         _subCapExceeded = NO;
 
-        if ((spar->codec_id == AV_CODEC_ID_ASS || spar->codec_id == AV_CODEC_ID_SSA) &&
-            spar->extradata && spar->extradata_size > 0) {
+        if (bitmap) {
+            [self setupBitmapSubtitleWithParameters:spar];
+        } else if ((spar->codec_id == AV_CODEC_ID_ASS || spar->codec_id == AV_CODEC_ID_SSA) &&
+                   spar->extradata && spar->extradata_size > 0) {
             [_subtitleRenderer setCodecPrivate:[NSData dataWithBytes:spar->extradata
                                                               length:spar->extradata_size]];
         }
         _subtitleActive = YES;
         if (spDebug()) {
-            SPLOG(@"[Core] 字幕轨: %@", _subtitleIsSRT ? @"SRT"
+            SPLOG(@"[Core] 字幕轨: %@", bitmap ? @"位图字幕"
+                  : (_subtitleIsSRT ? @"SRT"
                   : (_subtitleIsMovText ? @"mov_text"
-                  : (_subtitleIsVTT ? @"WebVTT" : @"ASS(流式)")));
+                  : (_subtitleIsVTT ? @"WebVTT" : @"ASS(流式)"))));
         }
     } else if (spDebug()) {
         SPLOG(@"[Core] 字幕轨: 无");
@@ -3409,6 +3464,10 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
     clamped = [self resilientSnapSeekSeconds:clamped forward:forward];
     int64_t us = (int64_t)(clamped * 1e6);
 
+    // Bitmap cues are decoded ahead of playback; drop the queue on seek so
+    // stale/future cues cannot hide the ones around the new position.
+    if (_subtitleIsBitmap.load()) [_bitmapSubtitleRenderer reset];
+
     _seekReqWallUs.store(spNowUs());
     BOOL wasPaused = (_state == SPPlayerStatePaused);
     BOOL wasEnded = (_state == SPPlayerStateEnded);
@@ -4024,6 +4083,7 @@ static BOOL spThumbsEnabled(void) {
     }
     const int64_t loadGen = _subLoadGen.fetch_add(1) + 1;
 
+    [self resetBitmapSubtitleDecoder];
     [_subtitleRenderer invalidatePendingLoads];
 
     NSString *pathCopy = [path copy];
@@ -4723,6 +4783,7 @@ static constexpr double kSPResumeKeyframeMaxBackSec = 5.0;
         [_generator discardReturnedFrames];
         _subLoadGen.fetch_add(1);
         [_subtitleRenderer resetTrack];
+        [self resetBitmapSubtitleDecoder];
         if (releaseAudioScratch) {
             [_audioOutput stop]; // also cancel a not-yet-ready unit's start request
             [_audioOutput releaseSessionScratch];
@@ -4822,6 +4883,7 @@ static constexpr double kSPResumeKeyframeMaxBackSec = 5.0;
     _seekMailbox.invalidate();
     _subLoadGen.fetch_add(1);
     [_subtitleRenderer resetTrack];
+    [self resetBitmapSubtitleDecoder];
 
     _renderer.subtitleTexture = nil;
 
@@ -4892,8 +4954,9 @@ static NSString *spLangDisplayName(const std::string &lang) {
             }
             [alist addObject:@{@"index": @(si.index),
                                @"title": [parts componentsJoinedByString:@" · "]}];
-        } else if (si.type == AVMEDIA_TYPE_SUBTITLE && si.isTextSubtitle) {
-            _subTrackMeta[si.index] = { (int)s->codecpar->codec_id, s->time_base };
+        } else if (si.type == AVMEDIA_TYPE_SUBTITLE &&
+                   (si.isTextSubtitle || si.isBitmapSubtitle)) {
+            _subTrackMeta[si.index] = { (int)s->codecpar->codec_id, s->time_base, s->codecpar };
             if ((s->codecpar->codec_id == AV_CODEC_ID_ASS ||
                  s->codecpar->codec_id == AV_CODEC_ID_SSA) &&
                 s->codecpar->extradata && s->codecpar->extradata_size > 0) {
@@ -5333,8 +5396,10 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
 
 - (void)selectSubtitleTrackAtIndex:(NSInteger)streamIndex {
     if (!_running.load()) return;
+    if (streamIndex >= 0 && streamIndex == _currentSubtitleTrackPub && _subtitleActive) return;
     _subLoadGen.fetch_add(1);
     _generatedSubtitleActive.store(false);
+    [self resetBitmapSubtitleDecoder];
     if (streamIndex < 0) {
         {
             std::lock_guard<std::mutex> lk(_subSwitchMtx);
@@ -5350,21 +5415,27 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
     }
     auto it = _subTrackMeta.find((int)streamIndex);
     if (it == _subTrackMeta.end()) return;
-    if (streamIndex == _currentSubtitleTrackPub && _subtitleActive) return;
+    const int cid = it->second.codecId;
+    const BOOL bitmap = SPIsBitmapSubtitleCodec((enum AVCodecID)cid);
+    if (bitmap) {
+        if (![self setupBitmapSubtitleWithParameters:it->second.par]) return;
+    } else {
+        [_subtitleRenderer resetTrack];
+    }
     {
         std::lock_guard<std::mutex> lk(_subSwitchMtx);
         _subtitleActive = NO;
-        [_subtitleRenderer resetTrack];
         _renderer.subtitleTexture = nil;
 
-        NSData *priv = _subTrackPrivate[@(streamIndex)];
-        if (priv) [_subtitleRenderer setCodecPrivate:priv];
+        if (!bitmap) {
+            NSData *priv = _subTrackPrivate[@(streamIndex)];
+            if (priv) [_subtitleRenderer setCodecPrivate:priv];
+        }
         _subtitleStreamIndex = (int)streamIndex;
         _subtitleTimeBase = it->second.tb;
-        int cid = it->second.codecId;
-        _subtitleIsSRT = (cid == AV_CODEC_ID_SUBRIP);
-        _subtitleIsMovText = (cid == AV_CODEC_ID_MOV_TEXT);
-        _subtitleIsVTT = (cid == AV_CODEC_ID_WEBVTT);
+        _subtitleIsSRT = !bitmap && (cid == AV_CODEC_ID_SUBRIP);
+        _subtitleIsMovText = !bitmap && (cid == AV_CODEC_ID_MOV_TEXT);
+        _subtitleIsVTT = !bitmap && (cid == AV_CODEC_ID_WEBVTT);
         _subReadOrder = 0;
         std::unordered_set<uint64_t>().swap(_subSeenEvents);
         _subCueBytes = 0;
@@ -5374,7 +5445,8 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
         _subtitleActive = YES;
     }
     _streamDiscardDirty.store(true);
-    if (spDebug()) SPLOG(@"[Track] 字幕轨切换 → 流#%ld", (long)streamIndex);
+    if (spDebug()) SPLOG(@"[Track] 字幕轨切换 → 流#%ld%@", (long)streamIndex,
+                         bitmap ? @"（位图）" : @"");
 
     if (_state != SPPlayerStateEnded) [self seekTo:_position precise:YES];
 }
@@ -5392,6 +5464,7 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
 
 - (void)beginGeneratedSubtitleTrackWithHeader:(NSString *)assHeader {
     if (!_running.load() || !_subtitleRenderer) return;
+    [self resetBitmapSubtitleDecoder];
     _subLoadGen.fetch_add(1);
     {
         std::lock_guard<std::mutex> lk(_subSwitchMtx);
@@ -5488,9 +5561,70 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
 
 #pragma mark - Subtitles
 
+- (void)decodeBitmapSubtitlePacket:(AVPacket *)pkt {
+    if (!_bitmapSubtitleCtx || !_bitmapSubtitleRenderer) return;
+    AVSubtitle sub = {};
+    int got = 0;
+    if (avcodec_decode_subtitle2(_bitmapSubtitleCtx, &sub, &got, pkt) < 0 || !got) {
+        if (got) avsubtitle_free(&sub);
+        return;
+    }
+
+    const int64_t baseUs = pkt->pts == AV_NOPTS_VALUE
+        ? (int64_t)(_position * 1000000.0)
+        : av_rescale_q(pkt->pts, _subtitleTimeBase, AV_TIME_BASE_Q);
+    const int64_t startUs = baseUs + (int64_t)sub.start_display_time * 1000;
+    int64_t durationUs = 0;
+    if (sub.end_display_time > sub.start_display_time) {
+        durationUs = (int64_t)(sub.end_display_time - sub.start_display_time) * 1000;
+    } else if (pkt->duration > 0) {
+        durationUs = av_rescale_q(pkt->duration, _subtitleTimeBase, AV_TIME_BASE_Q);
+    }
+
+    std::vector<SPBitmapSubtitleRect> rects;
+    int right = 0, bottom = 0;
+    for (unsigned i = 0; i < sub.num_rects; ++i) {
+        AVSubtitleRect *r = sub.rects[i];
+        if (!r || r->type != SUBTITLE_BITMAP) continue;
+        SPBitmapSubtitleRect br = {};
+        br.x = r->x;
+        br.y = r->y;
+        br.width = r->w;
+        br.height = r->h;
+        br.linesize = r->linesize[0];
+        br.indices = r->data[0];
+        br.palette = r->data[1];
+        rects.push_back(br);
+        right = std::max(right, r->x + r->w);
+        bottom = std::max(bottom, r->y + r->h);
+    }
+    const int frameWidth = _bitmapSubtitleWidth > 0 ? _bitmapSubtitleWidth
+                           : (_videoWidth > 0 ? _videoWidth : right);
+    const int frameHeight = _bitmapSubtitleHeight > 0 ? _bitmapSubtitleHeight
+                            : (_videoHeight > 0 ? _videoHeight : bottom);
+    [_bitmapSubtitleRenderer setFrameWithRects:rects.data()
+                                        count:(NSInteger)rects.size()
+                                   frameWidth:frameWidth
+                                  frameHeight:frameHeight
+                                        ptsUs:startUs
+                                    durationUs:durationUs];
+    avsubtitle_free(&sub);
+
+    if (!_subtitleRefreshPending.exchange(true)) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            self->_subtitleRefreshPending.store(false);
+            [self refreshSubtitleDisplay];
+        });
+    }
+}
+
 - (void)decodeSubtitlePacket:(AVPacket *)pkt {
     if (pkt->size <= 0) return;
     if (_subCapExceeded) return;
+    if (_subtitleIsBitmap.load()) {
+        [self decodeBitmapSubtitlePacket:pkt];
+        return;
+    }
     const uint8_t *data = pkt->data;
     NSUInteger len = (NSUInteger)pkt->size;
     if (_subtitleIsMovText) {
@@ -7942,6 +8076,26 @@ static void spApplyDecodeQoS() {
 #pragma mark - Seek-frame delivery
 
 - (void)updateSubtitleTextureForTime:(int64_t)ptsUs {
+    if (_subtitleIsBitmap.load()) {
+        if (!_bitmapSubtitleRenderer) return;
+        if (_lastViewportPx.width <= 0 || _lastViewportPx.height <= 0) {
+            CGSize px = [self currentViewportPx];
+            if (px.width <= 0 || px.height <= 0) return;
+            _lastViewportPx = px;
+        }
+        id<MTLTexture> subTex = [_bitmapSubtitleRenderer textureForTime:ptsUs];
+        if (subTex) {
+            _renderer.subtitleTexture = subTex;
+            // Bitmap cue coordinates are native frame pixels; stretching the
+            // full-frame texture to the viewport keeps them aligned.
+            _renderer.subtitleRect = CGRectMake(0, 0,
+                                                _lastViewportPx.width,
+                                                _lastViewportPx.height);
+        } else if (_renderer.subtitleTexture) {
+            _renderer.subtitleTexture = nil;
+        }
+        return;
+    }
     if (!_subtitleRenderer || !_subtitleRenderer.hasSubtitles) return;
 
     if (_lastViewportPx.width <= 0 || _lastViewportPx.height <= 0) {
