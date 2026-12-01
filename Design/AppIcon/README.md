@@ -6,6 +6,11 @@ target.
 
 ## Files
 
+- `render_icon.py` is the deterministic source of the artwork: a bold white
+  film frame on a bright indigo field, with a warm play key. The background is
+  full-bleed so the icon reads at the same visual size as system icons on a
+  dark Dock. It renders the 1024 px master and the three Apple Icon Composer
+  layers from the same geometry.
 - `Frameisle.icon` is the editable Apple Icon Composer document. Its three
   active layers preserve the approved artwork's geometry, colors, gradients,
   and optical vertical alignment. The discarded blueprint experiment is not
@@ -32,6 +37,7 @@ From the directory containing this README:
 
 ```sh
 python3 -m pip install -r requirements.txt
+python3 render_icon.py
 python3 export_static_appicon.py
 python3 export_static_appicon.py --check
 python3 check_appicon.py
@@ -45,9 +51,10 @@ python3 Design/AppIcon/export_static_appicon.py \
   --output Apps/Mac/Resources/Assets.xcassets/AppIcon.appiconset
 ```
 
-Run `prepare_icon_composer_layers.py` only when the flattened master changes and
-the Icon Composer layers must be reconstructed. Normal visual edits should be
-made directly in `Frameisle.icon`.
+Edit `render_icon.py` to change the artwork, then rerun it to refresh both the
+master and the Icon Composer layers. `prepare_icon_composer_layers.py` only
+applies to the older flattened artwork and must not be used for the current
+design.
 
 Keep the editable source, static exports, and `export-manifest.json` together
 when updating the icon. The Mac target consumes its asset catalog under

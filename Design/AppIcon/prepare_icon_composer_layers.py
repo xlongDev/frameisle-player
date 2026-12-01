@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Prepare source-matched Frameisle layers for the editable Icon Composer file.
+"""Legacy layer reconstruction for the previous flattened Frameisle artwork.
 
-The source logo is a flattened RGB PNG. This script preserves every visible
-background pixel outside the cyan mark, smoothly inpaints only the background
-hidden by the mark, and separates the three connected mark components.
+The current artwork keeps its editable layers alongside the master; run
+`render_icon.py` instead. This script remains for historical reproducibility
+and does not accept the current film-frame icon as input.
 """
 
 from __future__ import annotations

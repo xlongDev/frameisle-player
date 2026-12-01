@@ -1,13 +1,13 @@
 {
   "fill": {
-    "solid": "display-p3:0.00392,0.01176,0.10588,1.00000"
+    "solid": "display-p3:0.60000,0.66667,1.00000,1.00000"
   },
   "groups": [
     {
       "layers": [
         {
           "image-name": "03-RearRibbons.png",
-          "name": "Rear Ribbons"
+          "name": "Film Frame"
         },
         {
           "image-name": "04-PlayTriangle.png",
@@ -16,10 +16,10 @@
         {
           "glass": false,
           "image-name": "01-Background.png",
-          "name": "Depth Background"
+          "name": "Indigo Background"
         }
       ],
-      "name": "Frameisle Optical Stack",
+      "name": "Frameisle Frame Stack",
       "shadow": {
         "kind": "none",
         "opacity": 0.5

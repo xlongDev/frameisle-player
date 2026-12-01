@@ -66,7 +66,10 @@ final class WelcomeView: NSView {
     private let openButton = WelcomeOpenButton()
 
     private func buildLeftContent() {
-        iconView.image = NSApp.applicationIconImage
+        // Use the icon from the current bundle rather than a possibly stale
+        // NSApp.applicationIconImage after a binary is replaced in place.
+        iconView.image = Bundle.main.url(forResource: "AppIcon", withExtension: "icns")
+            .flatMap { NSImage(contentsOf: $0) } ?? NSApp.applicationIconImage
         iconView.imageScaling = .scaleProportionallyUpOrDown
         iconView.wantsLayer = true
         iconView.layer?.shadowColor = NSColor.black.cgColor

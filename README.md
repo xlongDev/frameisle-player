@@ -1,76 +1,100 @@
-<img src="Design/AppIcon/AppIcon.appiconset/AppIcon-128.png" width="96" height="96" alt="Frameisle Player app icon">
+<div align="right">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</div>
 
-# Frameisle Player
+<p align="center">
+  <img src="Design/AppIcon/AppIcon.appiconset/AppIcon-128.png" width="96" height="96" alt="Frameisle app icon">
+</p>
 
-Frameisle Player is a lightweight, native video player built for modern macOS and Apple silicon.
+<h1 align="center">Frameisle Player</h1>
 
-Get smoother motion with frame interpolation, generate and translate subtitles on your Mac,
-and keep watching the playable parts of damaged or unfinished files.
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-14%2B-blue" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/Apple%20silicon-arm64-blue" alt="Apple silicon only">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
+</p>
 
-Designed from the ground up for fast, responsive, and efficient playback.
+<p align="center">
+  A native macOS player for smooth motion, local subtitles, and files that other players give up on.
+</p>
 
-[**Download for macOS**](https://frameisle.example/download) ·
-[Website](https://frameisle.example) ·
-[Release history](https://frameisle.example/releases) ·
-[Build from source](#build-from-source)
+[Releases](https://github.com/xlongDev/frameisle-player/releases) ·
+[Build from source](#build-from-source) ·
+[Repository layout](REPOSITORY_LAYOUT.md) ·
+[Privacy](PRIVACY.md)
 
-Apple silicon · macOS 14 or later · Open source
+## Overview
 
-Download the DMG, open it, and drag **Frameisle** to **Applications**. The official
-download is Developer ID signed, notarized, and stapled; no extra codec packs
-or Homebrew installation are needed to use it.
+Frameisle Player is a lightweight, native video player for modern macOS and
+Apple silicon. It combines a self-contained FFmpeg playback core with Metal
+rendering and Mac system services for subtitles, HDR, and frame interpolation.
 
-## More than playback
+Frameisle is a derivative of the MIT-licensed
+[Khua Player](https://github.com/nake13/khuaplayer) project and keeps the
+upstream attribution. The bundled app is named `Frameisle`, and the About panel
+shows `Frameisle Player`.
 
-- **Smoother motion with Motion+.** Adaptive frame interpolation makes movement
-  smoother. Hold **C** to compare the original and enhanced video side by side.
-- **Subtitles, made on your Mac.** Generate subtitles from video audio, translate
-  generated or existing text subtitles, and save the results as SRT. Processing
-  stays on your Mac. Requires macOS 26; macOS may download a language model first.
-- **Playback for imperfect files.** Frameisle attempts to recover playable content
-  from damaged or partially downloaded files, marks problem areas on the
-  timeline, and leaves the original file unchanged. Recovery is best-effort;
-  not every damaged or incomplete file can be played.
-- **More from your display.** Watch HDR video, use tone mapping on SDR displays,
-  or give everyday SDR video extra brightness with Brightness+ on compatible displays.
-- **A timeline drawn from your video.** Particle Star Trail takes its colors
-  from the video itself. Liquid and Classic styles are also available.
-- **Preview right in Finder.** Select a supported video and press **Space** for
-  Quick Look playback, including MKV. Set Frameisle as the default player by file format.
+> [!NOTE]
+> Apple silicon is required. Intel Macs are not supported, and iPhone/iPad
+> support is planned but not yet shipped.
 
-Motion+ requires macOS 26 and a supported Mac. See [Requirements](#requirements)
-for feature availability.
+## Highlights
 
-## Everyday essentials
+### Playback
 
-- **Broad format support:** MKV, MP4, MOV, WebM, AVI, MPEG-TS, FLV, WMV, and common
-  audio formats, with hardware decoding where supported and a bundled fallback.
-- **Subtitles that travel with your video:** embedded and external text subtitles,
-  including subtitle files in the same folder. Frameisle does not search for or download subtitles.
-- **Natural-sounding speed control:** hold Space for Turbo playback, then release
-  to return to normal speed. Voices keep their pitch.
-- **Native multichannel audio:** 5.1 and 7.1 output on supported audio devices.
-- **A familiar Mac experience:** playback resume, frame stepping, screenshots,
-  multiple playback windows, and an interface available in 17 languages.
-- **Private by design:** no account, ads, or playback analytics. Your media and
-  playback history stay on your Mac. See the [privacy policy](PRIVACY.md).
+- Broad format support: MKV, MP4, MOV, WebM, AVI, MPEG-TS, FLV, WMV, common
+  audio formats, and additional raw and professional video formats.
+- Hardware decoding where available, with a bundled software fallback that
+  removes the need for external codec packs.
+- Best-effort playback recovery for damaged or partially downloaded MKV, MP4,
+  and MPEG-TS files, with problem areas marked on the timeline. The original
+  file is never modified.
+- Resume positions, frame stepping, screenshots, independent playback windows,
+  and per-format default-player setup.
+
+### Subtitles
+
+- Switch embedded subtitle tracks from **Subtitle → Subtitle Tracks**, including
+  text subtitles and bitmap formats (PGS, DVD, DVB, and XSUB).
+- Discover external subtitle files next to the video and rank them by language.
+- Generate subtitles from local audio and translate generated or existing text
+  subtitles on device with macOS 26 or later. Results can be saved as SRT.
+- No subtitle search or download service is built in.
+
+> [!NOTE]
+> Subtitle generation and translation use Apple's on-device speech and
+> translation services. macOS may download a language model on first use.
+
+### Motion and display
+
+- Motion+ adaptive frame interpolation on supported Macs. Hold **C** to compare
+  the enhanced video with the original.
+- Hold **Space** for Turbo playback with pitch-preserving audio, then release
+  to return to normal speed.
+- HDR playback, tone mapping on SDR displays, and Brightness+ on compatible
+  displays.
+- Particle Star Trail, Liquid, and Classic timeline styles.
+
+### Mac integration
+
+- Preview supported videos directly in Finder with **Space**, including MKV.
+- Native 5.1 and 7.1 multichannel audio output on supported devices.
+- An interface available in 17 languages.
+- No account, ads, or playback analytics. Media and playback history stay on
+  the Mac.
 
 ## Requirements
 
-| Feature | Requirements |
-|---|---|
+| Feature | Requirement |
+| --- | --- |
 | Basic playback and Quick Look | Apple silicon Mac running macOS 14 or later |
 | Motion+ frame interpolation | macOS 26 and a Mac supporting system frame-rate conversion |
-| Subtitle generation and translation | macOS 26; language availability depends on macOS, which may download language models on first use |
-| Brightness+ | A compatible display with available extended brightness headroom |
-
-Intel Macs are not supported. iPhone and iPad support is planned, but only the
-Mac app is currently available.
+| Subtitle generation and translation | macOS 26; language availability depends on macOS and may require a one-time system language-model download |
+| Brightness+ | Compatible display with extended brightness headroom |
+| Build from source | Xcode with the macOS 26.4 SDK or later, Homebrew, and Apple silicon |
 
 ## Build from source
-
-Building requires an Apple silicon Mac and Xcode with the macOS 26.4 SDK or later.
-You do not need the build tools to use the [official download](https://frameisle.example/download).
 
 Install the build tools once:
 
@@ -78,76 +102,92 @@ Install the build tools once:
 brew install xcodegen meson ninja cmake pkg-config
 ```
 
-Build the application:
+If `xcrun metal` is unavailable, install Xcode's Metal toolchain:
+
+```bash
+xcodebuild -downloadComponent MetalToolchain
+```
+
+Then build from the repository root:
 
 ```bash
 ./Apps/Mac/Scripts/build.sh          # Debug
 ./Apps/Mac/Scripts/build.sh Release  # optimized local build
 ```
 
-Run these commands from the repository root. `Scripts/build.sh` remains a
-compatibility entry point with the same arguments and environment settings.
-The Mac project definition is [`Apps/Mac/project.yml`](Apps/Mac/project.yml);
-the build generates `Apps/Mac/Frameisle.xcodeproj`. Edit the definition, not
-the generated Xcode project.
+> [!IMPORTANT]
+> Edit [`Apps/Mac/project.yml`](Apps/Mac/project.yml), not the generated
+> `Apps/Mac/Frameisle.xcodeproj`. The root `Scripts/build.sh` remains a
+> compatibility entry point with the same arguments and environment settings.
 
-The first build downloads checksum-pinned dependency source archives, builds
-them with the macOS SDK toolchain, generates the Xcode project, packages the
-runtime libraries, signs the app ad hoc, and verifies its Mach-O dependency
-closure. Subsequent builds reuse validated dependency stamps.
+The first build downloads checksum-pinned dependency sources, builds them with
+the macOS SDK toolchain, generates the Xcode project, packages the runtime
+libraries, signs the app ad hoc, and verifies its Mach-O dependency closure.
+Subsequent builds reuse validated dependency stamps.
 
-Run the app, optionally opening a local media file through the macOS document
-open event:
+Run the app, optionally opening a local media file through a macOS document-open
+event:
 
 ```bash
 ./Scripts/run.sh
 ./Scripts/run.sh /path/to/video.mkv
 ```
 
-The generated app is located at
-`.build/Build/Products/<configuration>/Frameisle.app`. Release builds also deploy
-the verified app to `Frameisle.app` at the repository root; Debug builds leave that
-copy unchanged. Both locations are ignored by Git. Local Release builds are
-still ad-hoc signed, not distribution-ready artifacts.
+Build products are written to
+`.build/Build/Products/<configuration>/Frameisle.app`. Release builds also
+deploy the verified app to `Frameisle.app` at the repository root; Debug builds
+leave that copy unchanged. Both locations are ignored by Git. Local Release
+builds are ad-hoc signed and are not distribution-ready artifacts.
 
-## Repository scope
+Before opening a pull request:
 
-This repository contains the shipping application source and the reproducible
-build and packaging recipes. Large media fixtures, benchmark suites, internal
-experiments, generated Xcode projects, dependency build trees, and caches are
-intentionally excluded.
+```bash
+./Scripts/check_public_repo.sh
+python3 Scripts/l10n.py check --full
+```
 
-Editable Icon Composer source and the deterministic static AppIcon export live
-in [`Design/AppIcon`](Design/AppIcon).
+## Project structure
 
-The directory layout separates the Mac product, reusable-source candidates,
-and platform implementations. See [REPOSITORY_LAYOUT.md](REPOSITORY_LAYOUT.md)
-for ownership and build entry points. iPhone and iPad support is planned;
-only the Mac product currently builds, and no mobile app target is included.
+```text
+Apps/Mac/                 App target, AppKit UI, Quick Look extension, resources
+Modules/MediaCore/        Demuxer, codecs, subtitle rendering, Metal playback
+Modules/Captions/         Caption models, scheduling, speech, and translation
+Modules/VideoEnhancement/ Motion+ planning and lazy Metal kernels
+Platform/macOS/           Mac audio and rendering implementations
+Scripts/                  Dependency recipes, build and verification tools
+Design/AppIcon/           Editable icon source and static app exports
+```
+
+The repository contains the shipping application source and the reproducible
+build and packaging recipes. Large media fixtures, benchmark suites, generated
+Xcode projects, dependency build trees, and caches are intentionally excluded.
+See [REPOSITORY_LAYOUT.md](REPOSITORY_LAYOUT.md) for source ownership and build
+entry points.
 
 ## Distribution
 
-Local builds use ad-hoc signing. Developer ID releases and App Store archives
-use separate, fail-closed signing configurations; see
-[RELEASING.md](RELEASING.md). Release identity, version, bundle identifier, and
-Apple Developer Team values must be supplied explicitly by the distributor.
-The primary direct download is a signed, notarized, and stapled DMG with an
-Applications shortcut. Generated apps, DMGs, ZIPs, archives, and symbols stay
-outside Git history and are published through the release host.
+Local `Debug` and `Release` builds are ad-hoc signed. The scripts in `Scripts/`
+separately produce Developer ID, notarized DMGs and App Store archives; release
+identity, version, build number, and Apple Developer Team values must be
+supplied explicitly. Release apps, DMGs, ZIPs, archives, and symbols stay out of
+Git history. See [RELEASING.md](RELEASING.md) for the full workflows.
 
-Direct-distribution builds contain configuration-gated Sparkle support. Without
-both `FRAMEISLE_SPARKLE_FEED_URL` and `FRAMEISLE_SPARKLE_PUBLIC_ED_KEY`, the updater does
-not load, create a menu item, or make a network request. App Store builds omit
-Sparkle and its configuration entirely. Configured direct builds check
-automatically by default and expose an App-menu toggle to disable that behavior.
+The repository keeps the original `app.khuaplayer.*` identifier family so
+existing preferences and Quick Look registrations remain compatible. Sparkle is
+compiled only into direct-distribution builds and stays inactive unless both
+`FRAMEISLE_SPARKLE_FEED_URL` and `FRAMEISLE_SPARKLE_PUBLIC_ED_KEY` are supplied;
+App Store builds exclude it entirely.
 
-## Privacy and licensing
+> [!NOTE]
+> A packaged release carries its own playback runtime. Homebrew and codec packs
+> are only needed when building from source.
 
-The application does not collect or transmit playback data. See
-[PRIVACY.md](PRIVACY.md) for the current behavior.
+## Further reading
 
-Frameisle's own source code is available under the [MIT License](LICENSE).
-Third-party components retain their own licenses; see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and
-[`ThirdParty/Licenses`](ThirdParty/Licenses). Distributors are responsible for
-satisfying all third-party license obligations.
+- [Repository layout](REPOSITORY_LAYOUT.md) — source ownership and build entry points
+- [Releasing](RELEASING.md) — signing, notarization, App Store, and update channels
+- [Privacy policy](PRIVACY.md) — what the app does and does not collect
+- [Third-party notices](THIRD_PARTY_NOTICES.md) — bundled dependencies and license texts
+- [Contributing](CONTRIBUTING.md) — repository conventions and verification commands
+- [Changelog](CHANGELOG.md) — public release history
+- [Security policy](SECURITY.md) — reporting security issues

@@ -61,7 +61,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         // The full product name can differ from the short Dock and Finder name.
         let productName = Bundle.main.object(forInfoDictionaryKey: "SPProductName") as? String
             ?? L("app.displayName")
-        NSApp.orderFrontStandardAboutPanel(options: [.applicationName: productName])
+        var options: [NSApplication.AboutPanelOptionKey: Any] = [.applicationName: productName]
+        // Read the icon from the current bundle instead of relying on a cached
+        // NSApp.applicationIconImage, which can survive a replaced binary.
+        if let iconURL = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
+           let icon = NSImage(contentsOf: iconURL) {
+            options[.applicationIcon] = icon
+        }
+        NSApp.orderFrontStandardAboutPanel(options: options)
     }
 
     @MainActor @objc func openDocumentAction(_ sender: Any?) {

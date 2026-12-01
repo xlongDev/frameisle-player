@@ -119,16 +119,33 @@ ENGLISH_FILES=(
   Scripts/patches/README.md
   ThirdParty/README.md
 )
+
+TRANSLATED_FILES=(
+  README.zh-CN.md
+)
+for path in "${TRANSLATED_FILES[@]}"; do
+  [ -f "$path" ] || {
+    echo "error: required translated document is missing: $path" >&2
+    exit 1
+  }
+done
+
+non_english_lines() {
+  LC_ALL=en_US.UTF-8 grep -n '[一-龥]' "$1" 2>/dev/null |
+    grep -v 'CFBundleDisplayName' 2>/dev/null |
+    grep -v 'README.zh-CN.md' 2>/dev/null || true
+}
+
 for path in "${ENGLISH_FILES[@]}"; do
   [ -f "$path" ] || {
     echo "error: required public file is missing: $path" >&2
     exit 1
   }
-  # Localized CFBundleDisplayName values are intentional; other public build
-  # output and documentation stay English.
-  if LC_ALL=en_US.UTF-8 grep -n '[一-龥]' "$path" | grep -v 'CFBundleDisplayName' >/dev/null 2>&1; then
+  # Localized CFBundleDisplayName values and the README language switcher are
+  # intentional; other public build output and documentation stay English.
+  if [ -n "$(non_english_lines "$path")" ]; then
     echo "error: non-English public documentation or build output: $path" >&2
-    LC_ALL=en_US.UTF-8 grep -n '[一-龥]' "$path" | grep -v 'CFBundleDisplayName' >&2 || true
+    non_english_lines "$path" >&2
     exit 1
   fi
 done

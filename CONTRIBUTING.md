@@ -17,6 +17,8 @@ Thank you for helping improve Frameisle.
 - Add user-facing strings to `Apps/Mac/Resources/Localizable.xcstrings`.
   English is the source language; merged shipping changes must keep all
   supported locales complete and preserve every format placeholder.
+- `README.md` is the canonical English README. `README.zh-CN.md` is its
+  Simplified Chinese mirror; keep headings, links, and feature claims in sync.
 
 Use the localization workflow before opening a pull request:
 
