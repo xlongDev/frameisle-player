@@ -17,6 +17,23 @@ The local `Debug`/`Release` lane is intentionally unsandboxed and uses
 lane never invokes that bundler: Xcode embeds and signs every component and
 applies `Apps/Mac/Frameisle.entitlements` during the archive build.
 
+## Unsigned public beta
+
+Until a Developer ID and a custom domain are available, public builds are
+ad-hoc signed and distributed through GitHub Releases. Build and package them
+with:
+
+```sh
+./Apps/Mac/Scripts/build.sh Release
+Scripts/package_unsigned_release.sh
+```
+
+The script verifies the bundle identifier and version, then writes an unsigned
+DMG, ZIP, their SHA-256 files, and `release-info.json` under
+`.build/Unsigned/<version>-<build>/`. Release notes must say the build is not
+notarized and that macOS requires right-click → Open on first launch. Sparkle
+is inactive in these builds; updates are manual from GitHub Releases.
+
 CI also runs `Scripts/smoke_app_store_unsigned.sh`. It archives the exact
 `AppStore` configuration, including the `SP_APP_STORE` compilation condition,
 with Xcode's signing phases fully disabled. The script checks the packaged app,

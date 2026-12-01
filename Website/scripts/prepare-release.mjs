@@ -33,7 +33,7 @@ const build = Number(info.CFBundleVersion);
 if (!/^\d+\.\d+\.\d+$/.test(version) || !Number.isSafeInteger(build) || build <= 0) {
   throw new Error("Invalid app version/build");
 }
-if (info.CFBundleIdentifier !== "app.khuaplayer.KhuaPlayer") throw new Error("Unexpected app bundle identifier");
+if (info.CFBundleIdentifier !== "io.github.xlongdev.frameisle") throw new Error("Unexpected app bundle identifier");
 const configured = info.SUFeedURL === config.feedUrl && info.SUPublicEDKey === config.publicKey
   && info.SURequireSignedFeed === true && info.SUVerifyUpdateBeforeExtraction === true;
 if (!configured && (!values.legacy || info.SUFeedURL || info.SUPublicEDKey)) {

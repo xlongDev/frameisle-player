@@ -1,5 +1,10 @@
 export const CATALOG_KEY = "channels/stable.json";
 export const DOWNLOAD_ORIGIN = "https://downloads.frameisle.example";
+// Public beta builds are hosted on GitHub Releases until there is a custom
+// download domain and a Developer ID. The Worker still serves signed feeds
+// from DOWNLOAD_ORIGIN; only catalog parsing needs to accept both origins.
+export const GITHUB_RELEASES_ORIGIN =
+  "https://github.com/xlongDev/frameisle-player/releases/download";
 
 export type Release = {
   version: string;
@@ -48,6 +53,15 @@ function positiveInteger(value: unknown): number {
   return value;
 }
 
+function parseSignature(value: unknown): string {
+  const signature = string(value);
+  // Unsigned beta builds are published without a Sparkle feed. The marker is
+  // only accepted on releases that also disable automatic updates.
+  if (signature === "unsigned") return signature;
+  if (!/^[A-Za-z0-9+/]{86}==$/.test(signature)) throw new Error("Invalid update signature");
+  return signature;
+}
+
 function notes(value: unknown): string[] {
   if (!Array.isArray(value) || value.length === 0 || value.length > 30) {
     throw new Error("Release notes are required");
@@ -66,11 +80,16 @@ export function parseRelease(value: unknown): Release {
   const build = positiveInteger(r.build);
   const sha256 = string(r.sha256, /^[a-f0-9]{64}$/);
   const url = string(r.url);
-  if (url !== `${DOWNLOAD_ORIGIN}/${artifactKey({ version, build, sha256 })}`) {
+  const immutableUrl = `${DOWNLOAD_ORIGIN}/${artifactKey({ version, build, sha256 })}`;
+  const githubReleaseUrl = url.startsWith(`${GITHUB_RELEASES_ORIGIN}/`);
+  if (url !== immutableUrl && !githubReleaseUrl) {
     throw new Error("Download URL must match the immutable Frameisle artifact path");
   }
   if (r.architecture !== "arm64" || typeof r.automaticUpdates !== "boolean") {
     throw new Error("Unsupported release configuration");
+  }
+  if (r.signature === "unsigned" && r.automaticUpdates) {
+    throw new Error("Unsigned builds cannot enable automatic updates");
   }
   const releasedAt = string(r.releasedAt);
   if (!Number.isFinite(Date.parse(releasedAt))) throw new Error("Invalid release date");
@@ -79,7 +98,7 @@ export function parseRelease(value: unknown): Release {
     minimumSystemVersion: string(r.minimumSystemVersion, /^\d+(\.\d+){0,2}$/),
     architecture: r.architecture,
     sizeBytes: positiveInteger(r.sizeBytes),
-    signature: string(r.signature, /^[A-Za-z0-9+/]{86}==$/),
+    signature: parseSignature(r.signature),
     automaticUpdates: r.automaticUpdates,
     notes: { en: notes(n.en), zh: notes(n.zh) },
   };

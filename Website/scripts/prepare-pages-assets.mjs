@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { copyFile, mkdir, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdir, writeFile } from "node:fs/promises";
 
 // GitHub Pages only serves static files. The Cloudflare Worker endpoints are
 // intentionally omitted: Sparkle stays disabled until there is a signing key,
@@ -17,6 +17,19 @@ await copyFile(new URL("index.html", out), new URL("releases/index.html", out));
 
 await mkdir(new URL("download/", out), { recursive: true });
 await writeFile(new URL(".nojekyll", out), "");
+
+// A published beta supplies a static catalog so the release page has real
+// version information. Before the first release the endpoint stays absent and
+// the page shows its localized "no public release yet" state.
+const catalogSource = new URL("../release-catalog.json", import.meta.url);
+try {
+  await access(catalogSource);
+  await mkdir(new URL("api/", out), { recursive: true });
+  await copyFile(catalogSource, new URL("api/releases.json", out));
+  console.log("Included static release catalog");
+} catch {
+  console.log("No release catalog yet; /api/releases.json will be unavailable");
+}
 await writeFile(new URL("download/index.html", out), `<!doctype html>
 <html lang="en">
   <head>

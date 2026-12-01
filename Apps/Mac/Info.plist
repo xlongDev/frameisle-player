@@ -271,7 +271,7 @@
 			<key>UTTypeDescription</key>
 			<string>AV1 Elementary Video</string>
 			<key>UTTypeIdentifier</key>
-			<string>app.khuaplayer.av1-video</string>
+			<string>io.github.xlongdev.frameisle.av1-video</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -289,7 +289,7 @@
 			<key>UTTypeDescription</key>
 			<string>VVC Elementary Video</string>
 			<key>UTTypeIdentifier</key>
-			<string>app.khuaplayer.vvc-video</string>
+			<string>io.github.xlongdev.frameisle.vvc-video</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -307,7 +307,7 @@
 			<key>UTTypeDescription</key>
 			<string>CAVS Elementary Video</string>
 			<key>UTTypeIdentifier</key>
-			<string>app.khuaplayer.cavs-video</string>
+			<string>io.github.xlongdev.frameisle.cavs-video</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -324,7 +324,7 @@
 			<key>UTTypeDescription</key>
 			<string>DNxHD and DNxHR Elementary Video</string>
 			<key>UTTypeIdentifier</key>
-			<string>app.khuaplayer.dnx-video</string>
+			<string>io.github.xlongdev.frameisle.dnx-video</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

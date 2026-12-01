@@ -97,7 +97,7 @@ if [ "$CONFIG" = "Release" ]; then
 
   # Xcode build products and archive intermediates must not accumulate as
   # duplicate Quick Look registrations. Keep only the published root app.
-  QL_IDENTIFIER="app.khuaplayer.KhuaPlayer.QuickLook"
+  QL_IDENTIFIER="io.github.xlongdev.frameisle.QuickLook"
   QL_APPEX="$ROOT_DIR/Frameisle.app/Contents/PlugIns/FrameisleQuickLook.appex"
   LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 

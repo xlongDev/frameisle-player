@@ -136,7 +136,7 @@ Design/AppIcon/           可编辑图标源与静态导出
 
 本地 `Debug` 与 `Release` 构建使用 ad-hoc 签名。`Scripts/` 中另有独立脚本用于生成 Developer ID 签名并公证的 DMG，以及 App Store 归档；发布身份、版本、构建号和 Apple Developer Team 都必须显式提供。发布应用、DMG、ZIP、归档和符号文件不进入 Git 历史。完整流程见 [RELEASING.md](RELEASING.md)。
 
-仓库保留原有的 `app.khuaplayer.*` 标识符族，以兼容既有偏好设置与 Quick Look 注册。Sparkle 仅编译进直接分发构建，且只有在同时提供 `FRAMEISLE_SPARKLE_FEED_URL` 与 `FRAMEISLE_SPARKLE_PUBLIC_ED_KEY` 时才会启用；App Store 构建完全排除它。
+帧屿使用自己的 `io.github.xlongdev.frameisle.*` 标识符族（主 App、Quick Look 扩展与辅助框架），不再复用上游的 `app.khuaplayer.*`，因此 Khua 的偏好设置不会延续。Sparkle 仅编译进直接分发构建，且只有在同时提供 `FRAMEISLE_SPARKLE_FEED_URL` 与 `FRAMEISLE_SPARKLE_PUBLIC_ED_KEY` 时才会启用；App Store 构建完全排除它。
 
 > [!NOTE]
 > 打包好的发布版自带播放运行时。只有从源码构建才需要 Homebrew 和编解码器包。

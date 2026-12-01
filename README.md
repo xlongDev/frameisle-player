@@ -172,11 +172,13 @@ identity, version, build number, and Apple Developer Team values must be
 supplied explicitly. Release apps, DMGs, ZIPs, archives, and symbols stay out of
 Git history. See [RELEASING.md](RELEASING.md) for the full workflows.
 
-The repository keeps the original `app.khuaplayer.*` identifier family so
-existing preferences and Quick Look registrations remain compatible. Sparkle is
-compiled only into direct-distribution builds and stays inactive unless both
-`FRAMEISLE_SPARKLE_FEED_URL` and `FRAMEISLE_SPARKLE_PUBLIC_ED_KEY` are supplied;
-App Store builds exclude it entirely.
+Frameisle uses its own `io.github.xlongdev.frameisle.*` identifier family for
+the app, Quick Look extension, and helper frameworks. The upstream
+`app.khuaplayer.*` identifiers are not reused, so preferences from Khua builds
+are not carried over. Sparkle is compiled only into direct-distribution builds
+and stays inactive unless both `FRAMEISLE_SPARKLE_FEED_URL` and
+`FRAMEISLE_SPARKLE_PUBLIC_ED_KEY` are supplied; App Store builds exclude it
+entirely.
 
 > [!NOTE]
 > A packaged release carries its own playback runtime. Homebrew and codec packs

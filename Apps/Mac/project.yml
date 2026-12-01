@@ -3,7 +3,7 @@ include:
   - path: project.sparkle.yml
     enable: ${FRAMEISLE_ENABLE_SPARKLE}
 options:
-  bundleIdPrefix: app.khuaplayer
+  bundleIdPrefix: io.github.xlongdev.frameisle
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -27,9 +27,9 @@ settings:
     SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SP_ENHANCE"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
     ARCHS: arm64
-    MARKETING_VERSION: "0.7.0"
-    CURRENT_PROJECT_VERSION: "12"
-    FRAMEISLE_BUNDLE_ID: app.khuaplayer.KhuaPlayer
+    MARKETING_VERSION: "0.8.0"
+    CURRENT_PROJECT_VERSION: "13"
+    FRAMEISLE_BUNDLE_ID: io.github.xlongdev.frameisle
     FRAMEISLE_DEVELOPMENT_TEAM: ""
     ENABLE_USER_SCRIPT_SANDBOXING: NO
     HEADER_SEARCH_PATHS:
@@ -256,22 +256,22 @@ targets:
             UTTypeTagSpecification:
               public.filename-extension: [mxf]
               public.mime-type: [application/mxf]
-          - UTTypeIdentifier: app.khuaplayer.av1-video
+          - UTTypeIdentifier: io.github.xlongdev.frameisle.av1-video
             UTTypeDescription: "AV1 Elementary Video"
             UTTypeConformsTo: [public.movie]
             UTTypeTagSpecification:
               public.filename-extension: [av1, obu]
-          - UTTypeIdentifier: app.khuaplayer.vvc-video
+          - UTTypeIdentifier: io.github.xlongdev.frameisle.vvc-video
             UTTypeDescription: "VVC Elementary Video"
             UTTypeConformsTo: [public.movie]
             UTTypeTagSpecification:
               public.filename-extension: [vvc, h266]
-          - UTTypeIdentifier: app.khuaplayer.cavs-video
+          - UTTypeIdentifier: io.github.xlongdev.frameisle.cavs-video
             UTTypeDescription: "CAVS Elementary Video"
             UTTypeConformsTo: [public.movie]
             UTTypeTagSpecification:
               public.filename-extension: [cavs]
-          - UTTypeIdentifier: app.khuaplayer.dnx-video
+          - UTTypeIdentifier: io.github.xlongdev.frameisle.dnx-video
             UTTypeDescription: "DNxHD and DNxHR Elementary Video"
             UTTypeConformsTo: [public.movie]
             UTTypeTagSpecification:

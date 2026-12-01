@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "latestBuild": 13,
+  "appcastKey": "feeds/stable/0000000000000000000000000000000000000000000000000000000000000000.xml",
+  "releases": [
+    {
+      "version": "0.8.0",
+      "build": 13,
+      "releasedAt": "2026-12-01T16:34:55Z",
+      "minimumSystemVersion": "14.0",
+      "architecture": "arm64",
+      "url": "https://github.com/xlongDev/frameisle-player/releases/download/v0.8.0/Frameisle-0.8.0.dmg",
+      "sizeBytes": 10278696,
+      "sha256": "ff23b4747a415071c1a3479658fa1279e51570930b83043bd10c0ce82e03ea0a",
+      "signature": "unsigned",
+      "automaticUpdates": false,
+      "notes": {
+        "en": [
+          "First public beta of Frameisle.",
+          "Adds embedded bitmap subtitle tracks (PGS, DVD, DVB, XSUB) alongside text subtitles.",
+          "Adds subtitle font, size and five-step vertical position controls; size and position also affect bitmap subtitles.",
+          "Ad-hoc signed and not notarized: right-click the app and choose Open on first launch. Automatic updates are disabled.",
+          "Uses the new io.github.xlongdev.frameisle identifier family; preferences from Khua builds are not carried over."
+        ],
+        "zh": [
+          "帧屿首个公开测试版。",
+          "在文本字幕之外支持内封图像字幕轨道（PGS、DVD、DVB、XSUB）。",
+          "新增字幕字体、大小和五档垂直位置设置；大小和位置对图像字幕同样生效。",
+          "当前为 ad-hoc 签名、尚未公证：首次打开请右键点击应用并选择「打开」。自动更新已关闭。",
+          "启用新的 io.github.xlongdev.frameisle 标识符族，Khua 的偏好设置不会延续。"
+        ]
+      }
+    }
+  ]
+}
