@@ -88,7 +88,7 @@ script defaults to the public configuration in `Distribution/sparkle.json`;
 version 0.6.0 (10) is the first official download with updates enabled.
 
 ```sh
-FRAMEISLE_SPARKLE_FEED_URL=https://frameisle.example/updates/appcast.xml \
+FRAMEISLE_SPARKLE_FEED_URL=https://xlongdev.github.io/frameisle-player/updates/appcast.xml \
 FRAMEISLE_SPARKLE_PUBLIC_ED_KEY=BASE64_PUBLIC_KEY \
   Apps/Mac/Scripts/build.sh Release
 ```

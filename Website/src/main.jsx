@@ -6,6 +6,6 @@ import "./styles.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    {window.location.pathname.replace(/\/$/, "") === "/releases" ? <Releases /> : <App />}
+    {window.location.pathname.replace(/\/$/, "").endsWith("/releases") ? <Releases /> : <App />}
   </React.StrictMode>,
 );

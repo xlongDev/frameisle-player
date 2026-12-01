@@ -216,10 +216,10 @@
   },
   "releases": {
     "title": "版本记录",
-    "intro": "下载最新版本，或查看过往更新。每个安装包均经过 Developer ID 签名与 Apple 公证。",
-    "note": "0.6.0 起支持 App 内检查更新。更早的版本请先手动安装一次新版。历史版本仅供需要时使用，降级可能无法读取新版设置。",
+    "intro": "下载最新的公开测试版。安装包为 ad-hoc 签名但未经过 Apple 公证；首次打开时请右键点击应用并选择「打开」。",
+    "note": "公开版本通过 GitHub Releases 分发。App 内自动更新当前已关闭，请前往 GitHub Releases 查看新版本。",
     "loading": "正在获取版本信息…",
-    "error": "暂时无法获取版本信息，请稍后刷新。",
+    "error": "目前还没有发布公开版本，请前往 GitHub Releases 查看。",
     "latest": "最新版",
     "build": "构建",
     "back": "← 返回官网",

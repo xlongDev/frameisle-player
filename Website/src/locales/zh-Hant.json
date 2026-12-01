@@ -216,10 +216,10 @@
   },
   "releases": {
     "title": "版本記錄",
-    "intro": "下載最新版本或查看過往更新。所有安裝包均經過 Developer ID 簽署與 Apple 公證。",
-    "note": "0.6.0 起支援 App 內更新。更早版本需手動安裝一次新版。舊版本僅供需要時使用，降級可能無法保留新版設定。",
+    "intro": "下載最新的公開測試版。安裝包為 ad-hoc 簽名但未經 Apple 公證；首次開啟時請右鍵點擊 App 並選擇「開啟」。",
+    "note": "公開版本透過 GitHub Releases 散發。App 內自動更新目前停用，請至 GitHub Releases 查看新版本。",
     "loading": "正在取得版本資訊…",
-    "error": "暫時無法取得版本資訊，請稍後重新整理。",
+    "error": "目前尚未發布公開版本，請至 GitHub Releases 查看。",
     "latest": "最新版",
     "build": "建置",
     "back": "← 返回 Frameisle Player",

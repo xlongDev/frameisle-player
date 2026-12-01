@@ -216,10 +216,10 @@
   },
   "releases": {
     "title": "Riwayat versi",
-    "intro": "Unduh versi terbaru atau lihat versi sebelumnya. Semua unduhan ditandatangani dengan Developer ID dan dinotarisasi Apple.",
-    "note": "Pembaruan dalam aplikasi tersedia mulai 0.6.0. Versi lebih lama perlu satu kali pemasangan manual. Kembali ke versi lama mungkin tidak mempertahankan pengaturan baru.",
+    "intro": "Unduh beta publik terbaru. Build ditandatangani ad-hoc tetapi belum dinotarisasi Apple; saat pertama membuka, klik kanan aplikasi dan pilih «Buka».",
+    "note": "Build publik didistribusikan melalui GitHub Releases. Pembaruan otomatis di aplikasi dinonaktifkan; periksa GitHub Releases untuk versi baru.",
     "loading": "Memuat versi…",
-    "error": "Informasi versi tidak tersedia. Muat ulang beberapa saat lagi.",
+    "error": "Belum ada rilis publik. Periksa GitHub Releases.",
     "latest": "Terbaru",
     "build": "Build",
     "back": "← Kembali ke Frameisle Player",

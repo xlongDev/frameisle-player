@@ -47,8 +47,19 @@ export function resolveLocale(options) {
   return resolveLocaleState(options).locale;
 }
 
+// Vite replaces BASE_URL at build time. Keeping the prefix here makes the same
+// links work at the domain root (Cloudflare) and under a GitHub Pages project
+// path, and avoids double-prefixing a pathname that already contains the base.
+const siteBase = (typeof import.meta.env !== "undefined" && import.meta.env.BASE_URL) || "/";
+const sitePrefix = siteBase.replace(/\/+$/, "");
+
 export function localeHref(pathname, locale) {
-  const url = new URL(pathname, "https://frameisle.example");
+  let path = typeof pathname === "string" && pathname.length ? pathname : "/";
+  const rawPath = path.split(/[?#]/, 1)[0];
+  if (sitePrefix && rawPath !== sitePrefix && !rawPath.startsWith(`${sitePrefix}/`)) {
+    path = `${sitePrefix}${path.startsWith("/") ? "" : "/"}${path}`;
+  }
+  const url = new URL(path, "https://frameisle.invalid");
   if (locale === null || locale === "auto") url.searchParams.delete("lang");
   else url.searchParams.set("lang", matchLocale(locale) || defaultLocale);
   return `${url.pathname}${url.search}${url.hash}`;

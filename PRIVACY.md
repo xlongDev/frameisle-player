@@ -43,11 +43,12 @@ transport metadata such as the requesting IP address. Mac App Store builds
 exclude Sparkle and update only through the store.
 
 The official direct-download channel enables this configuration starting with
-version 0.6.0. Its signed update feed is hosted at `frameisle.example`, and update packages
-are served from `downloads.frameisle.example`. Cloudflare provides website, feed, and
-download hosting and may process ordinary request metadata to deliver and
-protect these services. The website does not add analytics or advertising
-scripts. Its language choice is stored in the browser's local storage.
+version 0.6.0. Public builds are distributed through
+`github.com/xlongDev/frameisle-player/releases`, and the project page is hosted
+on GitHub Pages at `xlongdev.github.io/frameisle-player`. GitHub may process
+ordinary request metadata to deliver these services. The website does not add
+analytics or advertising scripts. Its language choice is stored in the
+browser's local storage.
 
 ## Update-check statistics
 

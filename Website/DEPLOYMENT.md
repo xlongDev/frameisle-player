@@ -1,5 +1,12 @@
 # Website and direct-download publishing
 
+The current public site is a static GitHub Pages build at
+`https://xlongdev.github.io/frameisle-player/`, produced by `npm run
+build:pages`. It has no Worker endpoints: downloads link to GitHub Releases and
+automatic updates are disabled. The Cloudflare workflow below is retained for a
+future custom domain and signed release channel; the `frameisle.example` names
+in it are placeholders to be replaced when that domain exists.
+
 ## Services
 
 - `https://frameisle.example`: Workers Static Assets, worker `frameisle-web`.

@@ -8,12 +8,14 @@ import { useLocale, setPageMetadata } from "./useLocale.js";
 import { LanguagePicker } from "./LanguagePicker.jsx";
 import "./releases.css";
 
+const siteBase = (typeof import.meta.env !== "undefined" && import.meta.env.BASE_URL) || "/";
+
 function useReleases() {
   const [state, setState] = useState({ catalog: null, error: false });
   useEffect(() => {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
-    fetch("/api/releases.json", { signal: controller.signal, cache: "no-store" })
+    fetch(`${siteBase}api/releases.json`, { signal: controller.signal, cache: "no-store" })
       .then((response) => {
         if (!response.ok) throw new Error("Release information unavailable");
         return response.json();
@@ -47,7 +49,7 @@ export function Releases() {
   return (
     <div className={`releases-page ${localeClass(locale)}`}>
       <header className="releases-header">
-        <a href={localeHref("/", language.linkLocale)} className="wordmark"><img src="/assets/frameisle-icon-rounded-32.png" alt="" width="32" height="32" />Frameisle Player</a>
+        <a href={localeHref("/", language.linkLocale)} className="wordmark"><img src={`${siteBase}assets/frameisle-icon-rounded-32.png`} alt="" width="32" height="32" />Frameisle Player</a>
         <LanguagePicker locale={locale} onChange={setLocale} label={t.ui.language} />
       </header>
       <main className="releases-main">

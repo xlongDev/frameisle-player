@@ -16,7 +16,7 @@ final class SPUpdateUsageDelegate: NSObject {
     }
 
     nonisolated static func supports(feedURL: URL?) -> Bool {
-        feedURL?.absoluteString == "https://frameisle.example/updates/appcast.xml"
+        feedURL?.absoluteString == "https://xlongdev.github.io/frameisle-player/updates/appcast.xml"
     }
 
     @objc(feedParametersForUpdater:sendingSystemProfile:)

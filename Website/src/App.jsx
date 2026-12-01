@@ -22,9 +22,10 @@ import { ReleaseBadge } from "./Releases.jsx";
 import { repositoryUrl, repositoryIssuesUrl } from "./repository.js";
 
 const REPOSITORY_URL = repositoryUrl;
-const DOWNLOAD_URL = import.meta.env.VITE_DOWNLOAD_URL || "/download";
-const PRIVACY_URL = "/privacy.txt";
-const LICENSE_URL = "/license.txt";
+const siteBase = (typeof import.meta.env !== "undefined" && import.meta.env.BASE_URL) || "/";
+const DOWNLOAD_URL = import.meta.env.VITE_DOWNLOAD_URL || `${siteBase}download`;
+const PRIVACY_URL = `${siteBase}privacy.txt`;
+const LICENSE_URL = `${siteBase}license.txt`;
 
 function ExternalLink({ href, className = "", children, label }) {
   return (
@@ -260,7 +261,7 @@ function BrandIcon({ className = "", eager = false }) {
   return (
     <picture className={`brand-icon ${className}`}>
       <source
-        srcSet="/assets/frameisle-icon-rounded-256.png 256w, /assets/frameisle-icon-rounded-512.png 512w"
+        srcSet={`${siteBase}assets/frameisle-icon-rounded-256.png 256w, ${siteBase}assets/frameisle-icon-rounded-512.png 512w`}
         type="image/png"
       />
       <img
@@ -268,7 +269,7 @@ function BrandIcon({ className = "", eager = false }) {
         decoding="async"
         fetchPriority={eager ? "high" : "auto"}
         loading={eager ? "eager" : "lazy"}
-        src="/assets/frameisle-icon-rounded.png"
+        src={`${siteBase}assets/frameisle-icon-rounded.png`}
       />
     </picture>
   );

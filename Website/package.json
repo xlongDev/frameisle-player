@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run test:i18n && vite build && node scripts/prepare-sites-build.mjs && node scripts/prepare-cloudflare-assets.mjs",
+    "build:pages:core": "npm run test:i18n && vite build && node scripts/prepare-pages-assets.mjs",
+    "build:pages": "VITE_SITE_BASE=/frameisle-player/ VITE_DOWNLOAD_URL=https://github.com/xlongDev/frameisle-player/releases/latest npm run build:pages:core",
     "preview": "vite preview",
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "test:i18n": "node --test tests/locales.test.mjs tests/locale-preference.test.mjs",

@@ -216,10 +216,10 @@
   },
   "releases": {
     "title": "Histórico de versões",
-    "intro": "Descarregue a versão mais recente ou consulte as anteriores. Todos os ficheiros têm assinatura Developer ID e notarização da Apple.",
-    "note": "As atualizações na aplicação estão disponíveis desde a versão 0.6.0. As anteriores exigem uma instalação manual. Regressar a uma versão antiga pode não preservar as definições mais recentes.",
+    "intro": "Baixe a beta pública mais recente. O build é assinado ad hoc, mas não notarizado pela Apple; no primeiro acesso, clique com o botão direito e escolha «Abrir».",
+    "note": "Os builds públicos são distribuídos pelo GitHub Releases. As atualizações automáticas no app estão desativadas; verifique o GitHub Releases para novas versões.",
     "loading": "A carregar versões…",
-    "error": "Informações indisponíveis. Atualize a página dentro de instantes.",
+    "error": "Ainda não há uma versão pública. Verifique o GitHub Releases.",
     "latest": "Mais recente",
     "build": "Compilação",
     "back": "← Voltar ao Frameisle Player",

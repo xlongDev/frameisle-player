@@ -201,7 +201,7 @@ def verify_update_usage_privacy(app: Path, info: dict) -> None:
         if privacy.get("NSPrivacyCollectedDataTypes") != []:
             raise BundleError("inactive update statistics require the neutral privacy manifest")
         return
-    if (info.get("SUFeedURL") != "https://frameisle.example/updates/appcast.xml"
+    if (info.get("SUFeedURL") != "https://xlongdev.github.io/frameisle-player/updates/appcast.xml"
             or not info.get("SUPublicEDKey")
             or info.get("SUEnableSystemProfiling") is not False):
         raise BundleError("update statistics require the official feed with system profiling off")

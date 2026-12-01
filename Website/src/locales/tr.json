@@ -216,10 +216,10 @@
   },
   "releases": {
     "title": "Sürüm geçmişi",
-    "intro": "Son sürümü indirin veya önceki sürümleri inceleyin. Tüm indirmeler Developer ID ile imzalanmış ve Apple tarafından noter onayı almıştır.",
-    "note": "Uygulama içi güncellemeler 0.6.0 ile başlar. Daha eski sürümler bir kez elle kurulum gerektirir. Eski sürüme dönüşte yeni ayarlar korunmayabilir.",
+    "intro": "En son herkese açık beta sürümünü indirin. Derleme ad-hoc imzalıdır ancak Apple tarafından noterleştirilmemiştir; ilk açılışta uygulamaya sağ tıklayıp «Aç»ı seçin.",
+    "note": "Herkese açık derlemeler GitHub Releases üzerinden dağıtılır. Uygulama içi otomatik güncellemeler kapalıdır; yeni sürümleri GitHub Releases’ten kontrol edin.",
     "loading": "Sürümler yükleniyor…",
-    "error": "Sürüm bilgisi alınamıyor. Biraz sonra yenileyin.",
+    "error": "Henüz herkese açık bir sürüm yayınlanmadı. GitHub Releases’i kontrol edin.",
     "latest": "En yeni",
     "build": "Derleme",
     "back": "← Frameisle Player'a dön",

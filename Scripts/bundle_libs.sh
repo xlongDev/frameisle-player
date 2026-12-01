@@ -109,7 +109,7 @@ fi
 # Other distributors and Store builds retain the neutral privacy manifest.
 cp "$ROOT/Apps/Mac/Resources/PrivacyInfo.xcprivacy" \
    "$CLEAN_APP/Contents/Resources/PrivacyInfo.xcprivacy"
-if [ "$SPARKLE_FEED_URL" = "https://frameisle.example/updates/appcast.xml" ]; then
+if [ "$SPARKLE_FEED_URL" = "https://xlongdev.github.io/frameisle-player/updates/appcast.xml" ]; then
   /usr/bin/plutil -insert SPUpdateUsageEnabled -bool YES "$MAIN_INFO"
   cp "$ROOT/Distribution/PrivacyInfo-Direct.xcprivacy" \
      "$CLEAN_APP/Contents/Resources/PrivacyInfo.xcprivacy"

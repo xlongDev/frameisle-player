@@ -216,10 +216,10 @@
   },
   "releases": {
     "title": "Versiegeschiedenis",
-    "intro": "Download de nieuwste versie of bekijk eerdere uitgaven. Alle downloads zijn met Developer ID ondertekend en door Apple genotariseerd.",
-    "note": "Updates vanuit de app zijn beschikbaar vanaf 0.6.0. Oudere versies vereisen één handmatige installatie. Bij teruggaan naar een oude versie blijven nieuwere instellingen mogelijk niet behouden.",
+    "intro": "Download de nieuwste publieke bèta. De build is ad-hoc ondertekend maar niet door Apple genotariseerd; klik bij de eerste start met de rechtermuisknop en kies ‘Openen’.",
+    "note": "Publieke builds worden via GitHub Releases verspreid. Automatische updates in de app zijn uitgeschakeld; kijk op GitHub Releases naar nieuwe versies.",
     "loading": "Versies laden…",
-    "error": "Versie-informatie niet beschikbaar. Vernieuw de pagina later.",
+    "error": "Er is nog geen publieke versie uitgebracht. Bekijk GitHub Releases.",
     "latest": "Nieuwste",
     "build": "Build",
     "back": "← Terug naar Frameisle Player",
