@@ -161,6 +161,10 @@
         "I file nella stessa cartella vengono caricati e selezionati per lingua. Nessuna ricerca o download di sottotitoli."
       ],
       [
+        "Sottotitoli come vuoi tu",
+        "Modifica font, dimensione e posizione verticale dal menu Sottotitoli. Dimensione e posizione valgono anche per i sottotitoli immagine PGS, DVD, DVB e XSUB; il font si applica solo ai sottotitoli di testo."
+      ],
+      [
         "Un fotogramma alla volta",
         "Punto e virgola spostano la riproduzione avanti o indietro di un fotogramma."
       ],

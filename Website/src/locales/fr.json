@@ -161,6 +161,10 @@
         "Les fichiers du même dossier sont chargés et sélectionnés selon la langue. Aucune recherche ni aucun téléchargement de sous-titres."
       ],
       [
+        "Des sous-titres à votre façon",
+        "Modifiez la police, la taille et la position verticale dans le menu Sous-titres. La taille et la position s’appliquent aussi aux sous-titres image PGS, DVD, DVB et XSUB ; la police ne concerne que les sous-titres texte."
+      ],
+      [
         "Image par image",
         "Les touches point et virgule permettent d’avancer ou de reculer d’une image."
       ],

@@ -161,6 +161,10 @@
         "Untertitel im Videoordner werden geladen und nach Sprache ausgewählt. Keine Suche und kein Download im Internet."
       ],
       [
+        "Untertitel nach deinem Geschmack",
+        "Schriftart, Größe und vertikale Position lässt sich im Untertitel-Menü ändern. Größe und Position gelten auch für PGS-, DVD-, DVB- und XSUB-Bilduntertitel; die Schriftart nur für Textuntertitel."
+      ],
+      [
         "Bild für Bild",
         "Punkt und Komma bewegen dich jeweils ein Bild vor oder zurück."
       ],

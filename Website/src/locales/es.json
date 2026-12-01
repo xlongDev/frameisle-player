@@ -161,6 +161,10 @@
         "Carga los subtítulos de la misma carpeta y elige el idioma correspondiente. No los busca ni descarga."
       ],
       [
+        "Subtítulos a tu manera",
+        "Cambia la fuente, el tamaño y la posición vertical en el menú Subtítulos. El tamaño y la posición también funcionan con los subtítulos de imagen PGS, DVD, DVB y XSUB; la fuente solo afecta a los subtítulos de texto."
+      ],
+      [
         "Fotograma a fotograma",
         "Punto y coma permiten avanzar o retroceder un fotograma."
       ],

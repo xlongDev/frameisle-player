@@ -161,6 +161,10 @@
         "Keep a video and its subtitle file in the same folder and Frameisle loads it, picking the matching language when there are several. It never downloads subtitles."
       ],
       [
+        "Subtitles, your way",
+        "Change the subtitle font, size and vertical position from the Subtitle menu. Size and position also work with PGS, DVD, DVB and XSUB image subtitles; font applies to text subtitles."
+      ],
+      [
         "Frame by frame",
         "Press period or comma to step one frame forward or back and land on the exact moment."
       ],

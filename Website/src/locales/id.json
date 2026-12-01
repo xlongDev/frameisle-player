@@ -161,6 +161,10 @@
         "Subtitel dalam folder yang sama dimuat dan dipilih menurut bahasa. Tidak dicari atau diunduh dari internet."
       ],
       [
+        "Subtitle sesuai keinginan",
+        "Ubah font, ukuran, dan posisi vertikal dari menu Subtitle. Ukuran dan posisi juga berlaku untuk subtitle gambar PGS, DVD, DVB, dan XSUB; font hanya berlaku untuk subtitle teks."
+      ],
+      [
         "Bingkai demi bingkai",
         "Titik dan koma memindahkan satu bingkai maju atau mundur."
       ],

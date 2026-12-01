@@ -161,6 +161,10 @@
         "Carrega legendas da mesma pasta e escolhe o idioma correspondente. Não procura nem descarrega legendas."
       ],
       [
+        "Legendas do seu jeito",
+        "Altere a fonte, o tamanho e a posição vertical no menu Legenda. Tamanho e posição também valem para legendas de imagem PGS, DVD, DVB e XSUB; a fonte só se aplica a legendas de texto."
+      ],
+      [
         "Imagem a imagem",
         "Ponto e vírgula avançam ou recuam uma imagem de cada vez."
       ],

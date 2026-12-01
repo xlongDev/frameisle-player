@@ -161,6 +161,10 @@
         "Napisy z tego samego folderu są dobierane według języka. Bez wyszukiwania i pobierania z sieci."
       ],
       [
+        "Napisy po Twojemu",
+        "Zmień czcionkę, rozmiar i pionową pozycję w menu Napisy. Rozmiar i pozycja działają także z napisami graficznymi PGS, DVD, DVB i XSUB; czcionka dotyczy tylko napisów tekstowych."
+      ],
+      [
         "Klatka po klatce",
         "Kropka i przecinek przesuwają film o jedną klatkę w przód lub wstecz."
       ],
