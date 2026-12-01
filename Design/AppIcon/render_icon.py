@@ -8,6 +8,7 @@ Run from anywhere; output paths are relative to this file.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,13 @@ from PIL import Image, ImageDraw, ImageFilter, PngImagePlugin
 ROOT = Path(__file__).resolve().parent
 MASTER = ROOT / "Frameisle-StaticMaster-1024.png"
 ASSETS = ROOT / "Frameisle.icon" / "Assets"
+DISPLAY_MASTER = ROOT / "Frameisle-DisplayRounded-1024.png"
+PROJECT_ROOT = ROOT.parent.parent
+APP_ICON_DISPLAY = (
+    PROJECT_ROOT / "Apps/Mac/Resources/Assets.xcassets"
+    / "AppIconDisplay.imageset" / "AppIconDisplay.png"
+)
+WEBSITE_ASSETS = PROJECT_ROOT / "Website/public/assets"
 
 S = 4
 N = 1024 * S
@@ -40,6 +48,20 @@ def save_rgb(image: Image.Image, path: Path) -> None:
 def save_rgba(image: Image.Image, path: Path) -> None:
     image.resize((1024, 1024), Image.Resampling.LANCZOS).save(
         path, format="PNG", optimize=True, compress_level=9, pnginfo=png_info()
+    )
+
+
+def save_resized_rgba(image: Image.Image, path: Path, size: int) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.resize((size, size), Image.Resampling.LANCZOS).save(
+        path, format="PNG", optimize=True, compress_level=9, pnginfo=png_info()
+    )
+
+
+def write_json(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(value, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
     )
 
 
@@ -112,4 +134,38 @@ save_rgb(background, ASSETS / "01-Background.png")
 save_rgba(frame, ASSETS / "03-RearRibbons.png")
 save_rgba(key, ASSETS / "04-PlayTriangle.png")
 save_rgb(master, MASTER)
-print(f"Rendered {MASTER} and Icon Composer layers in {ASSETS}")
+
+# A display-only variant with a baked squircle edge. The production AppIcon
+# stays a full-bleed square so macOS can apply its own system mask; this asset
+# is for places where we draw the logo ourselves (About, Welcome, README,
+# website), where a raw square would look inconsistent with the desktop icon.
+display = master.copy().convert("RGBA")
+display_mask = Image.new("L", (N, N), 0)
+ImageDraw.Draw(display_mask).rounded_rectangle(
+    (0, 0, N - 1, N - 1), radius=224 * S, fill=255
+)
+display.putalpha(display_mask)
+save_rgba(display, DISPLAY_MASTER)
+
+save_resized_rgba(display, APP_ICON_DISPLAY, 1024)
+write_json(
+    APP_ICON_DISPLAY.parent / "Contents.json",
+    {
+        "images": [{"filename": "AppIconDisplay.png", "idiom": "universal"}],
+        "info": {"author": "xcode", "version": 1},
+    },
+)
+
+for filename, size in (
+    ("frameisle-icon-rounded.png", 1024),
+    ("frameisle-icon-rounded-32.png", 32),
+    ("frameisle-icon-rounded-180.png", 180),
+    ("frameisle-icon-rounded-256.png", 256),
+    ("frameisle-icon-rounded-512.png", 512),
+):
+    save_resized_rgba(display, WEBSITE_ASSETS / filename, size)
+
+print(
+    f"Rendered {MASTER}, {DISPLAY_MASTER}, Icon Composer layers in {ASSETS}, "
+    f"and rounded display assets in {WEBSITE_ASSETS}"
+)

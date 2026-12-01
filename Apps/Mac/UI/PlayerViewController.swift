@@ -350,6 +350,7 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
         let t0 = CFAbsoluteTimeGetCurrent()
         let c = SPPlayerCore(view: playerView)
         c.delegate = self
+        c.setSubtitleFontFamily(SPSubtitleFontSettings.family)
 
         core = c
 
@@ -2925,6 +2926,8 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
             core?.selectAudioTrack(at: index)
         case .setSubtitleScale(let scale):
             core?.setSubtitleScale(scale)
+        case .setSubtitleFont(let family):
+            core?.setSubtitleFontFamily(family)
         case .setFrameInterpolation(let enabled):
             applyFrameInterpolationMode(enabled ? .doubleRate : .off)
         case .setXDR(let enabled):
@@ -3462,6 +3465,46 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
         perform(.setSubtitleScale(Double(sender.tag) / 100.0))
     }
 
+    @objc func subtitleFontAction(_ sender: Any?) {
+        let current = NSFont(name: SPSubtitleFontSettings.family, size: 12)
+            ?? NSFont.systemFont(ofSize: 12)
+        NSFontManager.shared.target = self
+        let panel = NSFontPanel.shared
+        panel.setPanelFont(current, isMultiple: false)
+        placeFontPanelNearMenu()
+        panel.orderFront(self)
+    }
+
+    private func placeFontPanelNearMenu() {
+        let panel = NSFontPanel.shared
+        guard let window = view.window ?? NSApp.keyWindow ?? NSApp.mainWindow else { return }
+
+        var size = panel.frame.size
+        if size.width < 100 || size.height < 100 {
+            size = NSSize(width: 360, height: 240)
+        }
+        let inset: CGFloat = 24
+        var origin = NSPoint(x: window.frame.minX + inset,
+                             y: window.frame.maxY - size.height - inset)
+        if let visible = window.screen?.visibleFrame ?? NSScreen.main?.visibleFrame {
+            origin.x = min(max(origin.x, visible.minX + 8),
+                           visible.maxX - size.width - 8)
+            origin.y = min(max(origin.y, visible.minY + 8),
+                           visible.maxY - size.height - 8)
+        }
+        panel.setFrameOrigin(origin)
+    }
+
+    @objc func changeFont(_ sender: Any?) {
+        guard let manager = sender as? NSFontManager else { return }
+        let current = NSFont(name: SPSubtitleFontSettings.family, size: 12)
+            ?? NSFont.systemFont(ofSize: 12)
+        let converted = manager.convert(current)
+        guard let family = converted.familyName, !family.isEmpty else { return }
+        SPSubtitleFontSettings.family = family
+        perform(.setSubtitleFont(family))
+    }
+
     @objc func frameInterpolationAction(_ sender: NSMenuItem) {
         guard SPFeatures.enhancements else { return }
         guard let mode = SPFrameInterpolationMode(rawValue: sender.tag) else { return }
@@ -3473,6 +3516,9 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
     }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if menuItem.action == #selector(subtitleFontAction(_:)) {
+            return core?.subtitleFontCustomizable ?? true
+        }
         if menuItem.action == #selector(frameInterpolationAction(_:)) {
             return hasVideoSession
         }

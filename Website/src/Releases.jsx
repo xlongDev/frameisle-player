@@ -47,7 +47,7 @@ export function Releases() {
   return (
     <div className={`releases-page ${localeClass(locale)}`}>
       <header className="releases-header">
-        <a href={localeHref("/", language.linkLocale)} className="wordmark"><img src="/assets/frameisle-icon-32.png" alt="" width="32" height="32" />Frameisle Player</a>
+        <a href={localeHref("/", language.linkLocale)} className="wordmark"><img src="/assets/frameisle-icon-rounded-32.png" alt="" width="32" height="32" />Frameisle Player</a>
         <LanguagePicker locale={locale} onChange={setLocale} label={t.ui.language} />
       </header>
       <main className="releases-main">

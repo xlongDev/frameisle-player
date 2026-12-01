@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-  <img src="Design/AppIcon/AppIcon.appiconset/AppIcon-128.png" width="96" height="96" alt="帧屿 App 图标">
+  <img src="Design/AppIcon/Frameisle-DisplayRounded-1024.png" width="96" height="96" alt="帧屿 App 图标">
 </p>
 
 <h1 align="center">帧屿 · Frameisle Player</h1>

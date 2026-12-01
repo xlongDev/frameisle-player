@@ -23,6 +23,7 @@
 - (void)resetTrack;
 
 - (void)setFontScale:(double)scale;
+- (void)setFontFamily:(NSString *)family;
 
 @property (nonatomic, readonly) BOOL hasSubtitles;
 

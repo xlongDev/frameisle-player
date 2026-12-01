@@ -6,6 +6,7 @@ Frameisle.icon/Assets/01-Background.png
 Frameisle.icon/Assets/03-RearRibbons.png
 Frameisle.icon/Assets/04-PlayTriangle.png
 Frameisle-StaticMaster-1024.png
+Frameisle-DisplayRounded-1024.png
 prepare_icon_composer_layers.py
 render_icon.py
 requirements.txt

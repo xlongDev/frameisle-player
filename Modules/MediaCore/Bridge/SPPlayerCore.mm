@@ -604,6 +604,8 @@ static bool spFlacNativeMd5Wanted(const AVCodecParameters *par, spresil::FlacStr
     int _bitmapSubtitleWidth;
     int _bitmapSubtitleHeight;
     std::atomic<bool> _subtitleIsBitmap;
+    std::atomic<bool> _subtitleFontCustomizable;
+    NSString *_subtitleFontFamily;
     BOOL _subtitleIsSRT;
     BOOL _subtitleIsMovText;
     BOOL _subtitleIsVTT;
@@ -1296,8 +1298,10 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
         _currentAudioTrackPub.store(-1);
         _currentSubtitleTrackPub = -1;
         _subtitleScale = 1.0;
+        _subtitleFontFamily = @"PingFang SC";
         _subtitleActive = NO;
         _subtitleIsBitmap.store(false);
+        _subtitleFontCustomizable.store(false);
         _subtitleIsSRT = NO;
         _subtitleRefreshPending.store(false);
         _scrubHintUs.store(-1);
@@ -1446,6 +1450,7 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
         av_log_set_level(spDebug() ? AV_LOG_WARNING : AV_LOG_ERROR);
         _subtitleRenderer = [[SPSubtitleRenderer alloc] initWithDevice:_renderer.device
                                                                   logId:_spLogId];
+        [_subtitleRenderer setFontFamily:_subtitleFontFamily];
 
         __weak SPPlayerCore *weakSelf = self;
         _subtitleRenderer.publishCallback = ^{
@@ -2321,6 +2326,7 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
         [_subtitleRenderer resetTrack];
         _renderer.subtitleTexture = nil;
         _subtitleActive = NO;
+        _subtitleFontCustomizable.store(false);
         _subtitleIsSRT = NO;
         _subtitleIsMovText = NO;
         _subtitleIsVTT = NO;
@@ -2683,6 +2689,7 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
     if (_subtitleStreamIndex >= 0) {
         AVCodecParameters *spar = ctx->streams[_subtitleStreamIndex]->codecpar;
         const BOOL bitmap = SPIsBitmapSubtitleCodec(spar->codec_id);
+        _subtitleFontCustomizable.store(!bitmap);
         _subtitleIsSRT = !bitmap && (spar->codec_id == AV_CODEC_ID_SUBRIP);
         _subtitleIsMovText = !bitmap && (spar->codec_id == AV_CODEC_ID_MOV_TEXT);
         _subtitleIsVTT = !bitmap && (spar->codec_id == AV_CODEC_ID_WEBVTT);
@@ -4186,6 +4193,7 @@ static BOOL spThumbsEnabled(void) {
                     reject(NSLocalizedString(@"subtitle.load.reason.noEvents", nil));
                     return;
                 }
+                self->_subtitleFontCustomizable.store(YES);
 
                 {
                     std::lock_guard<std::mutex> lk(self->_subSwitchMtx);
@@ -4751,6 +4759,7 @@ static constexpr double kSPResumeKeyframeMaxBackSec = 5.0;
     _audioTrackList = nil;
     _subtitleTrackList = nil;
     _generatedSubtitleActive.store(false);
+    _subtitleFontCustomizable.store(false);
     _currentSubtitleTrackPub = -1;
     _pendingAudioTrack.store(-2);
     _audioRebuildTrack.store(-2);
@@ -5399,6 +5408,7 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
     if (streamIndex >= 0 && streamIndex == _currentSubtitleTrackPub && _subtitleActive) return;
     _subLoadGen.fetch_add(1);
     _generatedSubtitleActive.store(false);
+    _subtitleFontCustomizable.store(false);
     [self resetBitmapSubtitleDecoder];
     if (streamIndex < 0) {
         {
@@ -5417,6 +5427,7 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
     if (it == _subTrackMeta.end()) return;
     const int cid = it->second.codecId;
     const BOOL bitmap = SPIsBitmapSubtitleCodec((enum AVCodecID)cid);
+    _subtitleFontCustomizable.store(!bitmap);
     if (bitmap) {
         if (![self setupBitmapSubtitleWithParameters:it->second.par]) return;
     } else {
@@ -5460,6 +5471,18 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
     if (spDebug()) SPLOG(@"[Track] 字幕大小=%.2f", s);
 }
 
+- (void)setSubtitleFontFamily:(NSString *)family {
+    NSString *trimmed = [family stringByTrimmingCharactersInSet:
+                         [NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (trimmed.length == 0 || [trimmed isEqualToString:_subtitleFontFamily]) return;
+    _subtitleFontFamily = [trimmed copy];
+    [_subtitleRenderer setFontFamily:_subtitleFontFamily];
+    if (spDebug()) SPLOG(@"[Track] 字幕字体=%@", _subtitleFontFamily);
+}
+
+- (NSString *)subtitleFontFamily { return _subtitleFontFamily ?: @"PingFang SC"; }
+- (BOOL)subtitleFontCustomizable { return _subtitleFontCustomizable.load(); }
+
 #pragma mark - Generated subtitles
 
 - (void)beginGeneratedSubtitleTrackWithHeader:(NSString *)assHeader {
@@ -5479,6 +5502,7 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
     }
     _renderer.subtitleTexture = nil;
     _generatedSubtitleActive.store(true);
+    _subtitleFontCustomizable.store(false);
     [self refreshSubtitleDisplay];
     if (spDebug()) SPLOG(@"[Captions] 生成字幕轨开始");
 }
@@ -8086,11 +8110,17 @@ static void spApplyDecodeQoS() {
         id<MTLTexture> subTex = [_bitmapSubtitleRenderer textureForTime:ptsUs];
         if (subTex) {
             _renderer.subtitleTexture = subTex;
-            // Bitmap cue coordinates are native frame pixels; stretching the
-            // full-frame texture to the viewport keeps them aligned.
-            _renderer.subtitleRect = CGRectMake(0, 0,
-                                                _lastViewportPx.width,
-                                                _lastViewportPx.height);
+            // Bitmap cue coordinates are native frame pixels. Stretch the
+            // full-frame texture to the viewport, then scale around the center
+            // so the subtitle size menu affects bitmap tracks too.
+            // ponytail: scales cue positions with the glyphs; per-rect scaling
+            // only if authored bitmap spacing must be preserved.
+            CGFloat scale = MAX(0.25, MIN((CGFloat)_subtitleScale, 3.0));
+            CGFloat w = _lastViewportPx.width * scale;
+            CGFloat h = _lastViewportPx.height * scale;
+            _renderer.subtitleRect = CGRectMake((_lastViewportPx.width - w) / 2.0,
+                                                (_lastViewportPx.height - h) / 2.0,
+                                                w, h);
         } else if (_renderer.subtitleTexture) {
             _renderer.subtitleTexture = nil;
         }

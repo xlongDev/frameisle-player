@@ -208,9 +208,16 @@ NS_SWIFT_UI_ACTOR
 - (void)selectAudioTrackAtIndex:(NSInteger)streamIndex;
 // Select an embedded subtitle track, replacing external subtitles; -1 disables subtitles.
 - (void)selectSubtitleTrackAtIndex:(NSInteger)streamIndex;
-// Subtitle scale persists across media; 1.0 is the authored size, clamped to 0.25...3.0.
+// Subtitle scale persists across media and applies to text and bitmap tracks;
+// 1.0 is the authored size, clamped to 0.25...3.0.
 - (void)setSubtitleScale:(double)scale;
 @property (nonatomic, readonly) double subtitleScale;
+// Font family overrides the font family of text subtitles, including authored
+// ASS; all other authored styling is preserved. Bitmap tracks keep their own
+// appearance.
+- (void)setSubtitleFontFamily:(NSString *)family;
+@property (nonatomic, readonly, copy) NSString *subtitleFontFamily;
+@property (nonatomic, readonly) BOOL subtitleFontCustomizable;
 
 // Begin a generated virtual track by stopping embedded packets, clearing the
 // renderer and loading the supplied ASS header. The container track index is -1;

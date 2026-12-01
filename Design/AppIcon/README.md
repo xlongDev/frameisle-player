@@ -17,6 +17,11 @@ target.
   included.
 - `Frameisle-StaticMaster-1024.png` is the approved 1024 px opaque sRGB
   artwork. It contains no white rim.
+- `Frameisle-DisplayRounded-1024.png` is a display-only RGBA variant with the
+  same rounded silhouette macOS gives the desktop icon. Use it wherever the
+  app, README, or website draws the logo itself. Do not pre-mask the production
+  AppIcon: Apple's guidance is to ship square layers and let the system apply
+  the corner treatment (`app-icons.md › Icon shape`).
 - `AppIcon.appiconset` is a directly usable, traditional macOS asset catalog
   export. It is also the fallback that ships in the app.
 - `export-manifest.json` records hashes and export settings for reproducibility.
@@ -51,10 +56,11 @@ python3 Design/AppIcon/export_static_appicon.py \
   --output Apps/Mac/Resources/Assets.xcassets/AppIcon.appiconset
 ```
 
-Edit `render_icon.py` to change the artwork, then rerun it to refresh both the
-master and the Icon Composer layers. `prepare_icon_composer_layers.py` only
-applies to the older flattened artwork and must not be used for the current
-design.
+Edit `render_icon.py` to change the artwork, then rerun it to refresh the
+master, the Icon Composer layers, the rounded display master, the in-app
+`AppIconDisplay` imageset, and the rounded website assets.
+`prepare_icon_composer_layers.py` only applies to the older flattened artwork
+and must not be used for the current design.
 
 Keep the editable source, static exports, and `export-manifest.json` together
 when updating the icon. The Mac target consumes its asset catalog under

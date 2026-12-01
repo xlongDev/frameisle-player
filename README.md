@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-  <img src="Design/AppIcon/AppIcon.appiconset/AppIcon-128.png" width="96" height="96" alt="Frameisle app icon">
+  <img src="Design/AppIcon/Frameisle-DisplayRounded-1024.png" width="96" height="96" alt="Frameisle app icon">
 </p>
 
 <h1 align="center">Frameisle Player</h1>

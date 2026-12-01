@@ -141,6 +141,7 @@ enum PlayerCommand: Equatable {
     case selectSubtitleTrack(Int)
     case selectAudioTrack(Int)
     case setSubtitleScale(Double)
+    case setSubtitleFont(String)
     case toggleFrameInterpolation
     case setFrameInterpolation(Bool)
     case toggleXDR
@@ -173,6 +174,20 @@ struct PlayerCommandContext: Equatable {
         volumePercent: 100, hasMultipleMedia: false,
         frameInterpolationAvailable: false, frameInterpolationRequested: false
     )
+}
+
+enum SPSubtitleFontSettings {
+    static let familyKey = "sp.subtitle.fontFamily"
+    static let defaultFamily = "PingFang SC"
+
+    static var family: String {
+        get {
+            let stored = UserDefaults.standard.string(forKey: familyKey)?
+                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            return stored.isEmpty ? defaultFamily : stored
+        }
+        set { UserDefaults.standard.set(newValue, forKey: familyKey) }
+    }
 }
 
 enum PlayerCommandPolicy {
@@ -219,6 +234,9 @@ enum PlayerCommandPolicy {
                                                 : normalVolumePercentRange))
         case .setSubtitleScale(let value):
             return .setSubtitleScale(clamp(value, to: subtitleScaleRange))
+        case .setSubtitleFont(let family):
+            let trimmed = family.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : .setSubtitleFont(trimmed)
         case .stepFrame(let delta):
             guard delta != 0 else { return nil }
             return .stepFrame(delta < 0 ? -1 : 1)

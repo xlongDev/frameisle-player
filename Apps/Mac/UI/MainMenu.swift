@@ -197,6 +197,9 @@ enum MainMenuBuilder {
         }
         sizeItem.submenu = sizeMenu
         subMenu.addItem(sizeItem)
+        subMenu.addItem(withTitle: L("menu.subtitleFont"),
+                        action: #selector(PlayerViewController.subtitleFontAction(_:)),
+                        keyEquivalent: "")
 
         if #available(macOS 26.0, *), SPPlayerCore.fullFeatureTier() {
             subMenu.addItem(.separator())

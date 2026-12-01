@@ -62,10 +62,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let productName = Bundle.main.object(forInfoDictionaryKey: "SPProductName") as? String
             ?? L("app.displayName")
         var options: [NSApplication.AboutPanelOptionKey: Any] = [.applicationName: productName]
-        // Read the icon from the current bundle instead of relying on a cached
-        // NSApp.applicationIconImage, which can survive a replaced binary.
-        if let iconURL = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
-           let icon = NSImage(contentsOf: iconURL) {
+        // Use the bundled display icon: it has the same rounded silhouette as
+        // the Finder icon, unlike the raw full-bleed AppIcon.icns artwork.
+        if let icon = NSImage(named: "AppIconDisplay") {
             options[.applicationIcon] = icon
         }
         NSApp.orderFrontStandardAboutPanel(options: options)

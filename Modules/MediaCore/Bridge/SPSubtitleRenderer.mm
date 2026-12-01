@@ -81,6 +81,8 @@ struct AssApi {
     void (*set_margins)(ASS_Renderer *, int, int, int, int);
     void (*set_font_scale)(ASS_Renderer *, double);
     void (*set_cache_limits)(ASS_Renderer *, int, int);
+    void (*set_style_overrides)(ASS_Library *, const char *const *);
+    void (*process_force_style)(ASS_Track *);
     bool ok = false;
 };
 
@@ -111,6 +113,7 @@ AssApi &assApi() {
         SP_LOAD(set_frame_size); SP_LOAD(set_storage_size);
         SP_LOAD(set_fonts); SP_LOAD(set_hinting); SP_LOAD(set_margins);
         SP_LOAD(set_font_scale); SP_LOAD(set_cache_limits);
+        SP_LOAD(set_style_overrides); SP_LOAD(process_force_style);
 #undef SP_LOAD
         api.ok = api.library_init && api.library_done && api.renderer_init &&
                  api.renderer_done && api.new_track && api.free_track &&
@@ -155,10 +158,12 @@ AssApi &assApi() {
     int _scanCacheOverlap;
     double _scanCachePx;
     double _fontScale;
+    NSString *_fontFamily;
     NSData *_codecPrivate;
     BOOL _overlapWarned;
 
     BOOL _externalTrackActive;
+    NSString *_externalPlainText;
 
     os_unfair_lock _pubLock;
     id<MTLTexture> _pubTexture;
@@ -207,6 +212,8 @@ AssApi &assApi() {
         _scanCacheValid = false;
         _codecPrivate = nil;
         _fontScale = 1.0;
+        _fontFamily = @"PingFang SC";
+        _externalPlainText = nil;
         _overlapWarned = NO;
         _pubLock = OS_UNFAIR_LOCK_INIT;
         _pubTexture = nil;
@@ -304,14 +311,32 @@ static uint64_t subtitleWatchdogDelayNs(double delayMs) {
 
 // Default ASS header for unstyled text subtitles (SRT, mov_text and WebVTT).
 // Embedded and external ASS tracks retain their own styles. A 1280x720 script
-// canvas with 55 pt text, a 3 pt outline and a 22 pt bottom margin keeps text
+// canvas with 55 pt text, a 4 pt outline and a 22 pt bottom margin keeps text
 // near 7.6% of the picture height. Explicit PlayResX/Y prevents libass's
 // 384x288 fallback from making the default text disproportionately large.
-static const char *kAssHeader =
-    "[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\n\n"
-    "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-    "Style: Default,Arial,55,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,3,0,2,25,25,22,1\n\n"
-    "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n";
+- (NSString *)defaultAssHeaderString {
+    NSString *family = _fontFamily.length ? _fontFamily : @"PingFang SC";
+    return [NSString stringWithFormat:
+        @"[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\n\n"
+        @"[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        @"Style: Default,%@,55,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,0,2,25,25,22,1\n\n"
+        @"[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n",
+        family];
+}
+
+// libass style overrides change only the font family and keep every authored
+// style property (size, weight, colors, margins) intact. Registering on the
+// library also covers embedded ASS and external ASS; force-processing the
+// current track applies the change without replaying its events.
+- (void)workerApplyFontOverride {
+    AssApi &A = assApi();
+    if (!A.ok || !A.set_style_overrides || !A.process_force_style || !_lib) return;
+    NSString *family = _fontFamily.length ? _fontFamily : @"PingFang SC";
+    NSString *override = [NSString stringWithFormat:@"Font=%@", family];
+    const char *list[2] = { override.UTF8String, NULL };
+    A.set_style_overrides(_lib, list);
+    if (_track) A.process_force_style(_track);
+}
 
 #pragma mark - Subtitle worker
 
@@ -333,12 +358,16 @@ static const char *kAssHeader =
     if (_codecPrivate.length) {
         A.process_codec_private(_track, (char *)_codecPrivate.bytes, (int)_codecPrivate.length);
     } else {
-        A.process_codec_private(_track, (char *)kAssHeader, (int)strlen(kAssHeader));
+        NSString *header = [self defaultAssHeaderString];
+        const char *headerUTF8 = header.UTF8String;
+        A.process_codec_private(_track, (char *)headerUTF8, (int)strlen(headerUTF8));
     }
+    [self workerApplyFontOverride];
 
     A.set_frame_size(_renderer, _lastW > 0 ? _lastW : 1280, _lastH > 0 ? _lastH : 720);
     A.set_storage_size(_renderer, _lastW > 0 ? _lastW : 1280, _lastH > 0 ? _lastH : 720);
-    A.set_fonts(_renderer, NULL, "Helvetica", ASS_FONTPROVIDER_CORETEXT, NULL, 1);
+    const char *defaultFamily = _fontFamily.length ? _fontFamily.UTF8String : "PingFang SC";
+    A.set_fonts(_renderer, NULL, defaultFamily, ASS_FONTPROVIDER_CORETEXT, NULL, 1);
     A.set_hinting(_renderer, ASS_HINTING_LIGHT);
     A.set_margins(_renderer, 0, 0, 0, 0);
     A.set_font_scale(_renderer, _fontScale > 0 ? _fontScale : 1.0);
@@ -368,8 +397,11 @@ static const char *kAssHeader =
     if (!useDefault && _codecPrivate.length) {
         A.process_codec_private(_track, (char *)_codecPrivate.bytes, (int)_codecPrivate.length);
     } else {
-        A.process_codec_private(_track, (char *)kAssHeader, (int)strlen(kAssHeader));
+        NSString *header = [self defaultAssHeaderString];
+        const char *headerUTF8 = header.UTF8String;
+        A.process_codec_private(_track, (char *)headerUTF8, (int)strlen(headerUTF8));
     }
+    [self workerApplyFontOverride];
 }
 
 - (void)poisonForGen:(uint64_t)gen reason:(NSString *)reason {
@@ -749,6 +781,7 @@ static const char *kAssHeader =
     dispatch_async(_assQueue, ^{
         self->_codecPrivate = nil;
         self->_externalTrackActive = NO;
+        self->_externalPlainText = nil;
         self->_overlapWarned = NO;
         self->_texture = nil;
         std::vector<uint8_t>().swap(self->_canvas);
@@ -775,6 +808,36 @@ static const char *kAssHeader =
             assApi().set_font_scale(self->_renderer, scale);
             [self workerResetDynamicState];
         }
+    });
+}
+
+- (void)setFontFamily:(NSString *)family {
+    NSString *copied = family.length ? [family copy] : @"PingFang SC";
+    dispatch_async(_assQueue, ^{
+        if ([self->_fontFamily isEqualToString:copied]) return;
+        self->_fontFamily = copied;
+        AssApi &A = assApi();
+        if (self->_renderer) {
+            A.set_fonts(self->_renderer, NULL, copied.UTF8String,
+                        ASS_FONTPROVIDER_CORETEXT, NULL, 1);
+        }
+        // ponytail: the library-wide style override covers authored ASS with
+        // no event replay. Unstyled text is rebuilt with the new default
+        // header; external SRT is replayed from source, embedded cues apply
+        // from the next event.
+        [self workerApplyFontOverride];
+        if (!self->_track || self->_codecPrivate.length) return;
+        if (self->_externalTrackActive) {
+            if (!self->_externalPlainText.length) return;
+            [self workerRebuildTrackWithDefaultHeader:YES];
+            if (!self->_track) return;
+            NSString *script = [self assFromSrtText:self->_externalPlainText];
+            const char *utf8 = script.UTF8String;
+            A.process_data(self->_track, (char *)utf8, (int)strlen(utf8));
+        } else {
+            [self workerRebuildTrackWithDefaultHeader:YES];
+        }
+        [self workerResetDynamicState];
     });
 }
 
@@ -914,7 +977,9 @@ static NSString *sanitizeSubtitleLines(NSString *text, unsigned logId) {
         // Feed the default header first so converted SRT content inherits the
         // 1280x720 PlayRes instead of libass's 384x288 fallback. External ASS
         // content can override PlayRes when its script is processed next.
-        A.process_codec_private(tmp, (char *)kAssHeader, (int)strlen(kAssHeader));
+        NSString *header = [self defaultAssHeaderString];
+        const char *headerUTF8 = header.UTF8String;
+        A.process_codec_private(tmp, (char *)headerUTF8, (int)strlen(headerUTF8));
         const char *utf8 = script.UTF8String;
         A.process_data(tmp, (char *)utf8, (int)strlen(utf8));
         enum { kMaxLoadedEvents = 200000 };
@@ -935,11 +1000,13 @@ static NSString *sanitizeSubtitleLines(NSString *text, unsigned logId) {
             return;
         }
 
+        self->_externalPlainText = isASS ? nil : [body copy];
         ASS_Track *old = self->_track;
         self->_track = tmp;
         self->_externalTrackActive = YES;
         self->_hasSubtitles.store(true);
         A.free_track(old);
+        [self workerApplyFontOverride];
         [self workerResetDynamicState];
         if (spDebug()) {
             SPLOG(@"[Subtitle] 外挂字幕已提交：%d 条事件 PlayRes=%dx%d",
@@ -954,7 +1021,10 @@ static NSString *sanitizeSubtitleLines(NSString *text, unsigned logId) {
     NSMutableString *ass = [NSMutableString string];
     [ass appendString:@"[Script Info]\nScriptType: v4.00+\n\n"];
     [ass appendString:@"[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"];
-    [ass appendString:@"Style: Default,Helvetica,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,0,2,40,40,40,1\n\n"];
+    NSString *family = _fontFamily.length ? _fontFamily : @"PingFang SC";
+    [ass appendString:[NSString stringWithFormat:
+        @"Style: Default,%@,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2,0,2,40,40,40,1\n\n",
+        family]];
     [ass appendString:@"[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"];
     NSUInteger idx = 0;
     NSCharacterSet *ws = [NSCharacterSet whitespaceCharacterSet];

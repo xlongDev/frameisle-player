@@ -260,15 +260,15 @@ function BrandIcon({ className = "", eager = false }) {
   return (
     <picture className={`brand-icon ${className}`}>
       <source
-        srcSet="/assets/frameisle-icon-256.webp 256w, /assets/frameisle-icon-512.webp 512w"
-        type="image/webp"
+        srcSet="/assets/frameisle-icon-rounded-256.png 256w, /assets/frameisle-icon-rounded-512.png 512w"
+        type="image/png"
       />
       <img
         alt=""
         decoding="async"
         fetchPriority={eager ? "high" : "auto"}
         loading={eager ? "eager" : "lazy"}
-        src="/assets/frameisle-icon.png"
+        src="/assets/frameisle-icon-rounded.png"
       />
     </picture>
   );
