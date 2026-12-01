@@ -197,6 +197,25 @@ enum MainMenuBuilder {
         }
         sizeItem.submenu = sizeMenu
         subMenu.addItem(sizeItem)
+        let positionItem = NSMenuItem(title: L("menu.subtitlePosition"), action: nil, keyEquivalent: "")
+        let positionMenu = NSMenu(title: L("menu.subtitlePosition"))
+        positionMenu.identifier = NSUserInterfaceItemIdentifier("sp.subtitlePosition")
+        positionMenu.delegate = trackMenuDelegate
+        for (name, steps) in [
+            (L("menu.subtitlePosition.higher"), 2),
+            (L("menu.subtitlePosition.slightlyHigher"), 1),
+            (L("menu.subtitlePosition.default"), 0),
+            (L("menu.subtitlePosition.slightlyLower"), -1),
+            (L("menu.subtitlePosition.lower"), -2),
+        ] {
+            let item = NSMenuItem(title: name,
+                                  action: #selector(PlayerViewController.subtitlePositionAction(_:)),
+                                  keyEquivalent: "")
+            item.tag = steps
+            positionMenu.addItem(item)
+        }
+        positionItem.submenu = positionMenu
+        subMenu.addItem(positionItem)
         subMenu.addItem(withTitle: L("menu.subtitleFont"),
                         action: #selector(PlayerViewController.subtitleFontAction(_:)),
                         keyEquivalent: "")

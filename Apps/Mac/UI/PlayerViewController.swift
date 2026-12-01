@@ -351,6 +351,7 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
         let c = SPPlayerCore(view: playerView)
         c.delegate = self
         c.setSubtitleFontFamily(SPSubtitleFontSettings.family)
+        c.setSubtitleVerticalOffset(SPSubtitlePositionSettings.offset)
 
         core = c
 
@@ -2928,6 +2929,8 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
             core?.setSubtitleScale(scale)
         case .setSubtitleFont(let family):
             core?.setSubtitleFontFamily(family)
+        case .setSubtitlePosition(let steps):
+            core?.setSubtitleVerticalOffset(Double(steps) * SPSubtitlePositionSettings.stepFraction)
         case .setFrameInterpolation(let enabled):
             applyFrameInterpolationMode(enabled ? .doubleRate : .off)
         case .setXDR(let enabled):
@@ -3463,6 +3466,11 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
 
     @objc func subtitleScaleAction(_ sender: NSMenuItem) {
         perform(.setSubtitleScale(Double(sender.tag) / 100.0))
+    }
+
+    @objc func subtitlePositionAction(_ sender: NSMenuItem) {
+        SPSubtitlePositionSettings.steps = sender.tag
+        perform(.setSubtitlePosition(sender.tag))
     }
 
     @objc func subtitleFontAction(_ sender: Any?) {
@@ -4322,6 +4330,11 @@ extension PlayerViewController: NSMenuDelegate {
             let cur = core?.subtitleScale ?? 1.0
             for item in menu.items {
                 item.state = abs(Double(item.tag) / 100.0 - cur) < 0.01 ? .on : .off
+            }
+        case "sp.subtitlePosition":
+            let cur = SPSubtitlePositionSettings.steps
+            for item in menu.items {
+                item.state = item.tag == cur ? .on : .off
             }
         case "sp.recentPlays":
 

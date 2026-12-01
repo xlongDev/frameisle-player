@@ -218,6 +218,10 @@ NS_SWIFT_UI_ACTOR
 - (void)setSubtitleFontFamily:(NSString *)family;
 @property (nonatomic, readonly, copy) NSString *subtitleFontFamily;
 @property (nonatomic, readonly) BOOL subtitleFontCustomizable;
+// Vertical offset as a fraction of frame height; positive moves subtitles up.
+// Clamped to -0.1...0.1 and applies to text and bitmap tracks.
+- (void)setSubtitleVerticalOffset:(double)offset;
+@property (nonatomic, readonly) double subtitleVerticalOffset;
 
 // Begin a generated virtual track by stopping embedded packets, clearing the
 // renderer and loading the supplied ASS header. The container track index is -1;

@@ -142,6 +142,7 @@ enum PlayerCommand: Equatable {
     case selectAudioTrack(Int)
     case setSubtitleScale(Double)
     case setSubtitleFont(String)
+    case setSubtitlePosition(Int)
     case toggleFrameInterpolation
     case setFrameInterpolation(Bool)
     case toggleXDR
@@ -188,6 +189,25 @@ enum SPSubtitleFontSettings {
         }
         set { UserDefaults.standard.set(newValue, forKey: familyKey) }
     }
+}
+
+enum SPSubtitlePositionSettings {
+    static let stepsKey = "sp.subtitle.positionSteps"
+    static let stepFraction = 0.05
+    static let stepLimit = 2
+
+    static var steps: Int {
+        get {
+            min(stepLimit, max(-stepLimit, UserDefaults.standard.integer(forKey: stepsKey)))
+        }
+        set {
+            UserDefaults.standard.set(
+                min(stepLimit, max(-stepLimit, newValue)), forKey: stepsKey
+            )
+        }
+    }
+
+    static var offset: Double { Double(steps) * stepFraction }
 }
 
 enum PlayerCommandPolicy {
@@ -237,6 +257,10 @@ enum PlayerCommandPolicy {
         case .setSubtitleFont(let family):
             let trimmed = family.trimmingCharacters(in: .whitespacesAndNewlines)
             return trimmed.isEmpty ? nil : .setSubtitleFont(trimmed)
+        case .setSubtitlePosition(let steps):
+            return .setSubtitlePosition(
+                min(SPSubtitlePositionSettings.stepLimit,
+                    max(-SPSubtitlePositionSettings.stepLimit, steps)))
         case .stepFrame(let delta):
             guard delta != 0 else { return nil }
             return .stepFrame(delta < 0 ? -1 : 1)

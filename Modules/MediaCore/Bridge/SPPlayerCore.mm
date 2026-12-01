@@ -650,6 +650,7 @@ static bool spFlacNativeMd5Wanted(const AVCodecParameters *par, spresil::FlacStr
     std::atomic<int64_t> _subLoadGen;
     NSInteger _currentSubtitleTrackPub;
     double _subtitleScale;
+    double _subtitleVerticalOffset;
     NSString *_hdrDescription;
     NSString *_hdrStaticDetail;
     NSString *_hdrCodecName;
@@ -1298,6 +1299,7 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
         _currentAudioTrackPub.store(-1);
         _currentSubtitleTrackPub = -1;
         _subtitleScale = 1.0;
+        _subtitleVerticalOffset = 0.0;
         _subtitleFontFamily = @"PingFang SC";
         _subtitleActive = NO;
         _subtitleIsBitmap.store(false);
@@ -5471,6 +5473,16 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
     if (spDebug()) SPLOG(@"[Track] 字幕大小=%.2f", s);
 }
 
+- (void)setSubtitleVerticalOffset:(double)offset {
+    double o = MAX(-0.1, MIN(offset, 0.1));
+    if (fabs(o - _subtitleVerticalOffset) < 0.0001) return;
+    _subtitleVerticalOffset = o;
+    [self refreshSubtitleDisplay];
+    if (spDebug()) SPLOG(@"[Track] 字幕位置=%.2f", o);
+}
+
+- (double)subtitleVerticalOffset { return _subtitleVerticalOffset; }
+
 - (void)setSubtitleFontFamily:(NSString *)family {
     NSString *trimmed = [family stringByTrimmingCharactersInSet:
                          [NSCharacterSet whitespaceAndNewlineCharacterSet]];
@@ -8118,8 +8130,11 @@ static void spApplyDecodeQoS() {
             CGFloat scale = MAX(0.25, MIN((CGFloat)_subtitleScale, 3.0));
             CGFloat w = _lastViewportPx.width * scale;
             CGFloat h = _lastViewportPx.height * scale;
+            // ponytail: shift the whole composited frame; the shader discards
+            // out-of-viewport pixels, so authored cue positions stay intact.
+            CGFloat dy = (CGFloat)_subtitleVerticalOffset * _lastViewportPx.height;
             _renderer.subtitleRect = CGRectMake((_lastViewportPx.width - w) / 2.0,
-                                                (_lastViewportPx.height - h) / 2.0,
+                                                (_lastViewportPx.height - h) / 2.0 - dy,
                                                 w, h);
         } else if (_renderer.subtitleTexture) {
             _renderer.subtitleTexture = nil;
@@ -8139,7 +8154,11 @@ static void spApplyDecodeQoS() {
     if (subTex) {
         _renderer.subtitleTexture = subTex;
         CGPoint o = _subtitleRenderer.textureOrigin;
-        _renderer.subtitleRect = CGRectMake(o.x, o.y, subTex.width, subTex.height);
+        // ponytail: shift the composited bbox instead of re-rendering through
+        // libass margins; this also respects authored ASS/top-anchored cues.
+        // Viewport y grows downward, so a positive offset moves subtitles up.
+        CGFloat dy = (CGFloat)_subtitleVerticalOffset * _lastViewportPx.height;
+        _renderer.subtitleRect = CGRectMake(o.x, o.y - dy, subTex.width, subTex.height);
     } else if (_renderer.subtitleTexture) {
         _renderer.subtitleTexture = nil;
     }
