@@ -13,9 +13,9 @@ preferences can undercount. Treat requests as untrusted, not billing evidence.
 - Automatic checks stay enabled by default, with Sparkle's existing cadence.
   Manual checks send the same fields. Switching automatic checks off stops
   automatic requests, not user-initiated requests.
-- The app lazily creates a UUID in local preferences and attaches `khua_usage`
-  and format version `khua_usage_v=1` only to the exact official HTTPS feed.
-  The version is read from Sparkle's existing `Khua/<version> Sparkle/<version>`
+- The app lazily creates a UUID in local preferences and attaches `frameisle_usage`
+  and format version `frameisle_usage_v=1` only to the exact official HTTPS feed.
+  The version is read from Sparkle's existing `Frameisle/<version> Sparkle/<version>`
   User-Agent. No hardware-derived identifier is used.
 - Only successful GET appcasts with valid fields are counted. HEAD, old clients,
   unrelated routes, malformed input, and feed errors do not create rows.
@@ -32,8 +32,8 @@ preferences can undercount. Treat requests as untrusted, not billing evidence.
 
 ## Deployment
 
-Production D1 is `khua-update-usage`; staging D1 is
-`khua-update-usage-staging`. They are isolated from each other and from local
+Production D1 is `frameisle-update-usage`; staging D1 is
+`frameisle-update-usage-staging`. They are isolated from each other and from local
 tests. Database IDs are binding identifiers, not credentials. Apply migrations
 before deploying the corresponding Worker:
 

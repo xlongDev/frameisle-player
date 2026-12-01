@@ -25,7 +25,7 @@ All notable public releases will be documented here.
 
 ## 0.5.1
 
-- Show the full product name, Khua Player, in About while keeping Khua as the
+- Show the full product name, Frameisle Player, in About while keeping Frameisle as the
   short name in the Dock, Finder, application menu, and app bundle.
 
 ## 0.5.0
@@ -93,7 +93,7 @@ All notable public releases will be documented here.
   audio-rate transitions, and HDR/SDR color handling.
 - Deferred automatic-updater initialization until playback is idle and moved
   screenshot encoding and file writes off the main thread.
-- Established the standalone Khua public repository.
+- Established the standalone Frameisle public repository.
 - Added reproducible local builds, bundle verification, App Store project
   configuration, privacy metadata, licensing material, and app icon assets.
 - Expanded the interface from English and Simplified Chinese to 17 locales,

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Khua Player — 為速度而生的多媒體播放器",
+    "title": "Frameisle Player — 為速度而生的多媒體播放器",
     "description": "專為 Apple 晶片打造的快速開源播放器。支援 Motion+ 補幀、本機字幕生成與翻譯，並盡力播放損壞或尚未下載完成的影片。"
   },
   "nav": [
@@ -32,7 +32,7 @@
   },
   "performance": {
     "title": "為你的 Mac，\n發揮*效能*。",
-    "description": "Khua 專為 Apple 晶片設計。格式允許時，影片由晶片的專用媒體引擎解碼，再直接送往螢幕。快速開啟，流暢播放 4K 與 HDR，讓 Mac 有餘力處理其他工作。",
+    "description": "Frameisle 專為 Apple 晶片設計。格式允許時，影片由晶片的專用媒體引擎解碼，再直接送往螢幕。快速開啟，流暢播放 4K 與 HDR，讓 Mac 有餘力處理其他工作。",
     "note": "僅支援 Apple 晶片，不支援 Intel Mac。",
     "facts": [
       "硬體影片解碼",
@@ -74,7 +74,7 @@
   },
   "resilience": {
     "title": "檔案壞了，\n也盡力*播放*。",
-    "description": "下載到一半、還在錄製，或中間有損壞的影片，Khua 都會盡力讀取可播放的部分。在記憶體中修復，不更動原始檔案；無法恢復的部分會跳過，並在時間軸標記。下載中的檔案一旦可以讀取就開始播放，後續資料抵達後繼續。",
+    "description": "下載到一半、還在錄製，或中間有損壞的影片，Frameisle 都會盡力讀取可播放的部分。在記憶體中修復，不更動原始檔案；無法恢復的部分會跳過，並在時間軸標記。下載中的檔案一旦可以讀取就開始播放，後續資料抵達後繼續。",
     "note": "並非所有損壞檔案都能播放；無法播放時會說明原因。",
     "label": "使用影片色彩的時間軸：琥珀色與紅色表示受損片段，灰色表示尚未下載。",
     "progress": "下載中 {p}%",
@@ -90,7 +90,7 @@
   "subtitles": {
     "eyebrow": "本機字幕",
     "title": "沒有字幕？\n現在*有了*。",
-    "description": "Khua 在 Mac 上辨識影片中的語音並生成字幕，也能翻譯新生成或現有的文字字幕。譯文顯示在原文上方，字幕邊生成邊顯示，完成後可儲存為影片旁的 SRT 檔案。",
+    "description": "Frameisle 在 Mac 上辨識影片中的語音並生成字幕，也能翻譯新生成或現有的文字字幕。譯文顯示在原文上方，字幕邊生成邊顯示，完成後可儲存為影片旁的 SRT 檔案。",
     "note": "需要 macOS 26。支援語言依 macOS 而定，首次使用時系統可能下載語言模型。",
     "label": "影片中的雙語字幕：繁體中文譯文在日文原文上方。",
     "status": "辨識中 {p}%，字幕已生成至 {t}",
@@ -119,7 +119,7 @@
   },
   "quickLook": {
     "title": "按下空白鍵，\n也能看 *MKV*。",
-    "description": "在 Finder 選取支援的影片，按空白鍵即可直接播放，MKV 也不例外。Khua 的「快速查看」延伸功能內建播放引擎，讓更多格式都能快速查看。",
+    "description": "在 Finder 選取支援的影片，按空白鍵即可直接播放，MKV 也不例外。Frameisle 的「快速查看」延伸功能內建播放引擎，讓更多格式都能快速查看。",
     "label": "示意圖：在 Finder 選取 MKV，按空白鍵使用快速查看播放。",
     "folder": "影片",
     "favorites": "喜好項目",
@@ -130,12 +130,12 @@
       "文件"
     ],
     "key": "空白鍵",
-    "openWith": "使用 Khua 開啟"
+    "openWith": "使用 Frameisle 開啟"
   },
   "size": {
     "eyebrow": "天生輕巧",
     "title": "關閉時安靜，\n開啟時*輕盈*。",
-    "description": "Khua 關閉後不保留常駐選單列程式或背景更新程式。支援的格式交由專用媒體引擎解碼，減少 CPU 負擔，App 本身也十分輕巧。",
+    "description": "Frameisle 關閉後不保留常駐選單列程式或背景更新程式。支援的格式交由專用媒體引擎解碼，減少 CPU 負擔，App 本身也十分輕巧。",
     "note": "目前約 20 MB。"
   },
   "privacy": {
@@ -145,7 +145,7 @@
   },
   "openSource": {
     "title": "已經開源，\n歡迎*看看*。",
-    "description": "Khua Player 的程式碼已在 GitHub 公開，採用 MIT 授權。歡迎研究、自行建置、貢獻修正，或回報問題與想法。",
+    "description": "Frameisle Player 的程式碼已在 GitHub 公開，採用 MIT 授權。歡迎研究、自行建置、貢獻修正，或回報問題與想法。",
     "action": "瀏覽 GitHub"
   },
   "details": {
@@ -192,9 +192,9 @@
   },
   "closing": {
     "eyebrow": "隨時開始",
-    "title": "下載 Khua Player，\n按下*播放*。",
+    "title": "下載 Frameisle Player，\n按下*播放*。",
     "description": "適用於 Apple 晶片 Mac，需 macOS 14 或以上版本。",
-    "download": "下載 Khua Player"
+    "download": "下載 Frameisle Player"
   },
   "footer": {
     "tagline": "快速、注重隱私、開源的 macOS 播放器。",
@@ -208,11 +208,11 @@
     "playMotion": "繼續動畫",
     "pauseMotion": "暫停動畫",
     "skip": "跳至主要內容",
-    "home": "Khua Player 首頁",
+    "home": "Frameisle Player 首頁",
     "navigation": "主要導覽",
-    "discover": "探索 Khua Player",
+    "discover": "探索 Frameisle Player",
     "formats": "支援的格式",
-    "download": "下載最新的 Khua Player DMG"
+    "download": "下載最新的 Frameisle Player DMG"
   },
   "releases": {
     "title": "版本記錄",
@@ -222,7 +222,7 @@
     "error": "暫時無法取得版本資訊，請稍後重新整理。",
     "latest": "最新版",
     "build": "建置",
-    "back": "← 返回 Khua Player",
+    "back": "← 返回 Frameisle Player",
     "source": "GitHub 原始碼",
     "englishNotes": "此版本的更新說明暫時僅提供英文。"
   },
@@ -237,7 +237,7 @@
       "安裝更新前會驗證更新摘要與安裝包的簽章。"
     ],
     "0.5.1": [
-      "App 名稱使用 Khua，「關於」視窗使用完整名稱 Khua Player。",
+      "App 名稱使用 Frameisle，「關於」視窗使用完整名稱 Frameisle Player。",
       "通過 Developer ID 簽署與 Apple 公證，App 與磁碟映像檔均附有公證票證。"
     ]
   }

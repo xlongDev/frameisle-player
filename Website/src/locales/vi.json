@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Khua Player — Trình phát được tạo nên vì tốc độ",
+    "title": "Frameisle Player — Trình phát được tạo nên vì tốc độ",
     "description": "Trình phát mã nguồn mở, nhanh gọn cho Mac dùng chip Apple. Motion+, tăng độ sáng, phụ đề xử lý tại máy và phát phần có thể đọc của tệp hỏng hoặc chưa tải xong."
   },
   "nav": [
@@ -32,7 +32,7 @@
   },
   "performance": {
     "title": "Dành cho con chip\ntrong *Mac* của bạn.",
-    "description": "Khua được thiết kế riêng cho chip Apple. Với định dạng được hỗ trợ, bộ xử lý đa phương tiện chuyên dụng giải mã video và đưa khung hình thẳng lên màn hình. Mở nhanh, phát 4K và HDR mượt mà, để Mac còn dư sức cho công việc khác.",
+    "description": "Frameisle được thiết kế riêng cho chip Apple. Với định dạng được hỗ trợ, bộ xử lý đa phương tiện chuyên dụng giải mã video và đưa khung hình thẳng lên màn hình. Mở nhanh, phát 4K và HDR mượt mà, để Mac còn dư sức cho công việc khác.",
     "note": "Chỉ hỗ trợ chip Apple. Không hỗ trợ Mac Intel.",
     "facts": [
       "Giải mã bằng phần cứng",
@@ -74,8 +74,8 @@
   },
   "resilience": {
     "title": "Tệp bị hỏng?\nVẫn cố gắng *phát*.",
-    "description": "Tải xuống bị gián đoạn, tệp đang ghi, đoạn video bị hỏng: Khua cố phát mọi phần còn đọc được. Sửa trong bộ nhớ, không đổi tệp gốc; bỏ qua phần không thể phục hồi và đánh dấu trên dòng thời gian. Với tệp đang tải, tiếp tục phát khi có thêm dữ liệu.",
-    "note": "Không phải tệp hỏng nào cũng phát được. Khua giải thích nguyên nhân nếu không thể phát.",
+    "description": "Tải xuống bị gián đoạn, tệp đang ghi, đoạn video bị hỏng: Frameisle cố phát mọi phần còn đọc được. Sửa trong bộ nhớ, không đổi tệp gốc; bỏ qua phần không thể phục hồi và đánh dấu trên dòng thời gian. Với tệp đang tải, tiếp tục phát khi có thêm dữ liệu.",
+    "note": "Không phải tệp hỏng nào cũng phát được. Frameisle giải thích nguyên nhân nếu không thể phát.",
     "label": "Dòng thời gian theo màu video: vùng hỏng màu vàng và đỏ, phần chưa tải màu xám.",
     "progress": "Đang tải {p}%",
     "done": "Đã tải xong",
@@ -90,7 +90,7 @@
   "subtitles": {
     "eyebrow": "Phụ đề trên Mac của bạn",
     "title": "Chưa có phụ đề?\nGiờ thì *có*.",
-    "description": "Khua tạo phụ đề từ âm thanh video ngay trên Mac, rồi dịch phụ đề mới hoặc văn bản có sẵn. Bản dịch nằm trên dòng gốc. Dòng nào tạo xong sẽ hiển thị ngay; kết quả có thể lưu thành SRT cạnh video.",
+    "description": "Frameisle tạo phụ đề từ âm thanh video ngay trên Mac, rồi dịch phụ đề mới hoặc văn bản có sẵn. Bản dịch nằm trên dòng gốc. Dòng nào tạo xong sẽ hiển thị ngay; kết quả có thể lưu thành SRT cạnh video.",
     "note": "Cần macOS 26. Ngôn ngữ tùy thuộc macOS; hệ thống có thể tải mô hình ngôn ngữ trong lần đầu sử dụng.",
     "label": "Bản dịch tiếng Việt nằm trên dòng gốc tiếng Nhật.",
     "status": "Đang chép lời {p}% · phụ đề sẵn sàng đến {t}",
@@ -119,7 +119,7 @@
   },
   "quickLook": {
     "title": "Nhấn phím cách.\nKể cả *MKV*.",
-    "description": "Chọn video được hỗ trợ trong Finder, nhấn phím cách là phát ngay, kể cả MKV. Tiện ích Xem nhanh của Khua tích hợp bộ máy phát riêng, hỗ trợ xem trước nhiều định dạng hơn.",
+    "description": "Chọn video được hỗ trợ trong Finder, nhấn phím cách là phát ngay, kể cả MKV. Tiện ích Xem nhanh của Frameisle tích hợp bộ máy phát riêng, hỗ trợ xem trước nhiều định dạng hơn.",
     "label": "Minh họa: chọn MKV trong Finder rồi nhấn phím cách để phát bằng Xem nhanh.",
     "folder": "Phim",
     "favorites": "Mục ưa thích",
@@ -130,12 +130,12 @@
       "Tài liệu"
     ],
     "key": "Phím cách",
-    "openWith": "Mở bằng Khua"
+    "openWith": "Mở bằng Frameisle"
   },
   "size": {
     "eyebrow": "Nhẹ từ thiết kế",
     "title": "Đóng thì yên.\nMở thì *nhẹ*.",
-    "description": "Khi đóng Khua, không còn ứng dụng phụ trên thanh menu hay trình cập nhật chạy nền. Các định dạng được hỗ trợ dùng bộ xử lý đa phương tiện để giảm tải CPU. Bản thân ứng dụng cũng nhỏ gọn.",
+    "description": "Khi đóng Frameisle, không còn ứng dụng phụ trên thanh menu hay trình cập nhật chạy nền. Các định dạng được hỗ trợ dùng bộ xử lý đa phương tiện để giảm tải CPU. Bản thân ứng dụng cũng nhỏ gọn.",
     "note": "Hiện khoảng 20 MB."
   },
   "privacy": {
@@ -145,7 +145,7 @@
   },
   "openSource": {
     "title": "Mã nguồn mở.\nTự mình *khám phá*.",
-    "description": "Mã nguồn Khua Player có trên GitHub theo giấy phép MIT. Tìm hiểu cách hoạt động, tự biên dịch hoặc đóng góp bản sửa. Mọi báo lỗi và ý tưởng đều được chào đón.",
+    "description": "Mã nguồn Frameisle Player có trên GitHub theo giấy phép MIT. Tìm hiểu cách hoạt động, tự biên dịch hoặc đóng góp bản sửa. Mọi báo lỗi và ý tưởng đều được chào đón.",
     "action": "Khám phá trên GitHub"
   },
   "details": {
@@ -192,9 +192,9 @@
   },
   "closing": {
     "eyebrow": "Khi bạn sẵn sàng",
-    "title": "Tải Khua Player.\nNhấn *phát*.",
+    "title": "Tải Frameisle Player.\nNhấn *phát*.",
     "description": "Dành cho Mac dùng chip Apple với macOS 14 trở lên.",
-    "download": "Tải Khua Player"
+    "download": "Tải Frameisle Player"
   },
   "footer": {
     "tagline": "Trình phát macOS nhanh, riêng tư và mã nguồn mở.",
@@ -208,11 +208,11 @@
     "playMotion": "Tiếp tục hiệu ứng",
     "pauseMotion": "Tạm dừng hiệu ứng",
     "skip": "Đến nội dung chính",
-    "home": "Trang chủ Khua Player",
+    "home": "Trang chủ Frameisle Player",
     "navigation": "Điều hướng chính",
-    "discover": "Khám phá Khua Player",
+    "discover": "Khám phá Frameisle Player",
     "formats": "Định dạng được hỗ trợ",
-    "download": "Tải DMG Khua Player mới nhất"
+    "download": "Tải DMG Frameisle Player mới nhất"
   },
   "releases": {
     "title": "Lịch sử phiên bản",
@@ -222,7 +222,7 @@
     "error": "Chưa lấy được thông tin phiên bản. Vui lòng tải lại sau.",
     "latest": "Mới nhất",
     "build": "Bản dựng",
-    "back": "← Về Khua Player",
+    "back": "← Về Frameisle Player",
     "source": "Mã nguồn trên GitHub",
     "englishNotes": "Ghi chú phiên bản này được cung cấp bằng tiếng Anh."
   },
@@ -237,7 +237,7 @@
       "Xác minh chữ ký của nguồn cập nhật và gói cài đặt trước khi cài."
     ],
     "0.5.1": [
-      "Ứng dụng mang tên Khua; cửa sổ Giới thiệu dùng Khua Player.",
+      "Ứng dụng mang tên Frameisle; cửa sổ Giới thiệu dùng Frameisle Player.",
       "Đã ký Developer ID và công chứng Apple; vé công chứng được đính kèm ứng dụng và ảnh đĩa."
     ]
   }

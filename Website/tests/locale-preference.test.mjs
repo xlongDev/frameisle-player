@@ -9,11 +9,11 @@ function deferred() {
   const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
   return { promise, resolve, reject };
 }
-function host({ url = "https://khua.app/", languages = ["en-US"], saved, legacy, blocked = false } = {}) {
+function host({ url = "https://frameisle.example/", languages = ["en-US"], saved, legacy, blocked = false } = {}) {
   const target = new EventTarget();
   const storage = new Map();
   if (saved) storage.set(manualLocaleKey, saved);
-  if (legacy) storage.set("khua-site-locale", legacy);
+  if (legacy) storage.set("frameisle-site-locale", legacy);
   const timers = new Map();
   let timerId = 0;
   target.location = new URL(url);
@@ -59,26 +59,26 @@ test("legacy guesses never become manual preferences, and auto follows languagec
   browser.emit("languagechange");
   assert.equal(preference.getSnapshot().locale, "zh-Hant");
   assert.equal(browser.storage.get(manualLocaleKey), undefined);
-  assert.equal(browser.storage.get("khua-site-locale"), "en");
+  assert.equal(browser.storage.get("frameisle-site-locale"), "en");
   stop();
 });
 
 test("shared URLs override this visit only, preserving the saved manual preference", () => {
-  const browser = host({ saved: "de", url: "https://khua.app/?lang=ja&ref=friend#formats" });
+  const browser = host({ saved: "de", url: "https://frameisle.example/?lang=ja&ref=friend#formats" });
   const preference = createLocalePreference(browser, noLookup);
   const stop = preference.subscribe(() => {});
   assert.equal(preference.getSnapshot().locale, "ja");
   assert.equal(preference.getSnapshot().source, "url");
   assert.equal(browser.storage.get(manualLocaleKey), "de");
   assert.equal(localeHref("/releases", preference.getSnapshot().linkLocale), "/releases?lang=ja");
-  browser.location = new URL("https://khua.app/");
+  browser.location = new URL("https://frameisle.example/");
   browser.emit("popstate");
   assert.equal(preference.getSnapshot().locale, "de");
   stop();
 });
 
 test("manual selection persists without losing query or hash and accepts only languages", () => {
-  const browser = host({ url: "https://khua.app/?ref=friend#formats", languages: ["fr-CA"] });
+  const browser = host({ url: "https://frameisle.example/?ref=friend#formats", languages: ["fr-CA"] });
   const preference = createLocalePreference(browser, noLookup);
   const stop = preference.subscribe(() => {});
   preference.choose("ja");
@@ -138,7 +138,7 @@ test("late region responses cannot override a manual choice or newer browser lan
     await flush();
     if (action === "manual") preference.choose("fr");
     if (action === "browser") { browser.navigator.languages = ["fr-CA"]; browser.emit("languagechange"); }
-    if (action === "url") { browser.location = new URL("https://khua.app/?lang=fr"); browser.emit("popstate"); }
+    if (action === "url") { browser.location = new URL("https://frameisle.example/?lang=fr"); browser.emit("popstate"); }
     assert.equal(signal.aborted, true);
     answer.resolve("ja");
     await flush();
@@ -181,7 +181,7 @@ test("blocked storage, navigator.language fallback and cross-tab manual changes 
   assert.equal(preference.getSnapshot().locale, "nl");
   stop();
   assert.equal(createLocalePreference(browser, noLookup).getSnapshot().locale, "nl");
-  browser.location = new URL("https://khua.app/");
+  browser.location = new URL("https://frameisle.example/");
   assert.equal(createLocalePreference(browser, noLookup).getSnapshot().locale, "pt");
   const second = host();
   const synced = createLocalePreference(second, noLookup);

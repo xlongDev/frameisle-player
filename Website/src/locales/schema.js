@@ -10,9 +10,9 @@ export function expandMessages(m, locale) {
   const turbo = m.boosts.turbo;
   return {
     meta: { languageName: locale.name, documentTitle: m.meta.title, description: m.meta.description },
-    nav: { brand: "Khua Player", links: m.nav.map((label, index) => ({ label, target: targets[index] })), primaryAction: m.download },
+    nav: { brand: "Frameisle Player", links: m.nav.map((label, index) => ({ label, target: targets[index] })), primaryAction: m.download },
     hero: { ...m.hero, primaryAction: m.hero.download, secondaryAction: m.github, compatibility: m.compatibility },
-    performance: { ...m.performance, eyebrow: m.nav[0], diagram: { heading: m.performance.diagram.heading, caption: m.performance.diagram.caption, khua: { file: m.performance.diagram.file, layer: "Khua Player", bridge: "Metal · VideoToolbox", zeroCopy: m.performance.diagram.zeroCopy, chip: "Apple silicon" } } },
+    performance: { ...m.performance, eyebrow: m.nav[0], diagram: { heading: m.performance.diagram.heading, caption: m.performance.diagram.caption, frameisle: { file: m.performance.diagram.file, layer: "Frameisle Player", bridge: "Metal · VideoToolbox", zeroCopy: m.performance.diagram.zeroCopy, chip: "Apple silicon" } } },
     boosts: { ...m.boosts, eyebrow: m.nav[2],
       motion: { title: "Motion+", description: motion.description, note: motion.note, demo: motion },
       brightness: { title: "Brightness+", description: brightness.description, note: brightness.note, demo: { ...brightness, after: "Brightness+" } },

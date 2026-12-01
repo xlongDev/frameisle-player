@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-// A painted video frame showing bilingual subtitles the way Khua lays them out:
+// A painted video frame showing bilingual subtitles the way Frameisle lays them out:
 // the translation above the original line, with the app's own progress wording.
 const CUE_MS = 3400;
 const TOTAL_SECONDS = 2538;

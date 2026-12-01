@@ -1,4 +1,4 @@
-# Khua Website Design QA
+# Frameisle Website Design QA
 
 ## Evidence
 
@@ -7,7 +7,7 @@
 - Focused Hero implementation: `qa/current-hero-final.png` (1440 × 900 CSS px at device scale 1).
 - Full-view comparison: `qa/visual-qa-final.png` (3693 × 4897).
 - Focused typography comparison: `qa/visual-qa-hero-final.png` (2912 × 996).
-- Responsive matrix: `/tmp/khuaplayer-hero108-qa-20260902/hero-{en|zh}-{1440|1100|900|768|390|320}.png`.
+- Responsive matrix: `/tmp/frameisleplayer-hero108-qa-20260902/hero-{en|zh}-{1440|1100|900|768|390|320}.png`.
 - Browser-rendered implementation: `http://127.0.0.1:5173/`.
 
 Paths above are relative to `Website/` unless an explicit temporary path or URL
@@ -28,7 +28,7 @@ No actionable P0, P1, or P2 findings remain.
 - Fonts and typography: English display text uses Funnel Display Variable at weight 340, `-0.055em` tracking, and a 10.8vw desktop Hero scale. The Hero is deliberately split into three balanced lines: `A MEDIA PLAYER / BUILT FOR / EXTREME SPEED.` Chinese remains on the macOS PingFang stack at weight 500. Body and interface labels remain IBM Plex Sans and IBM Plex Mono.
 - Spacing and layout rhythm: the enlarged Hero fills substantially more of the first screen without colliding with the header, icon, description, CTAs, compatibility line, or scroll cue. Feature, metric, privacy, open-source, closing, and footer sections retain their established grid and vertical rhythm.
 - Colors and visual tokens: bone white, near-black, cobalt/cyan, vermilion registration marks, and foreground/background contrast are unchanged from the approved visual direction.
-- Image quality and asset fidelity: the supplied Khua app icon remains a sharp source asset with the existing shadow and crop. No visible source asset was replaced by a code-drawn approximation. Particle fields remain live Canvas artwork and keep the existing motion language.
+- Image quality and asset fidelity: the supplied Frameisle app icon remains a sharp source asset with the existing shadow and crop. No visible source asset was replaced by a code-drawn approximation. Particle fields remain live Canvas artwork and keep the existing motion language.
 - Copy and content: the `EXTREME SPEED` wording is preserved; only visual line breaks changed. English and Chinese content, navigation, CTA text, privacy message, open-source message, and 20 MB claim remain intact.
 - Responsiveness: all twelve bilingual viewport states have `scrollWidth === clientWidth`. H1 lines stay within the viewport and do not intersect the header, icon, or CTA group. Desktop uses three lines; 390 and 320 px naturally reflow to five lines.
 - Interaction and accessibility: language switching updates visible copy, document title, and `html lang`. Motion pause/play updates its accessible label and `aria-pressed` state. Controls remain visible and clickable.
@@ -74,15 +74,15 @@ Supersedes the Funnel Display findings above.
 ## Pass 4 — built-in macOS typography, performance diagram, Quick Look section (2026-09-02)
 
 - All web-font packages removed. Display: Helvetica Neue Bold; accent: Bodoni 72 Book Italic; body: Charter; UI and labels: Helvetica Neue Medium; mono only for diagram tags. Chinese: PingFang SC with Songti SC Black accents.
-- Performance section gained a two-route pipeline diagram (usual route vs Khua: VideoToolbox → Metal/IOSurface → screen) rendered in HTML/CSS and localized.
+- Performance section gained a two-route pipeline diagram (usual route vs Frameisle: VideoToolbox → Metal/IOSurface → screen) rendered in HTML/CSS and localized.
 - New Quick Look section after Formats with a window-framed screenshot placeholder; the "Previews in Finder" detail card was replaced by "More than one at a time".
 - Removed every "free" claim from the copy; open-source wording no longer promises that every line is public.
 - Verified: both locales at 1440/1100/900/768/390/320 px without horizontal overflow; zero console issues; build and Sites tests pass.
 
 ## Pass 5 — diagram fact check (2026-09-02)
 
-- The performance diagram now shows four layers on the Khua side: file, Khua, Metal · VideoToolbox, Apple silicon. Khua is no longer drawn as the only layer between file and chip; the Apple frameworks it calls are drawn as their own thin slab. Caption: "Between Khua and the chip there is nothing but Metal and VideoToolbox."
-- Ghost stack label changed from "Layers of software in between" to "Extra layers in between" (Khua is software too). Title changed to "A typical stack".
+- The performance diagram now shows four layers on the Frameisle side: file, Frameisle, Metal · VideoToolbox, Apple silicon. Frameisle is no longer drawn as the only layer between file and chip; the Apple frameworks it calls are drawn as their own thin slab. Caption: "Between Frameisle and the chip there is nothing but Metal and VideoToolbox."
+- Ghost stack label changed from "Layers of software in between" to "Extra layers in between" (Frameisle is software too). Title changed to "A typical stack".
 - Performance copy qualified: hardware decoding applies "wherever the format allows", since FFmpeg/dav1d software fallback exists.
 - File slabs are now opaque so slabs beneath no longer show through; leader lines start at the slab edge; both stacks share the same top edge and chip baseline in both locales.
 
@@ -101,11 +101,11 @@ Supersedes the Funnel Display findings above.
 ## Pass 8 — lightweight section reframed (2026-09-02)
 
 - Dropped the icon-with-caption visual ("One app. That's the whole install." says nothing a Mac user does not already assume). The section now uses the standard two-column layout with the compact particle field as its only visual.
-- New claim, checked against the codebase: nothing of Khua runs when it is closed (no helper apps, no menu bar agents, no background updater; Sparkle runs only inside the app in direct builds), decoding runs on the media engine rather than the CPU where formats allow, and the download is small. Headline: "Quiet when closed. Light when open." / "关掉即静，打开也轻。" Size remains a single small "About 20 MB today" note.
+- New claim, checked against the codebase: nothing of Frameisle runs when it is closed (no helper apps, no menu bar agents, no background updater; Sparkle runs only inside the app in direct builds), decoding runs on the media engine rather than the CPU where formats allow, and the download is small. Headline: "Quiet when closed. Light when open." / "关掉即静，打开也轻。" Size remains a single small "About 20 MB today" note.
 
 ## Pass 9 — subtitle wording (2026-09-02)
 
-- Every mention that could read as "downloads subtitles for you" was rewritten to say Khua loads embedded subtitles and subtitle files already next to the video, and explicitly that it never downloads any. Affected: hero description, formats description, and the detail card (now "Your subtitle files, loaded for you" / "旁边的字幕文件，自动加载").
+- Every mention that could read as "downloads subtitles for you" was rewritten to say Frameisle loads embedded subtitles and subtitle files already next to the video, and explicitly that it never downloads any. Affected: hero description, formats description, and the detail card (now "Your subtitle files, loaded for you" / "旁边的字幕文件，自动加载").
 
 ## Pass 10 — motion polish (2026-09-02)
 
@@ -222,7 +222,7 @@ Every claim was checked against the source before it was written:
   `@available(macOS 26.0, *)`; translation is interleaved with transcription and bilingual cues publish
   per sentence, translation above the original (`CaptionSRT.swift`). PRIVACY.md confirms on-device
   processing and system-managed model downloads, so the section carries that footnote. The Formats line
-  "nothing is ever downloaded" became "Khua never downloads subtitles" so it stays true next to it.
+  "nothing is ever downloaded" became "Frameisle never downloads subtitles" so it stays true next to it.
 - Particle Star Trail: ported `SPDustLayer.swift` to Canvas 2D (`src/StarTrail.jsx`): stratified grains,
   persistent rail, suspended unplayed side, settling front with a crest, exponential-plus-Gaussian pointer
   profile, additive halos, max blending, bloom-in of sampled colors, damage tints. Liquid and Classic
@@ -262,7 +262,7 @@ own style rather than a pixel copy of macOS: a Finder window with `kyoto-by-nigh
 keycap that presses once, and the Quick Look panel scaling out of the selection and playing the same
 night scene used by the resilience demo. The panel's controls follow the extension's real layout in
 `Apps/Mac/QuickLook/Preview/PreviewControlsView.swift` (play, back 10, forward 10, position, slider,
-duration). Finder strings use macOS's own Chinese names (个人收藏, 桌面, 下载, 影片, 文稿; 用“Khua”打开).
+duration). Finder strings use macOS's own Chinese names (个人收藏, 桌面, 下载, 影片, 文稿; 用“Frameisle”打开).
 On phones the sidebar and three files hide, the two windows stack, and the skip buttons drop out.
 
 ## Pass 20 — refined particle rendering (hero only, for review)
@@ -297,9 +297,9 @@ gone; only the chip core and the convergence point keep a drawn glow.
 
 The author asked whether the two-stack diagram was accurate. It was not, in two ways: the ghosted
 "usual stack / layers of relays" implied other players are slower, which is unverifiable and a
-competitor comparison by implication; and the caption "only Metal and VideoToolbox between Khua and the
+competitor comparison by implication; and the caption "only Metal and VideoToolbox between Frameisle and the
 chip" ignored the FFmpeg/dav1d software path and macOS's own driver layers. Now there is one stack for
-Khua Player's own path, with the file as a flat card rather than a fake software layer, and a glowing
+Frameisle Player's own path, with the file as a flat card rather than a fake software layer, and a glowing
 zero-copy band. Zero copy is verified in source: decoders output IOSurface-backed pixel buffers and
 `SPMetalRenderer.mm` wraps them with `CVMetalTextureCacheCreateTextureFromImage`; the software path also
 writes into IOSurfaces. Labels are one or two words so they fit at 320px; the caption explains.

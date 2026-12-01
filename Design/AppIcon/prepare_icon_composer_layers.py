@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare source-matched Khua layers for the editable Icon Composer file.
+"""Prepare source-matched Frameisle layers for the editable Icon Composer file.
 
 The source logo is a flattened RGB PNG. This script preserves every visible
 background pixel outside the cyan mark, smoothly inpaints only the background
@@ -16,8 +16,8 @@ from PIL import Image, ImageDraw, ImageFilter, PngImagePlugin
 
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / "KhuaPlayer-StaticMaster-1024.png"
-ICON_ASSETS = ROOT / "KhuaPlayer.icon" / "Assets"
+SOURCE = ROOT / "Frameisle-StaticMaster-1024.png"
+ICON_ASSETS = ROOT / "Frameisle.icon" / "Assets"
 SIZE = 1024
 
 
@@ -76,7 +76,7 @@ def extract_mark_layers(source: np.ndarray) -> tuple[Image.Image, Image.Image, I
     seed = (green > 48.0) & ((green - red) > 30.0) & (blue > 85.0)
     components = connected_components(seed)[:3]
     if len(components) != 3:
-        raise RuntimeError(f"Expected three Khua mark components, found {len(components)}")
+        raise RuntimeError(f"Expected three Frameisle mark components, found {len(components)}")
 
     components.sort(key=component_center_y)
     top, triangle, bottom = components

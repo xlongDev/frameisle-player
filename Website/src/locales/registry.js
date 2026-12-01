@@ -48,7 +48,7 @@ export function resolveLocale(options) {
 }
 
 export function localeHref(pathname, locale) {
-  const url = new URL(pathname, "https://khua.app");
+  const url = new URL(pathname, "https://frameisle.example");
   if (locale === null || locale === "auto") url.searchParams.delete("lang");
   else url.searchParams.set("lang", matchLocale(locale) || defaultLocale);
   return `${url.pathname}${url.search}${url.hash}`;

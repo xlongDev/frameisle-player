@@ -9,7 +9,7 @@ managed_source_digest() {
   python3 Scripts/lib/runtime_source.py "$1"
 }
 
-BASELINE_RELATIVE=".khua-managed-source.sha256"
+BASELINE_RELATIVE=".frameisle-managed-source.sha256"
 BASELINE_FILE="$ROOT/$BASELINE_RELATIVE"
 if ! git ls-files --error-unmatch -- "$BASELINE_RELATIVE" >/dev/null 2>&1; then
   echo "error: managed-source fingerprint is not tracked: $BASELINE_RELATIVE" >&2
@@ -49,7 +49,7 @@ for path in "${FORBIDDEN_PATHS[@]}"; do
 done
 
 TRACKED_RELEASE_ARTIFACTS="$(git ls-files | \
-  grep -E '(^|/)(Khua[^/]*\.app/|Khua[^/]*\.(dmg|zip)$|[^/]+\.(dSYM|xcarchive)/)' || true)"
+  grep -E '(^|/)(Frameisle[^/]*\.app/|Frameisle[^/]*\.(dmg|zip)$|[^/]+\.(dSYM|xcarchive)/)' || true)"
 if [ -n "$TRACKED_RELEASE_ARTIFACTS" ]; then
   echo "error: generated release artifacts are tracked:" >&2
   printf '%s\n' "$TRACKED_RELEASE_ARTIFACTS" >&2
@@ -124,16 +124,18 @@ for path in "${ENGLISH_FILES[@]}"; do
     echo "error: required public file is missing: $path" >&2
     exit 1
   }
-  if LC_ALL=en_US.UTF-8 grep -n '[一-龥]' "$path" >/dev/null 2>&1; then
+  # Localized CFBundleDisplayName values are intentional; other public build
+  # output and documentation stay English.
+  if LC_ALL=en_US.UTF-8 grep -n '[一-龥]' "$path" | grep -v 'CFBundleDisplayName' >/dev/null 2>&1; then
     echo "error: non-English public documentation or build output: $path" >&2
-    LC_ALL=en_US.UTF-8 grep -n '[一-龥]' "$path" >&2 || true
+    LC_ALL=en_US.UTF-8 grep -n '[一-龥]' "$path" | grep -v 'CFBundleDisplayName' >&2 || true
     exit 1
   fi
 done
 
-if grep -nE 'window\.title[[:space:]]*=[[:space:]]*"KhuaPlayer"' \
+if grep -nE 'window\.title[[:space:]]*=[[:space:]]*"Frameisle"' \
      Apps/Mac/UI/PlayerWindowController.swift >/dev/null 2>&1; then
-  echo "error: bootstrap window title must use the public display name Khua" >&2
+  echo "error: bootstrap window title must use the public display name 帧屿" >&2
   exit 1
 fi
 # Full product names are valid in About metadata and documentation. App chrome
@@ -144,12 +146,12 @@ from pathlib import Path
 
 catalog = json.loads(Path('Apps/Mac/Resources/Localizable.xcstrings').read_text())
 names = catalog['strings']['app.displayName']['localizations']
-if not names or any(record.get('stringUnit', {}).get('value') != 'Khua'
+if not names or any(record.get('stringUnit', {}).get('value') != '帧屿'
                     for record in names.values()):
-    raise SystemExit('error: every app.displayName translation must be Khua')
+    raise SystemExit('error: every app.displayName translation must be 帧屿')
 text = Path('Apps/Mac/Resources/Localizable.xcstrings').read_text()
-if 'KhuaPlayer' in text or 'Khua Player' in text:
-    raise SystemExit('error: app chrome must use the short name Khua')
+if 'FrameislePlayer' in text or 'Frameisle Player' in text:
+    raise SystemExit('error: app chrome must use the short name 帧屿')
 PY
 
 while IFS= read -r script; do
@@ -157,7 +159,7 @@ while IFS= read -r script; do
 done < <(find Scripts Apps/Mac/Scripts -type f -name '*.sh' | sort)
 
 python3 -m json.tool ThirdParty/deps.lock.json >/dev/null
-python3 -m json.tool Design/AppIcon/KhuaPlayer.icon/icon.json >/dev/null
+python3 -m json.tool Design/AppIcon/Frameisle.icon/icon.json >/dev/null
 python3 -m json.tool Design/AppIcon/export-manifest.json >/dev/null
 python3 -m json.tool Apps/Mac/Resources/Localizable.xcstrings >/dev/null
 python3 -m json.tool Apps/Mac/Resources/Assets.xcassets/Contents.json >/dev/null
@@ -168,33 +170,33 @@ python3 Scripts/l10n.py check --full
 python3 Scripts/verify_public_surface.py
 
 plutil -lint Apps/Mac/Info.plist >/dev/null
-plutil -lint Apps/Mac/KhuaPlayer.entitlements >/dev/null
+plutil -lint Apps/Mac/Frameisle.entitlements >/dev/null
 plutil -lint Apps/Mac/QuickLook/Info.plist >/dev/null
-plutil -lint Apps/Mac/QuickLook/KhuaPlayerQuickLook.entitlements >/dev/null
+plutil -lint Apps/Mac/QuickLook/FrameisleQuickLook.entitlements >/dev/null
 plutil -lint Apps/Mac/Resources/PrivacyInfo.xcprivacy >/dev/null
 
-[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleName' Apps/Mac/Info.plist)" = "Khua" ] || {
-  echo "error: main CFBundleName must be Khua" >&2
+[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleName' Apps/Mac/Info.plist)" = "Frameisle" ] || {
+  echo "error: main CFBundleName must be Frameisle" >&2
   exit 1
 }
-[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' Apps/Mac/Info.plist)" = "Khua" ] || {
-  echo "error: main CFBundleDisplayName must be Khua" >&2
+[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' Apps/Mac/Info.plist)" = "帧屿" ] || {
+  echo "error: main CFBundleDisplayName must be 帧屿" >&2
   exit 1
 }
-[ "$(/usr/libexec/PlistBuddy -c 'Print :SPProductName' Apps/Mac/Info.plist)" = "Khua Player" ] || {
-  echo "error: About product name must be Khua Player" >&2
+[ "$(/usr/libexec/PlistBuddy -c 'Print :SPProductName' Apps/Mac/Info.plist)" = "Frameisle Player" ] || {
+  echo "error: About product name must be Frameisle Player" >&2
   exit 1
 }
-grep -Eq '^[[:space:]]+SPProductName:[[:space:]]+Khua Player$' Apps/Mac/project.yml || {
-  echo "error: project About product name must be Khua Player" >&2
+grep -Eq '^[[:space:]]+SPProductName:[[:space:]]+Frameisle Player$' Apps/Mac/project.yml || {
+  echo "error: project About product name must be Frameisle Player" >&2
   exit 1
 }
-[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' Apps/Mac/QuickLook/Info.plist)" = "Khua Quick Look" ] || {
-  echo "error: Quick Look CFBundleDisplayName must be Khua Quick Look" >&2
+[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' Apps/Mac/QuickLook/Info.plist)" = "帧屿快速查看" ] || {
+  echo "error: Quick Look CFBundleDisplayName must be 帧屿快速查看" >&2
   exit 1
 }
-grep -Eq '^[[:space:]]+PRODUCT_NAME:[[:space:]]+Khua$' Apps/Mac/project.yml || {
-  echo "error: main PRODUCT_NAME must be Khua" >&2
+grep -Eq '^[[:space:]]+PRODUCT_NAME:[[:space:]]+Frameisle$' Apps/Mac/project.yml || {
+  echo "error: main PRODUCT_NAME must be Frameisle" >&2
   exit 1
 }
 

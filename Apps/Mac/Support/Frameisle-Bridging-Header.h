@@ -1,5 +1,5 @@
-#ifndef KhuaPlayer_Bridging_Header_h
-#define KhuaPlayer_Bridging_Header_h
+#ifndef Frameisle_Bridging_Header_h
+#define Frameisle_Bridging_Header_h
 
 #import "SPPlayerCore.h"
 #import "SPCaptionAudioReader.h"

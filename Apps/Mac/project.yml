@@ -1,7 +1,7 @@
-name: KhuaPlayer
+name: Frameisle
 include:
   - path: project.sparkle.yml
-    enable: ${KHUA_ENABLE_SPARKLE}
+    enable: ${FRAMEISLE_ENABLE_SPARKLE}
 options:
   bundleIdPrefix: app.khuaplayer
   deploymentTarget:
@@ -16,7 +16,7 @@ configs:
 
 settings:
   base:
-    KHUA_REPO_ROOT: "$(SRCROOT)/../.."
+    FRAMEISLE_REPO_ROOT: "$(SRCROOT)/../.."
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: minimal
     CLANG_CXX_LANGUAGE_STANDARD: c++20
@@ -29,18 +29,18 @@ settings:
     ARCHS: arm64
     MARKETING_VERSION: "0.7.0"
     CURRENT_PROJECT_VERSION: "12"
-    KHUA_BUNDLE_ID: app.khuaplayer.KhuaPlayer
-    KHUA_DEVELOPMENT_TEAM: ""
+    FRAMEISLE_BUNDLE_ID: app.khuaplayer.KhuaPlayer
+    FRAMEISLE_DEVELOPMENT_TEAM: ""
     ENABLE_USER_SCRIPT_SANDBOXING: NO
     HEADER_SEARCH_PATHS:
       - $(inherited)
-      - $(KHUA_REPO_ROOT)/BuildGenerated
-      - $(KHUA_REPO_ROOT)/Modules/MediaCore/Core
-      - $(KHUA_REPO_ROOT)/Modules/MediaCore/Bridge
-      - $(KHUA_REPO_ROOT)/Modules/VideoEnhancement
-      - $(KHUA_REPO_ROOT)/ThirdParty/ffmpeg-min/include
-      - $(KHUA_REPO_ROOT)/ThirdParty/dav1d-min/include
-      - $(KHUA_REPO_ROOT)/ThirdParty/subtitles-min/include
+      - $(FRAMEISLE_REPO_ROOT)/BuildGenerated
+      - $(FRAMEISLE_REPO_ROOT)/Modules/MediaCore/Core
+      - $(FRAMEISLE_REPO_ROOT)/Modules/MediaCore/Bridge
+      - $(FRAMEISLE_REPO_ROOT)/Modules/VideoEnhancement
+      - $(FRAMEISLE_REPO_ROOT)/ThirdParty/ffmpeg-min/include
+      - $(FRAMEISLE_REPO_ROOT)/ThirdParty/dav1d-min/include
+      - $(FRAMEISLE_REPO_ROOT)/ThirdParty/subtitles-min/include
   configs:
     Debug:
       CODE_SIGN_IDENTITY: "-"
@@ -64,7 +64,7 @@ settings:
       CODE_SIGN_IDENTITY: "Apple Distribution"
       CODE_SIGNING_REQUIRED: YES
       CODE_SIGNING_ALLOWED: YES
-      DEVELOPMENT_TEAM: $(KHUA_DEVELOPMENT_TEAM)
+      DEVELOPMENT_TEAM: $(FRAMEISLE_DEVELOPMENT_TEAM)
       ENABLE_APP_SANDBOX: YES
       ENABLE_HARDENED_RUNTIME: YES
       SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SP_ENHANCE SP_APP_STORE"
@@ -78,7 +78,7 @@ settings:
       DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
 
 targets:
-  KhuaPlayer:
+  Frameisle:
     type: application
     platform: macOS
     preBuildScripts:
@@ -86,7 +86,7 @@ targets:
         script: |
           set -eu
           if [ "${CONFIGURATION}" = "AppStore" ] && \
-             [ "${KHUA_SPARKLE_EMBEDDED:-NO}" = "YES" ]; then
+             [ "${FRAMEISLE_SPARKLE_EMBEDDED:-NO}" = "YES" ]; then
             echo "error: this project was generated for direct distribution and embeds Sparkle" >&2
             echo "error: regenerate and archive with Scripts/archive_app_store.sh" >&2
             exit 1
@@ -116,14 +116,14 @@ targets:
         weak: true
       - sdk: Translation.framework
         weak: true
-      - target: KhuaPlayerMediaCore
+      - target: FrameisleMediaCore
         embed: true
         codeSign: true
-      - target: KhuaPlayerQuickLook
+      - target: FrameisleQuickLook
         embed: true
         codeSign: true
       # Load the system translation download UI only when it is requested.
-      - target: KhuaPlayerCaptionsUI
+      - target: FrameisleCaptionsUI
         embed: true
         link: false
         codeSign: true
@@ -134,9 +134,9 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleName: Khua
-        CFBundleDisplayName: Khua
-        SPProductName: Khua Player
+        CFBundleName: Frameisle
+        CFBundleDisplayName: 帧屿
+        SPProductName: Frameisle Player
         CFBundleDevelopmentRegion: en
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -144,9 +144,9 @@ targets:
         LSMinimumSystemVersion: "14.0"
         NSHighResolutionCapable: true
         LSApplicationCategoryType: public.app-category.video
-        NSHumanReadableCopyright: "Copyright © 2026 Khua contributors"
-        NSSpeechRecognitionUsageDescription: "Khua generates subtitles from the audio of the media you open. Processing takes place on this Mac."
-        # Folder and volume privacy prompts appear only when Khua scans the
+        NSHumanReadableCopyright: "Copyright © 2026 Khua contributors. Frameisle derivative © 2026."
+        NSSpeechRecognitionUsageDescription: "Frameisle generates subtitles from the audio of the media you open. Processing takes place on this Mac."
+        # Folder and volume privacy prompts appear only when Frameisle scans the
         # folder of a video you opened. Translations: Resources/InfoPlist.xcstrings.
         NSDesktopFolderUsageDescription: "Used to find subtitles and the next episode in the folder of the video you open."
         NSDocumentsFolderUsageDescription: "Used to find subtitles and the next episode in the folder of the video you open."
@@ -277,7 +277,7 @@ targets:
             UTTypeTagSpecification:
               public.filename-extension: [dnxhd, dnxhr]
     entitlements:
-      path: KhuaPlayer.entitlements
+      path: Frameisle.entitlements
       properties:
         com.apple.security.app-sandbox: true
         # Files and folders the user opens or grants in an open panel.
@@ -290,16 +290,16 @@ targets:
         com.apple.security.assets.movies.read-write: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(KHUA_BUNDLE_ID)
+        PRODUCT_BUNDLE_IDENTIFIER: $(FRAMEISLE_BUNDLE_ID)
         GENERATE_INFOPLIST_FILE: NO
-        SWIFT_OBJC_BRIDGING_HEADER: Support/KhuaPlayer-Bridging-Header.h
-        PRODUCT_NAME: Khua
-        PRODUCT_MODULE_NAME: KhuaPlayer
+        SWIFT_OBJC_BRIDGING_HEADER: Support/Frameisle-Bridging-Header.h
+        PRODUCT_NAME: Frameisle
+        PRODUCT_MODULE_NAME: Frameisle
         COMBINE_HIDPI_IMAGES: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
 
-  KhuaPlayerMediaCore:
+  FrameisleMediaCore:
     type: framework
     platform: macOS
     sources:
@@ -308,7 +308,7 @@ targets:
       - path: ../../Modules/VideoEnhancement
         excludes:
           - Shaders
-      - path: Support/KhuaPlayer-Bridging-Header.h
+      - path: Support/Frameisle-Bridging-Header.h
       - path: ../../Platform/macOS
       - path: ../../Modules/MediaCore/Shaders/Video.metal
       - path: ../../ThirdParty/Licenses
@@ -317,12 +317,12 @@ targets:
     preBuildScripts:
       - name: Generate Shader Header
         script: |
-          python3 "${KHUA_REPO_ROOT}/Scripts/gen_shader_header.py"
+          python3 "${FRAMEISLE_REPO_ROOT}/Scripts/gen_shader_header.py"
           mkdir -p "${DERIVED_FILE_DIR}"
           /usr/bin/touch "${DERIVED_FILE_DIR}/shader-header-fw.stamp"
         inputFiles:
-          - $(KHUA_REPO_ROOT)/Modules/MediaCore/Shaders/Video.metal
-          - $(KHUA_REPO_ROOT)/Scripts/gen_shader_header.py
+          - $(FRAMEISLE_REPO_ROOT)/Modules/MediaCore/Shaders/Video.metal
+          - $(FRAMEISLE_REPO_ROOT)/Scripts/gen_shader_header.py
         outputFiles:
           - $(DERIVED_FILE_DIR)/shader-header-fw.stamp
         basedOnDependencyAnalysis: true
@@ -334,10 +334,10 @@ targets:
           OUT="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FrameBudget.metallib"
           mkdir -p "$(dirname "${OUT}")"
           xcrun -sdk macosx metal -c -target "air64-apple-macos${MACOSX_DEPLOYMENT_TARGET}" \
-            "${KHUA_REPO_ROOT}/Modules/VideoEnhancement/Shaders/FrameBudget.metal" -o "${AIR}"
+            "${FRAMEISLE_REPO_ROOT}/Modules/VideoEnhancement/Shaders/FrameBudget.metal" -o "${AIR}"
           xcrun -sdk macosx metallib "${AIR}" -o "${OUT}"
         inputFiles:
-          - $(KHUA_REPO_ROOT)/Modules/VideoEnhancement/Shaders/FrameBudget.metal
+          - $(FRAMEISLE_REPO_ROOT)/Modules/VideoEnhancement/Shaders/FrameBudget.metal
         outputFiles:
           - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/FrameBudget.metallib
         basedOnDependencyAnalysis: true
@@ -354,8 +354,8 @@ targets:
       - sdk: IOSurface.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(KHUA_BUNDLE_ID).MediaCore
-        PRODUCT_NAME: KhuaPlayerMediaCore
+        PRODUCT_BUNDLE_IDENTIFIER: $(FRAMEISLE_BUNDLE_ID).MediaCore
+        PRODUCT_NAME: FrameisleMediaCore
         GENERATE_INFOPLIST_FILE: YES
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
@@ -363,9 +363,9 @@ targets:
         STRIP_STYLE: non-global
         LIBRARY_SEARCH_PATHS:
           - $(inherited)
-          - $(KHUA_REPO_ROOT)/ThirdParty/ffmpeg-min/lib
-          - $(KHUA_REPO_ROOT)/ThirdParty/dav1d-min/lib
-          - $(KHUA_REPO_ROOT)/ThirdParty/speex-min/lib
+          - $(FRAMEISLE_REPO_ROOT)/ThirdParty/ffmpeg-min/lib
+          - $(FRAMEISLE_REPO_ROOT)/ThirdParty/dav1d-min/lib
+          - $(FRAMEISLE_REPO_ROOT)/ThirdParty/speex-min/lib
         OTHER_LDFLAGS:
           - $(inherited)
           - -lavformat
@@ -378,7 +378,7 @@ targets:
           - -lz
           - -lbz2
 
-  KhuaPlayerCaptionsUI:
+  FrameisleCaptionsUI:
     type: framework
     platform: macOS
     sources:
@@ -391,8 +391,8 @@ targets:
         weak: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(KHUA_BUNDLE_ID).CaptionsUI
-        PRODUCT_NAME: KhuaPlayerCaptionsUI
+        PRODUCT_BUNDLE_IDENTIFIER: $(FRAMEISLE_BUNDLE_ID).CaptionsUI
+        PRODUCT_NAME: FrameisleCaptionsUI
         # The system translation callback requires Swift 5 isolation semantics.
         SWIFT_VERSION: "5"
         GENERATE_INFOPLIST_FILE: YES
@@ -401,7 +401,7 @@ targets:
         STRIP_STYLE: non-global
         DEFINES_MODULE: NO
 
-  KhuaPlayerQuickLook:
+  FrameisleQuickLook:
     type: app-extension
     platform: macOS
     sources:
@@ -418,14 +418,14 @@ targets:
       - sdk: UniformTypeIdentifiers.framework
       - sdk: QuickLookUI.framework
       - sdk: IOKit.framework
-      - target: KhuaPlayerMediaCore
+      - target: FrameisleMediaCore
         embed: false
         link: true
     info:
       path: QuickLook/Info.plist
       properties:
-        CFBundleName: KhuaPlayerQuickLook
-        CFBundleDisplayName: Khua Quick Look
+        CFBundleName: FrameisleQuickLook
+        CFBundleDisplayName: 帧屿快速查看
         CFBundlePackageType: XPC!
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -444,16 +444,16 @@ targets:
             QLIsDataBasedPreview: false
             QLSupportsSearchableItems: false
     entitlements:
-      path: QuickLook/KhuaPlayerQuickLook.entitlements
+      path: QuickLook/FrameisleQuickLook.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-only: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(KHUA_BUNDLE_ID).QuickLook
-        PRODUCT_NAME: KhuaPlayerQuickLook
+        PRODUCT_BUNDLE_IDENTIFIER: $(FRAMEISLE_BUNDLE_ID).QuickLook
+        PRODUCT_NAME: FrameisleQuickLook
         GENERATE_INFOPLIST_FILE: NO
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
-        SWIFT_OBJC_BRIDGING_HEADER: Support/KhuaPlayer-Bridging-Header.h
+        SWIFT_OBJC_BRIDGING_HEADER: Support/Frameisle-Bridging-Header.h
         LD_RUNPATH_SEARCH_PATHS: "@executable_path/../../../../Frameworks"

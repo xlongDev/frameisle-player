@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Khua Player — Hız için tasarlanmış medya oynatıcı",
+    "title": "Frameisle Player — Hız için tasarlanmış medya oynatıcı",
     "description": "Apple çipli Mac'ler için hızlı, açık kaynaklı oynatıcı. Motion+, ek parlaklık, yerel altyazılar ve mümkün olduğunda bozuk veya eksik dosyaları oynatma."
   },
   "nav": [
@@ -32,7 +32,7 @@
   },
   "performance": {
     "title": "Mac'inizin çipi\niçin *tasarlandı*.",
-    "description": "Khua yalnızca Apple çipler için tasarlandı. Desteklenen biçimlerde özel medya motoru videoyu çözer ve kareler doğrudan ekrana gider. Hızlı açılış, akıcı 4K ve HDR, diğer işleriniz için daha fazla kaynak bırakır.",
+    "description": "Frameisle yalnızca Apple çipler için tasarlandı. Desteklenen biçimlerde özel medya motoru videoyu çözer ve kareler doğrudan ekrana gider. Hızlı açılış, akıcı 4K ve HDR, diğer işleriniz için daha fazla kaynak bırakır.",
     "note": "Yalnızca Apple çipli Mac'ler. Intel Mac desteklenmez.",
     "facts": [
       "Donanımsal video çözme",
@@ -74,8 +74,8 @@
   },
   "resilience": {
     "title": "Dosya bozuk mu?\nYine de *deneyin*.",
-    "description": "Yarım kalan indirme, devam eden kayıt, bozuk bir bölüm: Khua okunabilen içeriği oynatmaya çalışır. Orijinal dosyayı değiştirmeden bellekte onarır; kurtarılamayan kısımları atlar ve zaman çizelgesinde işaretler. İndirme sürerken yeni veriler geldikçe oynatmaya devam eder.",
-    "note": "Her bozuk dosya oynatılamaz. Khua başarısız olduğunda nedenini açıklar.",
+    "description": "Yarım kalan indirme, devam eden kayıt, bozuk bir bölüm: Frameisle okunabilen içeriği oynatmaya çalışır. Orijinal dosyayı değiştirmeden bellekte onarır; kurtarılamayan kısımları atlar ve zaman çizelgesinde işaretler. İndirme sürerken yeni veriler geldikçe oynatmaya devam eder.",
+    "note": "Her bozuk dosya oynatılamaz. Frameisle başarısız olduğunda nedenini açıklar.",
     "label": "Video renklerinde zaman çizelgesi: sarı ve kırmızı hasarlı bölümler, gri henüz indirilmeyen bölümler.",
     "progress": "İndiriliyor {p}%",
     "done": "İndirme tamamlandı",
@@ -90,7 +90,7 @@
   "subtitles": {
     "eyebrow": "Mac'inizde altyazılar",
     "title": "Altyazı yok mu?\nArtık *var*.",
-    "description": "Khua videonun sesinden Mac'inizde altyazı üretir; yeni veya mevcut metin altyazılarını çevirir. Çeviri orijinalin üstünde görünür. Satırlar hazır oldukça gösterilir, sonuç videonun yanına SRT olarak kaydedilebilir.",
+    "description": "Frameisle videonun sesinden Mac'inizde altyazı üretir; yeni veya mevcut metin altyazılarını çevirir. Çeviri orijinalin üstünde görünür. Satırlar hazır oldukça gösterilir, sonuç videonun yanına SRT olarak kaydedilebilir.",
     "note": "macOS 26 gerekir. Diller macOS'e bağlıdır; sistem ilk kullanımda dil modeli indirebilir.",
     "label": "Japonca orijinal satırın üzerinde Türkçe çeviri.",
     "status": "Yazıya dökülüyor {p}% · altyazılar {t} noktasına kadar hazır",
@@ -119,7 +119,7 @@
   },
   "quickLook": {
     "title": "Boşluk'a basın.\n*MKV* için bile.",
-    "description": "Finder'da desteklenen bir video seçip Boşluk'a basın; MKV dahil hemen oynasın. Khua'nın Hızlı Bakış genişletmesi kendi oynatma motoruyla daha fazla biçimi önizler.",
+    "description": "Finder'da desteklenen bir video seçip Boşluk'a basın; MKV dahil hemen oynasın. Frameisle'nın Hızlı Bakış genişletmesi kendi oynatma motoruyla daha fazla biçimi önizler.",
     "label": "Örnek: Finder'da MKV seçip Boşluk ile Hızlı Bakış'ta oynatma.",
     "folder": "Filmler",
     "favorites": "Favoriler",
@@ -130,12 +130,12 @@
       "Belgeler"
     ],
     "key": "Boşluk",
-    "openWith": "Khua ile aç"
+    "openWith": "Frameisle ile aç"
   },
   "size": {
     "eyebrow": "Tasarımı gereği hafif",
     "title": "Kapalıyken sessiz.\nAçıkken *hafif*.",
-    "description": "Khua kapatıldığında menü çubuğu yardımcıları veya arka plan güncelleyicileri çalışmaz. Desteklenen biçimler medya motorunu kullanarak CPU yükünü azaltır. Uygulamanın kendisi de küçüktür.",
+    "description": "Frameisle kapatıldığında menü çubuğu yardımcıları veya arka plan güncelleyicileri çalışmaz. Desteklenen biçimler medya motorunu kullanarak CPU yükünü azaltır. Uygulamanın kendisi de küçüktür.",
     "note": "Şu anda yaklaşık 20 MB."
   },
   "privacy": {
@@ -145,7 +145,7 @@
   },
   "openSource": {
     "title": "Açık kaynak.\nKendiniz *inceleyin*.",
-    "description": "Khua Player'ın kaynak kodu MIT lisansıyla GitHub'da. Nasıl çalıştığını inceleyin, derleyin veya düzeltme gönderin. Hata bildirimleri ve fikirler de memnuniyetle karşılanır.",
+    "description": "Frameisle Player'ın kaynak kodu MIT lisansıyla GitHub'da. Nasıl çalıştığını inceleyin, derleyin veya düzeltme gönderin. Hata bildirimleri ve fikirler de memnuniyetle karşılanır.",
     "action": "GitHub'da keşfedin"
   },
   "details": {
@@ -192,9 +192,9 @@
   },
   "closing": {
     "eyebrow": "Hazır olduğunuzda",
-    "title": "Khua Player'ı indirin.\n*Oynatın*.",
+    "title": "Frameisle Player'ı indirin.\n*Oynatın*.",
     "description": "macOS 14 veya üzeri kullanan Apple çipli Mac'ler için.",
-    "download": "Khua Player'ı indir"
+    "download": "Frameisle Player'ı indir"
   },
   "footer": {
     "tagline": "macOS için hızlı, gizliliğe önem veren, açık kaynaklı oynatıcı.",
@@ -208,11 +208,11 @@
     "playMotion": "Animasyonları sürdür",
     "pauseMotion": "Animasyonları duraklat",
     "skip": "İçeriğe geç",
-    "home": "Khua Player ana sayfa",
+    "home": "Frameisle Player ana sayfa",
     "navigation": "Ana gezinme",
-    "discover": "Khua Player'ı keşfedin",
+    "discover": "Frameisle Player'ı keşfedin",
     "formats": "Desteklenen biçimler",
-    "download": "En yeni Khua Player DMG'sini indir"
+    "download": "En yeni Frameisle Player DMG'sini indir"
   },
   "releases": {
     "title": "Sürüm geçmişi",
@@ -222,7 +222,7 @@
     "error": "Sürüm bilgisi alınamıyor. Biraz sonra yenileyin.",
     "latest": "En yeni",
     "build": "Derleme",
-    "back": "← Khua Player'a dön",
+    "back": "← Frameisle Player'a dön",
     "source": "GitHub'daki kaynak",
     "englishNotes": "Bu sürümün notları İngilizce olarak sunuluyor."
   },
@@ -237,7 +237,7 @@
       "Kurulumdan önce güncelleme akışının ve paketlerinin imzalarını doğrular."
     ],
     "0.5.1": [
-      "Uygulama adı Khua, Hakkında penceresindeki ad Khua Player olarak kullanılır.",
+      "Uygulama adı Frameisle, Hakkında penceresindeki ad Frameisle Player olarak kullanılır.",
       "Developer ID imzası ve Apple noter onayı tamamlandı; onay biletleri uygulamaya ve disk görüntüsüne eklendi."
     ]
   }

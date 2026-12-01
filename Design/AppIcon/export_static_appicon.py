@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the production Khua AppIcon from its 1024 px master."""
+"""Export the production Frameisle AppIcon from its 1024 px master."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ except ModuleNotFoundError as error:
 
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_MASTER = ROOT / "KhuaPlayer-StaticMaster-1024.png"
+DEFAULT_MASTER = ROOT / "Frameisle-StaticMaster-1024.png"
 DEFAULT_OUTPUT = ROOT / "AppIcon.appiconset"
 DEFAULT_MANIFEST = ROOT / "export-manifest.json"
 SIZES = (16, 32, 64, 128, 256, 512, 1024)
@@ -144,7 +144,7 @@ def compare_file(expected: Path, actual: Path) -> list[str]:
 
 
 def check(master: Path, output: Path, manifest: Path) -> None:
-    with tempfile.TemporaryDirectory(prefix="khua-appicon-check.") as temporary:
+    with tempfile.TemporaryDirectory(prefix="frameisle-appicon-check.") as temporary:
         expected_output = Path(temporary) / "AppIcon.appiconset"
         expected_manifest = Path(temporary) / "export-manifest.json"
         manifest_value = render(master, expected_output)

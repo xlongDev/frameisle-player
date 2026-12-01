@@ -44,7 +44,7 @@ for (const locale of locales) {
     assert.match(m.boosts.motion.note, /1×|1倍速|1배속/);
     assert.match(m.subtitles.note, /macOS 26/);
     assert.match(m.compatibility, /macOS 14/);
-    assert.equal(content[locale.code].nav.brand, "Khua Player");
+    assert.equal(content[locale.code].nav.brand, "Frameisle Player");
     assert.deepEqual(content[locale.code].nav.links.map(link => link.target), content.en.nav.links.map(link => link.target));
     assert.deepEqual(content[locale.code].formats.tokens, content.en.formats.tokens);
     assert.doesNotThrow(() => new Intl.DateTimeFormat(locale.code).format(new Date("2026-09-28T00:00:00Z")));

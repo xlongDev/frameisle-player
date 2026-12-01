@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Khua Player — Pemutar media yang dibuat untuk kecepatan",
+    "title": "Frameisle Player — Pemutar media yang dibuat untuk kecepatan",
     "description": "Pemutar cepat dan sumber terbuka untuk Mac Apple silicon. Motion+, kecerahan tambahan, subtitel lokal, serta pemutaran berkas rusak atau belum lengkap jika memungkinkan."
   },
   "nav": [
@@ -32,7 +32,7 @@
   },
   "performance": {
     "title": "Untuk chip\ndi *Mac* Anda.",
-    "description": "Khua dirancang khusus untuk Apple silicon. Pada format yang didukung, mesin media khusus mendekode video dan mengirim bingkai langsung ke layar. Cepat dibuka, lancar memutar 4K dan HDR, sambil menyisakan sumber daya untuk pekerjaan lain.",
+    "description": "Frameisle dirancang khusus untuk Apple silicon. Pada format yang didukung, mesin media khusus mendekode video dan mengirim bingkai langsung ke layar. Cepat dibuka, lancar memutar 4K dan HDR, sambil menyisakan sumber daya untuk pekerjaan lain.",
     "note": "Hanya Apple silicon. Mac Intel tidak didukung.",
     "facts": [
       "Dekode video perangkat keras",
@@ -74,8 +74,8 @@
   },
   "resilience": {
     "title": "Berkas rusak?\nCoba tetap *putar*.",
-    "description": "Unduhan terhenti, rekaman masih berjalan, atau bagian yang rusak: Khua mencoba memutar apa pun yang masih terbaca. Perbaikan dilakukan di memori tanpa mengubah berkas asli. Bagian yang tak bisa dipulihkan dilewati dan ditandai. Saat unduhan berlanjut, pemutaran mengikuti data yang masuk.",
-    "note": "Tidak semua berkas rusak bisa diputar. Khua menjelaskan alasannya jika gagal.",
+    "description": "Unduhan terhenti, rekaman masih berjalan, atau bagian yang rusak: Frameisle mencoba memutar apa pun yang masih terbaca. Perbaikan dilakukan di memori tanpa mengubah berkas asli. Bagian yang tak bisa dipulihkan dilewati dan ditandai. Saat unduhan berlanjut, pemutaran mengikuti data yang masuk.",
+    "note": "Tidak semua berkas rusak bisa diputar. Frameisle menjelaskan alasannya jika gagal.",
     "label": "Linimasa berwarna video: bagian rusak berwarna kuning dan merah, bagian belum diunduh abu-abu.",
     "progress": "Mengunduh {p}%",
     "done": "Unduhan selesai",
@@ -90,7 +90,7 @@
   "subtitles": {
     "eyebrow": "Subtitel di Mac Anda",
     "title": "Tak ada subtitel?\nSekarang *ada*.",
-    "description": "Khua membuat subtitel dari audio video langsung di Mac, lalu menerjemahkan subtitel baru maupun teks yang sudah ada. Terjemahan tampil di atas teks asli. Baris muncul setelah siap dan hasilnya bisa disimpan sebagai SRT di samping video.",
+    "description": "Frameisle membuat subtitel dari audio video langsung di Mac, lalu menerjemahkan subtitel baru maupun teks yang sudah ada. Terjemahan tampil di atas teks asli. Baris muncul setelah siap dan hasilnya bisa disimpan sebagai SRT di samping video.",
     "note": "Memerlukan macOS 26. Bahasa bergantung pada macOS; sistem mungkin mengunduh model bahasa saat pertama digunakan.",
     "label": "Terjemahan bahasa Indonesia di atas baris asli bahasa Jepang.",
     "status": "Transkripsi {p}% · subtitel siap hingga {t}",
@@ -119,7 +119,7 @@
   },
   "quickLook": {
     "title": "Tekan Spasi.\nTermasuk *MKV*.",
-    "description": "Pilih video yang didukung di Finder dan tekan Spasi untuk langsung memutarnya, termasuk MKV. Ekstensi Lihat Cepat Khua membawa mesin pemutarnya sendiri agar lebih banyak format bisa dipratinjau.",
+    "description": "Pilih video yang didukung di Finder dan tekan Spasi untuk langsung memutarnya, termasuk MKV. Ekstensi Lihat Cepat Frameisle membawa mesin pemutarnya sendiri agar lebih banyak format bisa dipratinjau.",
     "label": "Ilustrasi: pilih MKV di Finder dan tekan Spasi untuk memutarnya lewat Lihat Cepat.",
     "folder": "Film",
     "favorites": "Favorit",
@@ -130,12 +130,12 @@
       "Dokumen"
     ],
     "key": "Spasi",
-    "openWith": "Buka dengan Khua"
+    "openWith": "Buka dengan Frameisle"
   },
   "size": {
     "eyebrow": "Dirancang ringan",
     "title": "Ditutup, senyap.\nDibuka, *ringan*.",
-    "description": "Setelah Khua ditutup, tidak ada agen bar menu atau pembaru latar belakang yang tetap berjalan. Format yang didukung memakai mesin media untuk mengurangi beban CPU. Aplikasinya pun ringkas.",
+    "description": "Setelah Frameisle ditutup, tidak ada agen bar menu atau pembaru latar belakang yang tetap berjalan. Format yang didukung memakai mesin media untuk mengurangi beban CPU. Aplikasinya pun ringkas.",
     "note": "Saat ini sekitar 20 MB."
   },
   "privacy": {
@@ -145,7 +145,7 @@
   },
   "openSource": {
     "title": "Sumber terbuka.\nLihat *sendiri*.",
-    "description": "Kode Khua Player tersedia di GitHub dengan lisensi MIT. Pelajari cara kerjanya, bangun sendiri, atau sumbangkan perbaikan. Laporan masalah dan ide juga disambut.",
+    "description": "Kode Frameisle Player tersedia di GitHub dengan lisensi MIT. Pelajari cara kerjanya, bangun sendiri, atau sumbangkan perbaikan. Laporan masalah dan ide juga disambut.",
     "action": "Jelajahi di GitHub"
   },
   "details": {
@@ -192,9 +192,9 @@
   },
   "closing": {
     "eyebrow": "Kapan pun Anda siap",
-    "title": "Unduh Khua Player.\nTekan *putar*.",
+    "title": "Unduh Frameisle Player.\nTekan *putar*.",
     "description": "Untuk Mac Apple silicon dengan macOS 14 atau lebih baru.",
-    "download": "Unduh Khua Player"
+    "download": "Unduh Frameisle Player"
   },
   "footer": {
     "tagline": "Pemutar macOS yang cepat, menjaga privasi, dan bersumber terbuka.",
@@ -208,11 +208,11 @@
     "playMotion": "Lanjutkan animasi",
     "pauseMotion": "Jeda animasi",
     "skip": "Lewati ke konten",
-    "home": "Beranda Khua Player",
+    "home": "Beranda Frameisle Player",
     "navigation": "Navigasi utama",
-    "discover": "Kenali Khua Player",
+    "discover": "Kenali Frameisle Player",
     "formats": "Format yang didukung",
-    "download": "Unduh DMG Khua Player terbaru"
+    "download": "Unduh DMG Frameisle Player terbaru"
   },
   "releases": {
     "title": "Riwayat versi",
@@ -222,7 +222,7 @@
     "error": "Informasi versi tidak tersedia. Muat ulang beberapa saat lagi.",
     "latest": "Terbaru",
     "build": "Build",
-    "back": "← Kembali ke Khua Player",
+    "back": "← Kembali ke Frameisle Player",
     "source": "Kode di GitHub",
     "englishNotes": "Catatan versi ini tersedia dalam bahasa Inggris."
   },
@@ -237,7 +237,7 @@
       "Memverifikasi tanda tangan feed pembaruan dan paket sebelum pemasangan."
     ],
     "0.5.1": [
-      "Nama aplikasi adalah Khua; jendela Mengenai menggunakan Khua Player.",
+      "Nama aplikasi adalah Frameisle; jendela Mengenai menggunakan Frameisle Player.",
       "Ditandatangani Developer ID dan dinotarisasi Apple, dengan tiket terlampir pada aplikasi dan citra disk."
     ]
   }

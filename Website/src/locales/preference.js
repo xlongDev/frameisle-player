@@ -1,8 +1,8 @@
 import { locales, localeHref, matchLocale, resolveLocaleState } from "./registry.js";
 
-// The old khua-site-locale key mixed guesses and manual choices. Do not migrate
+// The old frameisle-site-locale key mixed guesses and manual choices. Do not migrate
 // it: an inferred language must never become a permanent preference.
-export const manualLocaleKey = "khua-site-manual-locale-v1";
+export const manualLocaleKey = "frameisle-site-manual-locale-v1";
 export const regionHintTimeout = 1000;
 
 export async function fetchRegionLocale(fetcher, signal) {

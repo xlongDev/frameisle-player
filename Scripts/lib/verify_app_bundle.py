@@ -166,7 +166,7 @@ def verify_captions_framework(app: Path, main_bundle_id: str) -> Path:
     It is loaded with Bundle.load, so the normal linked-dependency closure
     cannot detect a missing embedded framework in an App Store archive.
     """
-    framework = app / "Contents/Frameworks/KhuaPlayerCaptionsUI.framework"
+    framework = app / "Contents/Frameworks/FrameisleCaptionsUI.framework"
     info_path = framework / "Resources/Info.plist"
     if not main_bundle_id:
         raise BundleError("main app has no bundle identifier")
@@ -180,12 +180,12 @@ def verify_captions_framework(app: Path, main_bundle_id: str) -> Path:
     expected_id = f"{main_bundle_id}.CaptionsUI"
     if info.get("CFBundleIdentifier") != expected_id:
         raise BundleError(f"caption UI framework bundle identifier must be {expected_id}")
-    if info.get("CFBundleExecutable") != "KhuaPlayerCaptionsUI":
-        raise BundleError("caption UI framework executable must be KhuaPlayerCaptionsUI")
-    binary = framework / "KhuaPlayerCaptionsUI"
+    if info.get("CFBundleExecutable") != "FrameisleCaptionsUI":
+        raise BundleError("caption UI framework executable must be FrameisleCaptionsUI")
+    binary = framework / "FrameisleCaptionsUI"
     if not binary.is_file():
         raise BundleError(f"caption UI framework executable is missing: {binary}")
-    return ensure_inside_app(binary, app, "KhuaPlayerCaptionsUI.framework")
+    return ensure_inside_app(binary, app, "FrameisleCaptionsUI.framework")
 
 
 def verify_update_usage_privacy(app: Path, info: dict) -> None:
@@ -201,7 +201,7 @@ def verify_update_usage_privacy(app: Path, info: dict) -> None:
         if privacy.get("NSPrivacyCollectedDataTypes") != []:
             raise BundleError("inactive update statistics require the neutral privacy manifest")
         return
-    if (info.get("SUFeedURL") != "https://khua.app/updates/appcast.xml"
+    if (info.get("SUFeedURL") != "https://frameisle.example/updates/appcast.xml"
             or not info.get("SUPublicEDKey")
             or info.get("SUEnableSystemProfiling") is not False):
         raise BundleError("update statistics require the official feed with system profiling off")
@@ -243,15 +243,15 @@ def verify_bundle(
             info = plistlib.load(handle)
     except (OSError, plistlib.InvalidFileException) as exc:
         raise BundleError(f"invalid Info.plist: {exc}") from exc
-    if str(info.get("CFBundleName", "")) != "Khua":
-        raise BundleError("Info.plist CFBundleName must be Khua")
-    if str(info.get("CFBundleDisplayName", "")) != "Khua":
-        raise BundleError("Info.plist CFBundleDisplayName must be Khua")
-    if info.get("SPProductName") != "Khua Player":
-        raise BundleError("Info.plist SPProductName must be Khua Player for About")
+    if str(info.get("CFBundleName", "")) != "Frameisle":
+        raise BundleError("Info.plist CFBundleName must be Frameisle")
+    if str(info.get("CFBundleDisplayName", "")) != "帧屿":
+        raise BundleError("Info.plist CFBundleDisplayName must be 帧屿")
+    if info.get("SPProductName") != "Frameisle Player":
+        raise BundleError("Info.plist SPProductName must be Frameisle Player for About")
     executable_name = str(info.get("CFBundleExecutable", ""))
-    if executable_name != "Khua":
-        raise BundleError("Info.plist CFBundleExecutable must be Khua")
+    if executable_name != "Frameisle":
+        raise BundleError("Info.plist CFBundleExecutable must be Frameisle")
     main = app / "Contents/MacOS" / executable_name
     if not main.is_file():
         raise BundleError(f"main executable missing: {main}")

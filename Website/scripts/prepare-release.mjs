@@ -26,7 +26,7 @@ if (run(tool("generate_keys"), [...account, "-p"]) !== config.publicKey) {
 }
 
 const releaseDir = await realpath(resolve(values["release-dir"]));
-const app = path.join(releaseDir, "Khua.app");
+const app = path.join(releaseDir, "Frameisle.app");
 const info = JSON.parse(run("/usr/bin/plutil", ["-convert", "json", "-o", "-", path.join(app, "Contents/Info.plist")]));
 const version = info.CFBundleShortVersionString;
 const build = Number(info.CFBundleVersion);
@@ -40,7 +40,7 @@ if (!configured && (!values.legacy || info.SUFeedURL || info.SUPublicEDKey)) {
   throw new Error("The app must embed the current update configuration; --legacy only accepts an inactive updater");
 }
 if (configured && values.legacy) throw new Error("Configured apps must not be marked legacy");
-const dmg = path.join(releaseDir, `Khua-${version}.dmg`);
+const dmg = path.join(releaseDir, `Frameisle-${version}.dmg`);
 run(path.join(root, "Scripts/lib/verify_developer_id_dmg.sh"), [
   "--dmg", dmg, "--team-id", "5F6WB999FZ", "--bundle-id", info.CFBundleIdentifier, "--source-app", app,
 ]);
@@ -53,7 +53,7 @@ if (values.initial && values["previous-catalog"]) throw new Error("Choose --init
 if (values["previous-catalog"]) {
   previous = parseCatalog(JSON.parse(await readFile(resolve(values["previous-catalog"]), "utf8")));
 } else if (!values.initial) {
-  const response = await fetch("https://khua.app/api/releases.json", { signal: AbortSignal.timeout(20000), cache: "no-store" });
+  const response = await fetch("https://frameisle.example/api/releases.json", { signal: AbortSignal.timeout(20000), cache: "no-store" });
   if (!response.ok) throw new Error(`Cannot read the current catalog (${response.status}); only the first release uses --initial`);
   previous = parseCatalog(await response.json());
 }

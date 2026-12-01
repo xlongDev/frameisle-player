@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Khua Player — Een mediaspeler gebouwd voor snelheid",
+    "title": "Frameisle Player — Een mediaspeler gebouwd voor snelheid",
     "description": "Een snelle opensourcespeler voor Macs met Apple silicon. Motion+, extra helderheid, lokale ondertitels en waar mogelijk weergave van beschadigde of onvolledige bestanden."
   },
   "nav": [
@@ -32,7 +32,7 @@
   },
   "performance": {
     "title": "Voor de chip\nin je *Mac*.",
-    "description": "Khua is speciaal voor Apple silicon gebouwd. Bij ondersteunde formaten decodeert de media-engine de video en gaan de beelden rechtstreeks naar het scherm. Snel openen, vloeiende 4K- en HDR-weergave en meer ruimte voor andere taken.",
+    "description": "Frameisle is speciaal voor Apple silicon gebouwd. Bij ondersteunde formaten decodeert de media-engine de video en gaan de beelden rechtstreeks naar het scherm. Snel openen, vloeiende 4K- en HDR-weergave en meer ruimte voor andere taken.",
     "note": "Alleen Apple silicon. Intel-Macs worden niet ondersteund.",
     "facts": [
       "Hardwaredecodering",
@@ -73,9 +73,9 @@
     }
   },
   "resilience": {
-    "title": "Bestand kapot?\nKhua probeert *verder*.",
-    "description": "Een onderbroken download, een lopende opname of een beschadigd fragment: Khua probeert af te spelen wat nog leesbaar is. Reparaties gebeuren in het geheugen, zonder het origineel te wijzigen. Onherstelbare delen worden overgeslagen en gemarkeerd. Tijdens een download gaat de weergave verder zodra nieuwe gegevens binnenkomen.",
-    "note": "Niet elk beschadigd bestand is afspeelbaar. Khua legt uit wanneer het niet lukt.",
+    "title": "Bestand kapot?\nFrameisle probeert *verder*.",
+    "description": "Een onderbroken download, een lopende opname of een beschadigd fragment: Frameisle probeert af te spelen wat nog leesbaar is. Reparaties gebeuren in het geheugen, zonder het origineel te wijzigen. Onherstelbare delen worden overgeslagen en gemarkeerd. Tijdens een download gaat de weergave verder zodra nieuwe gegevens binnenkomen.",
+    "note": "Niet elk beschadigd bestand is afspeelbaar. Frameisle legt uit wanneer het niet lukt.",
     "label": "Tijdlijn in videokleuren: oranje en rode schadeplekken, grijze nog niet gedownloade delen.",
     "progress": "Downloaden {p}%",
     "done": "Download voltooid",
@@ -90,7 +90,7 @@
   "subtitles": {
     "eyebrow": "Ondertitels op je Mac",
     "title": "Geen ondertitels?\nNu *wel*.",
-    "description": "Khua maakt ondertitels uit de audio, rechtstreeks op je Mac, en vertaalt nieuwe of bestaande tekstondertitels. De vertaling staat boven het origineel. Regels verschijnen zodra ze klaar zijn; het resultaat kun je als SRT naast de video bewaren.",
+    "description": "Frameisle maakt ondertitels uit de audio, rechtstreeks op je Mac, en vertaalt nieuwe of bestaande tekstondertitels. De vertaling staat boven het origineel. Regels verschijnen zodra ze klaar zijn; het resultaat kun je als SRT naast de video bewaren.",
     "note": "Vereist macOS 26. Talen hangen af van macOS; het systeem kan bij het eerste gebruik een taalmodel downloaden.",
     "label": "Nederlandse vertaling boven de Japanse originele regel.",
     "status": "Transcriberen {p}% · ondertitels klaar tot {t}",
@@ -102,7 +102,7 @@
   },
   "formats": {
     "title": "Je eigen bestanden.\nGewoon *afspelen*.",
-    "description": "MKV, MP4, MOV, WebM, AVI, MPEG-TS, FLV, WMV en gangbare audioformaten. Ook HDR, AV1, H.266 (VVC), ProRes, MXF en DNxHD. Ingebouwde ondertitels en bestanden in dezelfde map worden automatisch geladen; Khua zoekt of downloadt nooit ondertitels op internet. Geen conversie of extra codec-pakketten."
+    "description": "MKV, MP4, MOV, WebM, AVI, MPEG-TS, FLV, WMV en gangbare audioformaten. Ook HDR, AV1, H.266 (VVC), ProRes, MXF en DNxHD. Ingebouwde ondertitels en bestanden in dezelfde map worden automatisch geladen; Frameisle zoekt of downloadt nooit ondertitels op internet. Geen conversie of extra codec-pakketten."
   },
   "timeline": {
     "title": "Een tijdlijn\nin de kleuren van je *video*.",
@@ -119,7 +119,7 @@
   },
   "quickLook": {
     "title": "Druk op Spatie.\nOok voor *MKV*.",
-    "description": "Selecteer een ondersteunde video in de Finder en druk op de spatiebalk. Meteen afspelen, ook MKV. Khuas extensie voor Snelle weergave heeft een eigen afspeelengine en maakt meer formaten bekijkbaar.",
+    "description": "Selecteer een ondersteunde video in de Finder en druk op de spatiebalk. Meteen afspelen, ook MKV. Frameisles extensie voor Snelle weergave heeft een eigen afspeelengine en maakt meer formaten bekijkbaar.",
     "label": "Illustratie: selecteer een MKV in de Finder en druk op de spatiebalk voor Snelle weergave.",
     "folder": "Films",
     "favorites": "Favorieten",
@@ -130,7 +130,7 @@
       "Documenten"
     ],
     "key": "Spatie",
-    "openWith": "Open met Khua"
+    "openWith": "Open met Frameisle"
   },
   "size": {
     "eyebrow": "Bewust licht",
@@ -145,7 +145,7 @@
   },
   "openSource": {
     "title": "Open source.\nKijk zelf *mee*.",
-    "description": "De broncode van Khua Player staat onder de MIT-licentie op GitHub. Bekijk hoe het werkt, bouw de app zelf of draag een oplossing aan. Foutmeldingen en ideeën zijn welkom.",
+    "description": "De broncode van Frameisle Player staat onder de MIT-licentie op GitHub. Bekijk hoe het werkt, bouw de app zelf of draag een oplossing aan. Foutmeldingen en ideeën zijn welkom.",
     "action": "Ontdek op GitHub"
   },
   "details": {
@@ -192,9 +192,9 @@
   },
   "closing": {
     "eyebrow": "Wanneer jij wilt",
-    "title": "Download Khua Player.\nDruk op *play*.",
+    "title": "Download Frameisle Player.\nDruk op *play*.",
     "description": "Voor Macs met Apple silicon en macOS 14 of nieuwer.",
-    "download": "Download Khua Player"
+    "download": "Download Frameisle Player"
   },
   "footer": {
     "tagline": "Een snelle, privacyvriendelijke opensourcespeler voor macOS.",
@@ -208,11 +208,11 @@
     "playMotion": "Animaties hervatten",
     "pauseMotion": "Animaties pauzeren",
     "skip": "Naar inhoud",
-    "home": "Khua Player startpagina",
+    "home": "Frameisle Player startpagina",
     "navigation": "Hoofdnavigatie",
-    "discover": "Ontdek Khua Player",
+    "discover": "Ontdek Frameisle Player",
     "formats": "Ondersteunde formaten",
-    "download": "Download de nieuwste Khua Player DMG"
+    "download": "Download de nieuwste Frameisle Player DMG"
   },
   "releases": {
     "title": "Versiegeschiedenis",
@@ -222,7 +222,7 @@
     "error": "Versie-informatie niet beschikbaar. Vernieuw de pagina later.",
     "latest": "Nieuwste",
     "build": "Build",
-    "back": "← Terug naar Khua Player",
+    "back": "← Terug naar Frameisle Player",
     "source": "Broncode op GitHub",
     "englishNotes": "Deze versie-informatie is beschikbaar in het Engels."
   },
@@ -237,7 +237,7 @@
       "Controleert de handtekeningen van updatefeeds en pakketten voor installatie."
     ],
     "0.5.1": [
-      "De app heet Khua; het infovenster gebruikt Khua Player.",
+      "De app heet Frameisle; het infovenster gebruikt Frameisle Player.",
       "Met Developer ID ondertekend en door Apple genotariseerd; tickets zijn aan zowel app als schijfkopie gehecht."
     ]
   }

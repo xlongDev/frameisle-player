@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Khua Player — 속도를 위한 미디어 플레이어",
+    "title": "Frameisle Player — 속도를 위한 미디어 플레이어",
     "description": "Apple Silicon Mac을 위한 빠른 오픈 소스 플레이어. Motion+, 밝기 확장, 기기 내 자막 생성과 번역을 지원하며 손상된 영상도 가능한 부분까지 재생합니다."
   },
   "nav": [
@@ -32,7 +32,7 @@
   },
   "performance": {
     "title": "Mac의 잠재력을\n*제대로*.",
-    "description": "Khua는 Apple Silicon 전용으로 설계했습니다. 지원되는 형식은 전용 미디어 엔진에서 디코딩하고 프레임을 화면에 직접 전달합니다. 빠른 실행, 부드러운 4K와 HDR 재생으로 다른 작업을 위한 여유를 남깁니다.",
+    "description": "Frameisle는 Apple Silicon 전용으로 설계했습니다. 지원되는 형식은 전용 미디어 엔진에서 디코딩하고 프레임을 화면에 직접 전달합니다. 빠른 실행, 부드러운 4K와 HDR 재생으로 다른 작업을 위한 여유를 남깁니다.",
     "note": "Apple Silicon 전용입니다. Intel Mac은 지원하지 않습니다.",
     "facts": [
       "하드웨어 영상 디코딩",
@@ -119,7 +119,7 @@
   },
   "quickLook": {
     "title": "스페이스 바 한 번.\n*MKV*도 됩니다.",
-    "description": "Finder에서 지원되는 영상을 선택하고 스페이스 바를 누르면 바로 재생합니다. MKV도 가능합니다. Khua의 훑어보기 확장 프로그램은 자체 재생 엔진으로 더 많은 형식의 미리보기를 지원합니다.",
+    "description": "Finder에서 지원되는 영상을 선택하고 스페이스 바를 누르면 바로 재생합니다. MKV도 가능합니다. Frameisle의 훑어보기 확장 프로그램은 자체 재생 엔진으로 더 많은 형식의 미리보기를 지원합니다.",
     "label": "Finder에서 MKV를 선택하고 스페이스 바로 훑어보기 재생을 하는 예시.",
     "folder": "동영상",
     "favorites": "즐겨찾기",
@@ -130,12 +130,12 @@
       "문서"
     ],
     "key": "스페이스",
-    "openWith": "Khua에서 열기"
+    "openWith": "Frameisle에서 열기"
   },
   "size": {
     "eyebrow": "가벼움을 위한 설계",
     "title": "닫으면 조용하게,\n열면 *가볍게*.",
-    "description": "Khua를 닫으면 상주 메뉴 막대 앱이나 백그라운드 업데이터가 남지 않습니다. 지원되는 형식은 전용 미디어 엔진으로 처리해 CPU 부담을 줄입니다. 앱 자체도 작습니다.",
+    "description": "Frameisle를 닫으면 상주 메뉴 막대 앱이나 백그라운드 업데이터가 남지 않습니다. 지원되는 형식은 전용 미디어 엔진으로 처리해 CPU 부담을 줄입니다. 앱 자체도 작습니다.",
     "note": "현재 약 20 MB."
   },
   "privacy": {
@@ -145,7 +145,7 @@
   },
   "openSource": {
     "title": "오픈 소스.\n직접 *확인하세요*.",
-    "description": "Khua Player 소스를 MIT 라이선스로 GitHub에 공개했습니다. 작동 방식을 살펴보고 직접 빌드하거나 수정에 참여해 보세요. 버그 신고와 아이디어도 환영합니다.",
+    "description": "Frameisle Player 소스를 MIT 라이선스로 GitHub에 공개했습니다. 작동 방식을 살펴보고 직접 빌드하거나 수정에 참여해 보세요. 버그 신고와 아이디어도 환영합니다.",
     "action": "GitHub 둘러보기"
   },
   "details": {
@@ -192,9 +192,9 @@
   },
   "closing": {
     "eyebrow": "준비되셨나요",
-    "title": "Khua Player로\n*재생하세요*.",
+    "title": "Frameisle Player로\n*재생하세요*.",
     "description": "macOS 14 이상을 사용하는 Apple Silicon Mac용입니다.",
-    "download": "Khua Player 다운로드"
+    "download": "Frameisle Player 다운로드"
   },
   "footer": {
     "tagline": "빠르고 개인정보를 존중하는 macOS용 오픈 소스 플레이어.",
@@ -208,11 +208,11 @@
     "playMotion": "애니메이션 재개",
     "pauseMotion": "애니메이션 일시 정지",
     "skip": "본문으로 이동",
-    "home": "Khua Player 홈",
+    "home": "Frameisle Player 홈",
     "navigation": "주요 탐색",
-    "discover": "Khua Player 알아보기",
+    "discover": "Frameisle Player 알아보기",
     "formats": "지원 형식",
-    "download": "최신 Khua Player DMG 다운로드"
+    "download": "최신 Frameisle Player DMG 다운로드"
   },
   "releases": {
     "title": "버전 기록",
@@ -222,7 +222,7 @@
     "error": "버전 정보를 가져올 수 없습니다. 잠시 후 새로고침하세요.",
     "latest": "최신",
     "build": "빌드",
-    "back": "← Khua Player로 돌아가기",
+    "back": "← Frameisle Player로 돌아가기",
     "source": "GitHub 소스",
     "englishNotes": "이 버전의 업데이트 내용은 영어로 제공됩니다."
   },
@@ -237,7 +237,7 @@
       "설치 전에 업데이트 피드와 패키지 서명을 검증합니다."
     ],
     "0.5.1": [
-      "앱 이름은 Khua, 정보 창에서는 Khua Player를 사용합니다.",
+      "앱 이름은 Frameisle, 정보 창에서는 Frameisle Player를 사용합니다.",
       "Developer ID 서명 및 Apple 공증을 완료했으며 앱과 디스크 이미지 모두에 공증 티켓을 첨부했습니다."
     ]
   }

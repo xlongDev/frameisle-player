@@ -7,17 +7,17 @@ import { parseUpdateUsage } from "../cloudflare/usage.ts";
 
 const id = "86b713dd-e6ec-4b7b-b239-d88d6c02d2ff";
 const secondID = "95cc3c08-7ee7-4223-af4d-476cd7ca9595";
-const url = `https://khua.app/updates/appcast.xml?khua_usage=${id}&khua_usage_v=1`;
-const headers = { "User-Agent": "Khua/0.6.1 Sparkle/2.9.6" };
+const url = `https://frameisle.example/updates/appcast.xml?frameisle_usage=${id}&frameisle_usage_v=1`;
+const headers = { "User-Agent": "Frameisle/0.6.1 Sparkle/2.9.6" };
 
 test("accepts only bounded, unambiguous installation statistics on GET appcasts", () => {
   assert.deepEqual(parseUpdateUsage(new Request(url, { headers })), { installation: id, version: "0.6.1" });
   assert.equal(parseUpdateUsage(new Request(url.replace(id, id.toUpperCase()), { headers })).installation, id);
   for (const changed of [
     url.replace("appcast.xml", "unknown.xml"), url.replace(id, "not-an-id"),
-    url.replace("khua_usage_v=1", "khua_usage_v=2"), `${url}&khua_usage=${id}`,
-    `${url}&khua_usage_v=1`, `${url}&padding=${"a".repeat(2100)}`,
-    "https://khua.app/updates/appcast.xml", url.replace(id, id.replace("4b7b", "1b7b")),
+    url.replace("frameisle_usage_v=1", "frameisle_usage_v=2"), `${url}&frameisle_usage=${id}`,
+    `${url}&frameisle_usage_v=1`, `${url}&padding=${"a".repeat(2100)}`,
+    "https://frameisle.example/updates/appcast.xml", url.replace(id, id.replace("4b7b", "1b7b")),
   ]) assert.equal(parseUpdateUsage(new Request(changed, { headers })), null);
   for (const method of ["HEAD", "POST", "OPTIONS"]) {
     assert.equal(parseUpdateUsage(new Request(url, { method, headers })), null);
@@ -70,7 +70,7 @@ test("real D1 deduplication, rolling windows, retention, and update failure isol
     version: "0.6.1", build:11, releasedAt:"2026-09-28T00:00:00Z", minimumSystemVersion:"14.0",
     architecture:"arm64", sizeBytes:123, sha256:"a".repeat(64), signature:"A".repeat(86)+"==",
     automaticUpdates:true, notes:{en:["Update statistics"],zh:["更新统计"]},
-    url:`https://downloads.khua.app/releases/0.6.1/11/${"a".repeat(64)}/Khua-0.6.1.dmg`,
+    url:`https://downloads.frameisle.example/releases/0.6.1/11/${"a".repeat(64)}/Frameisle-0.6.1.dmg`,
   };
   const feedKey = `feeds/stable/${"b".repeat(64)}.xml`;
   const signedBytes = "<?xml version=\"1.0\"?>\n<!-- opaque signed feed bytes -->\n";
@@ -89,7 +89,7 @@ test("real D1 deduplication, rolling windows, retention, and update failure isol
   assert.match(row.installation_hash, /^[a-f0-9]{64}$/);
   assert.ok(!JSON.stringify(row).includes(id));
   assert.deepEqual(Object.keys(row).sort(), ["day", "installation_hash", "version"]);
-  await mf.dispatchFetch(url, {headers:{...headers,"User-Agent":"Khua/0.6.2 Sparkle/2.9.6"}});
+  await mf.dispatchFetch(url, {headers:{...headers,"User-Agent":"Frameisle/0.6.2 Sparkle/2.9.6"}});
   assert.equal(await count(), 1);
   assert.equal(await db.prepare("SELECT version FROM update_installations").first("version"), "0.6.2");
   for (const extra of [{"X-Test-DB-Error":"1"},{"X-Test-Rate-Limit":"1"},{"X-Test-No-Binding":"1"}]) {

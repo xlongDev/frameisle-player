@@ -42,16 +42,16 @@ export function Releases() {
   const t = content[locale];
   const r = t.releases;
   useEffect(() => {
-    setPageMetadata(`${r.title} — Khua Player`, r.intro);
+    setPageMetadata(`${r.title} — Frameisle Player`, r.intro);
   }, [r.title, r.intro]);
   return (
     <div className={`releases-page ${localeClass(locale)}`}>
       <header className="releases-header">
-        <a href={localeHref("/", language.linkLocale)} className="wordmark"><img src="/assets/khua-icon-32.png" alt="" width="32" height="32" />Khua Player</a>
+        <a href={localeHref("/", language.linkLocale)} className="wordmark"><img src="/assets/frameisle-icon-32.png" alt="" width="32" height="32" />Frameisle Player</a>
         <LanguagePicker locale={locale} onChange={setLocale} label={t.ui.language} />
       </header>
       <main className="releases-main">
-        <p className="eyebrow">Khua Player / macOS</p>
+        <p className="eyebrow">Frameisle Player / macOS</p>
         <h1>{r.title}</h1>
         <p className="releases-intro">{r.intro}</p>
         <p className="releases-note">{r.note}</p>

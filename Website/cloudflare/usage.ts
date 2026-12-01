@@ -6,15 +6,15 @@ export function parseUpdateUsage(request: Request): UpdateUsage | null {
   if (request.method !== "GET" || request.url.length > 2048) return null;
   const url = new URL(request.url);
   if (url.pathname !== "/updates/appcast.xml") return null;
-  const ids = url.searchParams.getAll("khua_usage");
-  const schemas = url.searchParams.getAll("khua_usage_v");
+  const ids = url.searchParams.getAll("frameisle_usage");
+  const schemas = url.searchParams.getAll("frameisle_usage_v");
   if (ids.length !== 1 || schemas.length !== 1 || schemas[0] !== "1") return null;
   if (!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(ids[0])) return null;
   // Sparkle already sends the app version. UA validation is only an input
   // filter: a public endpoint cannot prove a request came from a genuine app.
   const agent = request.headers.get("User-Agent") ?? "";
   if (agent.length > 200) return null;
-  const version = /^Khua\/(\d{1,3}\.\d{1,3}\.\d{1,3}) Sparkle\/[\d.]+$/.exec(agent)?.[1];
+  const version = /^Frameisle\/(\d{1,3}\.\d{1,3}\.\d{1,3}) Sparkle\/[\d.]+$/.exec(agent)?.[1];
   return version ? { installation: ids[0].toLowerCase(), version } : null;
 }
 
@@ -24,8 +24,8 @@ export async function recordUpdateUsage(usage: UpdateUsage, env: Env, now = new 
   // Limit optional database work only, never the signed feed. This is a
   // per-location load guard, not a global quota or authentication mechanism.
   if (!env.USAGE_DB || !env.USAGE_BUDGET) return;
-  if (!(await env.USAGE_BUDGET.limit({ key: "khua-update-usage-v1" })).success) return;
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`khua-update-usage-v1:${usage.installation}`));
+  if (!(await env.USAGE_BUDGET.limit({ key: "frameisle-update-usage-v1" })).success) return;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`frameisle-update-usage-v1:${usage.installation}`));
   const hash = Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, "0")).join("");
   await env.USAGE_DB.prepare(`
     INSERT INTO update_installations (day, installation_hash, version) VALUES (?, ?, ?)

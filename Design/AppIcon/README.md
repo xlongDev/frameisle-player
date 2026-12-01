@@ -1,16 +1,16 @@
-# Khua App Icon
+# Frameisle App Icon
 
-This directory is the canonical, editable source for the Khua app icon.
+This directory is the canonical, editable source for the Frameisle app icon.
 It deliberately keeps source artwork separate from the icon used by the Xcode
 target.
 
 ## Files
 
-- `KhuaPlayer.icon` is the editable Apple Icon Composer document. Its three
+- `Frameisle.icon` is the editable Apple Icon Composer document. Its three
   active layers preserve the approved artwork's geometry, colors, gradients,
   and optical vertical alignment. The discarded blueprint experiment is not
   included.
-- `KhuaPlayer-StaticMaster-1024.png` is the approved 1024 px opaque sRGB
+- `Frameisle-StaticMaster-1024.png` is the approved 1024 px opaque sRGB
   artwork. It contains no white rim.
 - `AppIcon.appiconset` is a directly usable, traditional macOS asset catalog
   export. It is also the fallback that ships in the app.
@@ -47,7 +47,7 @@ python3 Design/AppIcon/export_static_appicon.py \
 
 Run `prepare_icon_composer_layers.py` only when the flattened master changes and
 the Icon Composer layers must be reconstructed. Normal visual edits should be
-made directly in `KhuaPlayer.icon`.
+made directly in `Frameisle.icon`.
 
 Keep the editable source, static exports, and `export-manifest.json` together
 when updating the icon. The Mac target consumes its asset catalog under

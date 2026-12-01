@@ -3,7 +3,7 @@
 # a clean temporary directory, and fail closed on any incomplete bundle.
 set -euo pipefail
 
-APP="${1:?usage: bundle_libs.sh <path-to-Khua.app>}"
+APP="${1:?usage: bundle_libs.sh <path-to-Frameisle.app>}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=Scripts/lib/build_common.sh
 source "$ROOT/Scripts/lib/build_common.sh"
@@ -84,11 +84,11 @@ MAIN_INFO="$CLEAN_APP/Contents/Info.plist"
 # The tracked source plist remains channel-neutral. Add updater configuration
 # only to the clean direct-distribution bundle, before the outer signature is
 # created. Blank configuration removes every SU key and keeps the updater inert.
-SPARKLE_FEED_URL="${KHUA_SPARKLE_FEED_URL:-}"
-SPARKLE_PUBLIC_ED_KEY="${KHUA_SPARKLE_PUBLIC_ED_KEY:-}"
+SPARKLE_FEED_URL="${FRAMEISLE_SPARKLE_FEED_URL:-}"
+SPARKLE_PUBLIC_ED_KEY="${FRAMEISLE_SPARKLE_PUBLIC_ED_KEY:-}"
 if { [ -n "$SPARKLE_FEED_URL" ] && [ -z "$SPARKLE_PUBLIC_ED_KEY" ]; } ||
    { [ -z "$SPARKLE_FEED_URL" ] && [ -n "$SPARKLE_PUBLIC_ED_KEY" ]; }; then
-  echo "error: KHUA_SPARKLE_FEED_URL and KHUA_SPARKLE_PUBLIC_ED_KEY must be supplied together" >&2
+  echo "error: FRAMEISLE_SPARKLE_FEED_URL and FRAMEISLE_SPARKLE_PUBLIC_ED_KEY must be supplied together" >&2
   exit 2
 fi
 for update_key in SUFeedURL SUPublicEDKey SUEnableAutomaticChecks SPUpdateUsageEnabled \
@@ -109,14 +109,14 @@ fi
 # Other distributors and Store builds retain the neutral privacy manifest.
 cp "$ROOT/Apps/Mac/Resources/PrivacyInfo.xcprivacy" \
    "$CLEAN_APP/Contents/Resources/PrivacyInfo.xcprivacy"
-if [ "$SPARKLE_FEED_URL" = "https://khua.app/updates/appcast.xml" ]; then
+if [ "$SPARKLE_FEED_URL" = "https://frameisle.example/updates/appcast.xml" ]; then
   /usr/bin/plutil -insert SPUpdateUsageEnabled -bool YES "$MAIN_INFO"
   cp "$ROOT/Distribution/PrivacyInfo-Direct.xcprivacy" \
      "$CLEAN_APP/Contents/Resources/PrivacyInfo.xcprivacy"
 fi
 
 # Assemble loose dylibs from empty so stale libraries cannot survive a
-# rebuild. Xcode-embedded frameworks (KhuaPlayerMediaCore) are kept: the
+# rebuild. Xcode-embedded frameworks (FrameisleMediaCore) are kept: the
 # source app copy is a fresh build product, so they cannot be stale.
 mkdir -p "$FW"
 find "$FW" -maxdepth 1 -type f -delete
@@ -202,7 +202,7 @@ codesign -s "$SP_SIGN_ID" $SP_SIGN_OPTS --force "$CLEAN_APP"
 
 # Stage publication beside the target, then use the same serialized,
 # crash-recoverable rename transaction as third-party dependency publication.
-PUBLISH_DIR="$(mktemp -d "$APP_PARENT/.khuaplayer-publish.XXXXXX")"
+PUBLISH_DIR="$(mktemp -d "$APP_PARENT/.frameisle-publish.XXXXXX")"
 PUBLISH_APP="$PUBLISH_DIR/$(basename "$APP")"
 ditto "$CLEAN_APP" "$PUBLISH_APP"
 sp_atomic_replace_directory "$PUBLISH_APP" "$APP" "$APP_PARENT"

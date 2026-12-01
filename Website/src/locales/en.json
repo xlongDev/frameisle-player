@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Khua Player — A media player built for speed",
-    "description": "Khua Player is a fast, open-source media player for Apple silicon Macs. It plays almost any file, even damaged or half-downloaded ones, with Motion+, Brightness+ and on-device subtitles."
+    "title": "Frameisle Player — A media player built for speed",
+    "description": "Frameisle Player is a fast, open-source media player for Apple silicon Macs. It plays almost any file, even damaged or half-downloaded ones, with Motion+, Brightness+ and on-device subtitles."
   },
   "nav": [
     "Performance",
@@ -32,7 +32,7 @@
   },
   "performance": {
     "title": "Built for the chip\ninside your *Mac.*",
-    "description": "Khua is written for Apple silicon and nothing else. Wherever the format allows, video decodes on the chip's dedicated media engine, and every frame goes straight to the screen with no detours. The result is a player that opens instantly, stays smooth through 4K and HDR, and leaves the rest of your Mac free for whatever else you're doing.",
+    "description": "Frameisle is written for Apple silicon and nothing else. Wherever the format allows, video decodes on the chip's dedicated media engine, and every frame goes straight to the screen with no detours. The result is a player that opens instantly, stays smooth through 4K and HDR, and leaves the rest of your Mac free for whatever else you're doing.",
     "note": "Apple silicon only. Intel Macs are not supported.",
     "facts": [
       "Hardware video decoding",
@@ -73,10 +73,10 @@
     }
   },
   "resilience": {
-    "title": "Files break.\nKhua keeps *going.*",
-    "description": "A download that stopped halfway. A recording that's still being written. A file with a damaged stretch in the middle. Khua plays everything that can be played: it repairs what it can in memory, without ever changing your file, steps past what it can't, and marks those spots on the timeline. If a file is still downloading, playback starts as soon as it can and picks up the rest as it arrives.",
-    "note": "When a file truly can't be played, Khua tells you why.",
-    "label": "Khua's timeline, in the video's own colors, playing a file that is still downloading. Two damaged stretches are tinted amber and red, and the part not yet downloaded is gray.",
+    "title": "Files break.\nFrameisle keeps *going.*",
+    "description": "A download that stopped halfway. A recording that's still being written. A file with a damaged stretch in the middle. Frameisle plays everything that can be played: it repairs what it can in memory, without ever changing your file, steps past what it can't, and marks those spots on the timeline. If a file is still downloading, playback starts as soon as it can and picks up the rest as it arrives.",
+    "note": "When a file truly can't be played, Frameisle tells you why.",
+    "label": "Frameisle's timeline, in the video's own colors, playing a file that is still downloading. Two damaged stretches are tinted amber and red, and the part not yet downloaded is gray.",
     "progress": "Downloading {p}%",
     "done": "Download complete",
     "playing": "Playing",
@@ -90,7 +90,7 @@
   "subtitles": {
     "eyebrow": "On-device subtitles",
     "title": "No subtitles?\nNow there *are.*",
-    "description": "Khua can listen to a video and write its subtitles, right on your Mac. Choose your language and it translates them as it goes, with the translation shown above the original line. Already have subtitles in another language? It translates those too. Subtitles appear as they're generated, and the finished file is saved as an SRT next to the video.",
+    "description": "Frameisle can listen to a video and write its subtitles, right on your Mac. Choose your language and it translates them as it goes, with the translation shown above the original line. Already have subtitles in another language? It translates those too. Subtitles appear as they're generated, and the finished file is saved as an SRT next to the video.",
     "note": "Requires macOS 26. Available languages depend on macOS, which may download a language model the first time.",
     "label": "A video frame with an English translation shown above the original Japanese line.",
     "status": "Transcribing {p}%, subtitles ready up to {t}",
@@ -102,11 +102,11 @@
   },
   "formats": {
     "title": "Plays what you\nalready *have.*",
-    "description": "MKV, MP4, MOV, WebM, AVI, MPEG-TS, FLV, WMV, plus your music files. HDR and AV1 included, along with newer and professional formats like H.266 (VVC), ProRes, MXF and DNxHD. Subtitles inside the file, or a subtitle file sitting next to it, load on their own; Khua never downloads subtitles. No converting, no codec packs, no hunting for plugins."
+    "description": "MKV, MP4, MOV, WebM, AVI, MPEG-TS, FLV, WMV, plus your music files. HDR and AV1 included, along with newer and professional formats like H.266 (VVC), ProRes, MXF and DNxHD. Subtitles inside the file, or a subtitle file sitting next to it, load on their own; Frameisle never downloads subtitles. No converting, no codec packs, no hunting for plugins."
   },
   "timeline": {
     "title": "A timeline painted\nby your *video.*",
-    "description": "Khua's default timeline is made of thousands of particles. Their colors are sampled from the video itself, and they gather more densely where the picture is busiest, so the whole video is sketched out at a glance. What you've watched settles into a bright line; what's ahead still drifts. Move your pointer over it and the particles nearby light up; on an XDR display they glow brighter than white.",
+    "description": "Frameisle's default timeline is made of thousands of particles. Their colors are sampled from the video itself, and they gather more densely where the picture is busiest, so the whole video is sketched out at a glance. What you've watched settles into a bright line; what's ahead still drifts. Move your pointer over it and the particles nearby light up; on an XDR display they glow brighter than white.",
     "note": "Liquid and Classic styles are one menu away.",
     "label": "An interactive Particle Star Trail timeline. Its colors come from the video, and it glows under the pointer.",
     "hint": "Hover or drag across the timeline",
@@ -119,7 +119,7 @@
   },
   "quickLook": {
     "title": "Press Space.\nEven on an *MKV.*",
-    "description": "Select any video in Finder, tap Space, and it plays right there. MKV included, no app to open. Khua's Quick Look extension brings its own playback engine, so formats that usually never preview now simply do.",
+    "description": "Select any video in Finder, tap Space, and it plays right there. MKV included, no app to open. Frameisle's Quick Look extension brings its own playback engine, so formats that usually never preview now simply do.",
     "label": "Illustration: an MKV selected in a Finder window, the Space key, and the Quick Look panel playing it.",
     "folder": "Movies",
     "favorites": "Favorites",
@@ -130,12 +130,12 @@
       "Documents"
     ],
     "key": "Space",
-    "openWith": "Open with Khua"
+    "openWith": "Open with Frameisle"
   },
   "size": {
     "eyebrow": "Light by design",
     "title": "Quiet when closed.\nLight when *open.*",
-    "description": "When Khua isn't open, nothing of it is running: no helper apps, no menu bar agents, no background updater. When it is, decoding runs on the media engine rather than the CPU, and the app itself is small enough to download in seconds.",
+    "description": "When Frameisle isn't open, nothing of it is running: no helper apps, no menu bar agents, no background updater. When it is, decoding runs on the media engine rather than the CPU, and the app itself is small enough to download in seconds.",
     "note": "About 20 MB today."
   },
   "privacy": {
@@ -145,7 +145,7 @@
   },
   "openSource": {
     "title": "Open source.\nSee for *yourself.*",
-    "description": "Khua Player's source is on GitHub under the MIT license. Explore how it works, build it on your Mac, or contribute a fix. Bug reports and ideas are welcome, too.",
+    "description": "Frameisle Player's source is on GitHub under the MIT license. Explore how it works, build it on your Mac, or contribute a fix. Bug reports and ideas are welcome, too.",
     "action": "Explore on GitHub"
   },
   "details": {
@@ -158,7 +158,7 @@
       ],
       [
         "Your subtitle files, loaded for you",
-        "Keep a video and its subtitle file in the same folder and Khua loads it, picking the matching language when there are several. It never downloads subtitles."
+        "Keep a video and its subtitle file in the same folder and Frameisle loads it, picking the matching language when there are several. It never downloads subtitles."
       ],
       [
         "Frame by frame",
@@ -170,11 +170,11 @@
       ],
       [
         "Real surround sound",
-        "5.1 and 7.1 soundtracks go out as true multichannel audio to speakers that support it, and Khua follows along when you switch outputs."
+        "5.1 and 7.1 soundtracks go out as true multichannel audio to speakers that support it, and Frameisle follows along when you switch outputs."
       ],
       [
         "Your default player, in one step",
-        "A single dialog hands video, audio, or both to Khua. Undoing it is just as easy."
+        "A single dialog hands video, audio, or both to Frameisle. Undoing it is just as easy."
       ],
       [
         "Louder when you need it",
@@ -192,9 +192,9 @@
   },
   "closing": {
     "eyebrow": "Ready when you are",
-    "title": "Get Khua Player.\nPress *play.*",
+    "title": "Get Frameisle Player.\nPress *play.*",
     "description": "For Apple silicon Macs running macOS 14 or later.",
-    "download": "Download Khua Player"
+    "download": "Download Frameisle Player"
   },
   "footer": {
     "tagline": "A fast, private, open-source media player for macOS.",
@@ -208,11 +208,11 @@
     "playMotion": "Play motion",
     "pauseMotion": "Pause motion",
     "skip": "Skip to content",
-    "home": "Khua Player home",
+    "home": "Frameisle Player home",
     "navigation": "Main navigation",
-    "discover": "Discover Khua Player",
+    "discover": "Discover Frameisle Player",
     "formats": "Supported formats",
-    "download": "Download the latest Khua Player DMG"
+    "download": "Download the latest Frameisle Player DMG"
   },
   "releases": {
     "title": "Release history",
@@ -222,7 +222,7 @@
     "error": "Release information is unavailable. Please refresh in a moment.",
     "latest": "Latest",
     "build": "Build",
-    "back": "← Back to Khua Player",
+    "back": "← Back to Frameisle Player",
     "source": "Source on GitHub",
     "englishNotes": "These release notes are available in English."
   },
@@ -237,7 +237,7 @@
       "Verifies signed update feeds and update packages before installation."
     ],
     "0.5.1": [
-      "Uses Khua as the app name and Khua Player in About.",
+      "Uses Frameisle as the app name and Frameisle Player in About.",
       "Developer ID signed and notarized, with tickets stapled to both the app and disk image."
     ]
   }

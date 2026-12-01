@@ -2,14 +2,14 @@
 
 ## Services
 
-- `https://khua.app`: Workers Static Assets, worker `khua-web`.
-- `https://khua.app/releases`: release history in the app's 17 supported languages.
-- `https://khua.app/download`: uncached redirect to the current verified DMG.
-- `https://khua.app/api/releases.json`: current version and release history.
-- `https://khua.app/updates/appcast.xml`: the signed Sparkle stable feed.
-- `https://downloads.khua.app`: custom domain on the `khua-releases` R2 bucket.
-- `khua-web-staging`: workers.dev preview, with isolated metadata in
-  `khua-releases-staging`. Staging intentionally tests the exact public,
+- `https://frameisle.example`: Workers Static Assets, worker `frameisle-web`.
+- `https://frameisle.example/releases`: release history in the app's 17 supported languages.
+- `https://frameisle.example/download`: uncached redirect to the current verified DMG.
+- `https://frameisle.example/api/releases.json`: current version and release history.
+- `https://frameisle.example/updates/appcast.xml`: the signed Sparkle stable feed.
+- `https://downloads.frameisle.example`: custom domain on the `frameisle-releases` R2 bucket.
+- `frameisle-web-staging`: workers.dev preview, with isolated metadata in
+  `frameisle-releases-staging`. Staging intentionally tests the exact public,
   content-addressed downloads; it cannot promote the production channel.
 
 The website's original Sites packaging remains intact. Cloudflare uses the
@@ -59,14 +59,14 @@ browser language list, conservative country hint, then English. Regional
 variants map to the app's language set; Simplified and Traditional Chinese
 remain distinct. IP never overrides a matching browser language.
 
-Only a manual picker action writes `khua-site-manual-locale-v1`. Shared language
+Only a manual picker action writes `frameisle-site-manual-locale-v1`. Shared language
 links affect the current visit without overwriting that preference. The picker
 lists only the 17 actual languages and selects the displayed language; there is
 no Automatic option or detection setting. Without a manual or URL override,
 detection follows browser-language changes and keeps internal links free of
 inferred language parameters. Explicit links and manual selections still carry
 their language into release history.
-The old `khua-site-locale` key is ignored because it did not distinguish manual
+The old `frameisle-site-locale` key is ignored because it did not distinguish manual
 choices from guesses; old `?lang=zh` links remain supported. The app's selected
 language is not transmitted to or read by the website.
 
@@ -115,7 +115,7 @@ from `Website/`:
 
 ```sh
 npm run release:prepare -- \
-  --release-dir .build/DeveloperID/Khua-0.6.0-10 \
+  --release-dir .build/DeveloperID/Frameisle-0.6.0-10 \
   --notes Distribution/notes/0.6.0.json \
   --out .build/Publishing/0.6.0-10
 ```

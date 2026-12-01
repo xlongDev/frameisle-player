@@ -1,22 +1,22 @@
-<img src="Design/AppIcon/AppIcon.appiconset/AppIcon-128.png" width="96" height="96" alt="Khua Player app icon">
+<img src="Design/AppIcon/AppIcon.appiconset/AppIcon-128.png" width="96" height="96" alt="Frameisle Player app icon">
 
-# Khua Player
+# Frameisle Player
 
-Khua Player is a lightweight, native video player built for modern macOS and Apple silicon.
+Frameisle Player is a lightweight, native video player built for modern macOS and Apple silicon.
 
 Get smoother motion with frame interpolation, generate and translate subtitles on your Mac,
 and keep watching the playable parts of damaged or unfinished files.
 
 Designed from the ground up for fast, responsive, and efficient playback.
 
-[**Download for macOS**](https://khua.app/download) ·
-[Website](https://khua.app) ·
-[Release history](https://khua.app/releases) ·
+[**Download for macOS**](https://frameisle.example/download) ·
+[Website](https://frameisle.example) ·
+[Release history](https://frameisle.example/releases) ·
 [Build from source](#build-from-source)
 
 Apple silicon · macOS 14 or later · Open source
 
-Download the DMG, open it, and drag **Khua** to **Applications**. The official
+Download the DMG, open it, and drag **Frameisle** to **Applications**. The official
 download is Developer ID signed, notarized, and stapled; no extra codec packs
 or Homebrew installation are needed to use it.
 
@@ -27,7 +27,7 @@ or Homebrew installation are needed to use it.
 - **Subtitles, made on your Mac.** Generate subtitles from video audio, translate
   generated or existing text subtitles, and save the results as SRT. Processing
   stays on your Mac. Requires macOS 26; macOS may download a language model first.
-- **Playback for imperfect files.** Khua attempts to recover playable content
+- **Playback for imperfect files.** Frameisle attempts to recover playable content
   from damaged or partially downloaded files, marks problem areas on the
   timeline, and leaves the original file unchanged. Recovery is best-effort;
   not every damaged or incomplete file can be played.
@@ -36,7 +36,7 @@ or Homebrew installation are needed to use it.
 - **A timeline drawn from your video.** Particle Star Trail takes its colors
   from the video itself. Liquid and Classic styles are also available.
 - **Preview right in Finder.** Select a supported video and press **Space** for
-  Quick Look playback, including MKV. Set Khua as the default player by file format.
+  Quick Look playback, including MKV. Set Frameisle as the default player by file format.
 
 Motion+ requires macOS 26 and a supported Mac. See [Requirements](#requirements)
 for feature availability.
@@ -46,7 +46,7 @@ for feature availability.
 - **Broad format support:** MKV, MP4, MOV, WebM, AVI, MPEG-TS, FLV, WMV, and common
   audio formats, with hardware decoding where supported and a bundled fallback.
 - **Subtitles that travel with your video:** embedded and external text subtitles,
-  including subtitle files in the same folder. Khua does not search for or download subtitles.
+  including subtitle files in the same folder. Frameisle does not search for or download subtitles.
 - **Natural-sounding speed control:** hold Space for Turbo playback, then release
   to return to normal speed. Voices keep their pitch.
 - **Native multichannel audio:** 5.1 and 7.1 output on supported audio devices.
@@ -70,7 +70,7 @@ Mac app is currently available.
 ## Build from source
 
 Building requires an Apple silicon Mac and Xcode with the macOS 26.4 SDK or later.
-You do not need the build tools to use the [official download](https://khua.app/download).
+You do not need the build tools to use the [official download](https://frameisle.example/download).
 
 Install the build tools once:
 
@@ -88,7 +88,7 @@ Build the application:
 Run these commands from the repository root. `Scripts/build.sh` remains a
 compatibility entry point with the same arguments and environment settings.
 The Mac project definition is [`Apps/Mac/project.yml`](Apps/Mac/project.yml);
-the build generates `Apps/Mac/KhuaPlayer.xcodeproj`. Edit the definition, not
+the build generates `Apps/Mac/Frameisle.xcodeproj`. Edit the definition, not
 the generated Xcode project.
 
 The first build downloads checksum-pinned dependency source archives, builds
@@ -105,8 +105,8 @@ open event:
 ```
 
 The generated app is located at
-`.build/Build/Products/<configuration>/Khua.app`. Release builds also deploy
-the verified app to `Khua.app` at the repository root; Debug builds leave that
+`.build/Build/Products/<configuration>/Frameisle.app`. Release builds also deploy
+the verified app to `Frameisle.app` at the repository root; Debug builds leave that
 copy unchanged. Both locations are ignored by Git. Local Release builds are
 still ad-hoc signed, not distribution-ready artifacts.
 
@@ -136,7 +136,7 @@ Applications shortcut. Generated apps, DMGs, ZIPs, archives, and symbols stay
 outside Git history and are published through the release host.
 
 Direct-distribution builds contain configuration-gated Sparkle support. Without
-both `KHUA_SPARKLE_FEED_URL` and `KHUA_SPARKLE_PUBLIC_ED_KEY`, the updater does
+both `FRAMEISLE_SPARKLE_FEED_URL` and `FRAMEISLE_SPARKLE_PUBLIC_ED_KEY`, the updater does
 not load, create a menu item, or make a network request. App Store builds omit
 Sparkle and its configuration entirely. Configured direct builds check
 automatically by default and expose an App-menu toggle to disable that behavior.
@@ -146,7 +146,7 @@ automatically by default and expose an App-menu toggle to disable that behavior.
 The application does not collect or transmit playback data. See
 [PRIVACY.md](PRIVACY.md) for the current behavior.
 
-Khua's own source code is available under the [MIT License](LICENSE).
+Frameisle's own source code is available under the [MIT License](LICENSE).
 Third-party components retain their own licenses; see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and
 [`ThirdParty/Licenses`](ThirdParty/Licenses). Distributors are responsible for

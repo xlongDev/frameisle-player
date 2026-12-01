@@ -15,7 +15,7 @@ if (!values.bundle || !["staging", "production"].includes(values.environment)) {
 }
 const bundle = path.resolve(root, values.bundle);
 const env = values.environment;
-const metadataBucket = env === "production" ? "khua-releases" : "khua-releases-staging";
+const metadataBucket = env === "production" ? "frameisle-releases" : "frameisle-releases-staging";
 const config = JSON.parse(await readFile(path.join(root, "Distribution/sparkle.json"), "utf8"));
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const publication = JSON.parse(await readFile(path.join(bundle, "publication.json"), "utf8"));
@@ -41,7 +41,7 @@ const wrangle = (args) => execFileSync(process.execPath, [wrangler, ...args, "--
   env: { ...process.env, CI: "true" },
 });
 wrangle(["whoami"]);
-const temp = await mkdtemp(path.join(os.tmpdir(), "khua-publish-"));
+const temp = await mkdtemp(path.join(os.tmpdir(), "frameisle-publish-"));
 let sequence = 0;
 async function get(bucket, key) {
   const file = path.join(temp, String(sequence++));
@@ -84,7 +84,7 @@ try {
     }
     // Both environments test the exact immutable public download. Staging only
     // promotes its isolated catalog/feed and never changes the production pointer.
-    await immutable("khua-releases", publication.artifactKey, path.join(bundle, "download.dmg"), release.sha256, "application/x-apple-diskimage");
+    await immutable("frameisle-releases", publication.artifactKey, path.join(bundle, "download.dmg"), release.sha256, "application/x-apple-diskimage");
     const response = await fetch(release.url, { redirect: "error", signal: AbortSignal.timeout(120000) });
     if (!response.ok || !response.body) throw new Error(`Public download is unavailable (${response.status})`);
     const hash = createHash("sha256");

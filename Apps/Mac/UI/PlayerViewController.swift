@@ -77,7 +77,7 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
     /// cover thousands of names; serializing it prevents several player windows
     /// from turning a background convenience into a burst of foreground CPU.
     private static let directorySubtitleRankingQueue = DispatchQueue(
-        label: "dev.khuaplayer.directory-subtitle-ranking", qos: .utility)
+        label: "dev.frameisle.directory-subtitle-ranking", qos: .utility)
 
     private let playerView = PlayerView()
     private var core: SPPlayerCore?
@@ -2561,7 +2561,7 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
     }
 
     static let resumeSaveQueue =
-        DispatchQueue(label: "dev.khuaplayer.resume-save", qos: .utility)
+        DispatchQueue(label: "dev.frameisle.resume-save", qos: .utility)
 
     private func persistCompletedResumeState(_ core: SPPlayerCore) {
         guard hasMediaSession, let fp = core.currentFilePath else { return }

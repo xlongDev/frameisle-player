@@ -1,5 +1,5 @@
 #!/bin/bash
-# Read-only validation for a distribution-signed Khua App Store archive.
+# Read-only validation for a distribution-signed Frameisle App Store archive.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd -P)"
@@ -90,9 +90,9 @@ case "$ARCHIVE_PATH" in
   *) ARCHIVE_PATH="$ROOT/$ARCHIVE_PATH" ;;
 esac
 
-APP="$ARCHIVE_PATH/Products/Applications/Khua.app"
+APP="$ARCHIVE_PATH/Products/Applications/Frameisle.app"
 [ -d "$ARCHIVE_PATH" ] || die "archive does not exist: $ARCHIVE_PATH"
-[ -d "$APP" ] || die "archive has no Khua.app: $APP"
+[ -d "$APP" ] || die "archive has no Frameisle.app: $APP"
 
 TEMP_DIR="$(mktemp -d)"
 cleanup() {
@@ -224,7 +224,7 @@ verify_runtime_boundary() {
     SURequireSignedFeed
     SPUpdateUsageEnabled
     SPUpdateUsageInstallationV1
-    khua_usage
+    frameisle_usage
   )
   local grep_args=()
 
@@ -273,8 +273,8 @@ if [ "$RUNTIME_BOUNDARY_ONLY" -eq 1 ]; then
   exit 0
 fi
 
-APPEX="$APP/Contents/PlugIns/KhuaPlayerQuickLook.appex"
-FRAMEWORK="$APP/Contents/Frameworks/KhuaPlayerMediaCore.framework"
+APPEX="$APP/Contents/PlugIns/FrameisleQuickLook.appex"
+FRAMEWORK="$APP/Contents/Frameworks/FrameisleMediaCore.framework"
 LIBASS="$APP/Contents/Frameworks/libass.9.dylib"
 SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
 MAIN_INFO="$APP/Contents/Info.plist"
@@ -396,12 +396,12 @@ verify_profile() {
 
 verify_info "main app" "$MAIN_INFO" "$BUNDLE_ID"
 verify_info "Quick Look extension" "$APPEX_INFO" "$BUNDLE_ID.QuickLook"
-assert_equal "main bundle name" "$(plist_value "$MAIN_INFO" CFBundleName)" "Khua"
-assert_equal "main display name" "$(plist_value "$MAIN_INFO" CFBundleDisplayName)" "Khua"
-assert_equal "About product name" "$(plist_value "$MAIN_INFO" SPProductName)" "Khua Player"
-assert_equal "main executable name" "$(plist_value "$MAIN_INFO" CFBundleExecutable)" "Khua"
+assert_equal "main bundle name" "$(plist_value "$MAIN_INFO" CFBundleName)" "Frameisle"
+assert_equal "main display name" "$(plist_value "$MAIN_INFO" CFBundleDisplayName)" "帧屿"
+assert_equal "About product name" "$(plist_value "$MAIN_INFO" SPProductName)" "Frameisle Player"
+assert_equal "main executable name" "$(plist_value "$MAIN_INFO" CFBundleExecutable)" "Frameisle"
 assert_equal "Quick Look display name" \
-  "$(plist_value "$APPEX_INFO" CFBundleDisplayName)" "Khua Quick Look"
+  "$(plist_value "$APPEX_INFO" CFBundleDisplayName)" "帧屿快速查看"
 [ -f "$FRAMEWORK_INFO" ] || die "media framework Info.plist is missing"
 assert_equal "media framework bundle identifier" \
   "$(plist_value "$FRAMEWORK_INFO" CFBundleIdentifier)" "$BUNDLE_ID.MediaCore"

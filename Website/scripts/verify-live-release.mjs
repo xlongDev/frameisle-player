@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { parseCatalog } from "../cloudflare/catalog.ts";
 
-const { values } = parseArgs({ options: { origin: { type: "string", default: "https://khua.app" } } });
+const { values } = parseArgs({ options: { origin: { type: "string", default: "https://frameisle.example" } } });
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const config = JSON.parse(await readFile(path.join(root, "Distribution/sparkle.json"), "utf8"));
 const origin = new URL(values.origin).origin;
@@ -60,7 +60,7 @@ await writeFile(feedPath, feedBytes);
 const signer = path.join(root, "ThirdParty/sparkle-min/bin/sign_update");
 execFileSync(signer, ["--account", config.keychainAccount, "--verify", feedPath], { stdio: "inherit" });
 const alteredPath = path.join(dir, "altered-appcast.xml");
-await writeFile(alteredPath, feedBytes.toString().replace("Khua Player updates", "Khua Player tampered"));
+await writeFile(alteredPath, feedBytes.toString().replace("Frameisle Player updates", "Frameisle Player tampered"));
 assert.throws(() => execFileSync(signer, ["--account", config.keychainAccount, "--verify", alteredPath], { stdio: "pipe" }), "A tampered feed must be rejected");
 for (const route of ["/", "/releases", "/privacy.txt", "/license.txt"]) {
   assert.equal((await request(`${origin}${route}`)).status, 200, route);

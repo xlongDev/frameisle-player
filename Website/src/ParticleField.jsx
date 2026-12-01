@@ -544,7 +544,7 @@ function buildBackdrop(mode, width, height, dpr, dark) {
 }
 
 /**
- * Decorative, responsive Canvas2D velocity field used throughout the Khua site.
+ * Decorative, responsive Canvas2D velocity field used throughout the Frameisle site.
  * The parent element controls layout; the canvas fills its available box.
  */
 export function ParticleField({

@@ -181,7 +181,7 @@ function IsoBox({ cx, top, w, h, palette, dashed = false, glow = false }) {
 }
 
 const FILE_PALETTE = ["#8a9cff", "#4a60e6", "#3446c6"];
-const KHUA_PALETTE = ["#7df4ff", "#21c7dd", "#1495a8"];
+const FRAMEISLE_PALETTE = ["#7df4ff", "#21c7dd", "#1495a8"];
 const BRIDGE_PALETTE = ["#d9dbe3", "#9a9dab", "#6f7280"];
 const ZERO_COPY_PALETTE = ["#f2feff", "#9ff6ff", "#4fd9ea"];
 const CHIP_PALETTE = ["#2b2b31", "#18181c", "#0f0f12"];
@@ -197,7 +197,7 @@ function StackLabel({ x, y, from, text, strong = false, mono = false, accent = f
   );
 }
 
-// The path a frame takes, top to bottom: the file (a flat card, not a software layer), Khua
+// The path a frame takes, top to bottom: the file (a flat card, not a software layer), Frameisle
 // Player, Apple's Metal and VideoToolbox, then the chip. The glowing band marks the zero-copy
 // hand-off: decoded frames stay in IOSurface memory the media engine and GPU share.
 function LayerStack({ labels }) {
@@ -227,7 +227,7 @@ function LayerStack({ labels }) {
       <IsoBox cx={cx} h={chipH} palette={CHIP_PALETTE} top={chipTop} w={w} />
       <IsoBox cx={cx} glow h={zeroH} palette={ZERO_COPY_PALETTE} top={zeroTop} w={w} />
       <IsoBox cx={cx} h={bridgeH} palette={BRIDGE_PALETTE} top={bridgeTop} w={w} />
-      <IsoBox cx={cx} glow h={layerH} palette={KHUA_PALETTE} top={layerTop} w={w} />
+      <IsoBox cx={cx} glow h={layerH} palette={FRAMEISLE_PALETTE} top={layerTop} w={w} />
       <IsoBox cx={cx} h={fileH} palette={FILE_PALETTE} top={fileTop} w={w} />
       <StackLabel from={edge} text={labels.file} x={labelX} y={fileTop + fileH / 2} />
       <StackLabel from={edge} strong text={labels.layer} x={labelX} y={layerTop + layerH / 2} />
@@ -244,7 +244,7 @@ function PipelineDiagram({ diagram }) {
       <p className="pipeline-heading">{diagram.heading}</p>
       <div className="stack-row">
         <figure className="stack-figure" data-parallax="0.05">
-          <LayerStack labels={diagram.khua} />
+          <LayerStack labels={diagram.frameisle} />
         </figure>
         <p className="pipeline-caption">{diagram.caption}</p>
       </div>
@@ -260,7 +260,7 @@ function BrandIcon({ className = "", eager = false }) {
   return (
     <picture className={`brand-icon ${className}`}>
       <source
-        srcSet="/assets/khua-icon-256.webp 256w, /assets/khua-icon-512.webp 512w"
+        srcSet="/assets/frameisle-icon-256.webp 256w, /assets/frameisle-icon-512.webp 512w"
         type="image/webp"
       />
       <img
@@ -268,7 +268,7 @@ function BrandIcon({ className = "", eager = false }) {
         decoding="async"
         fetchPriority={eager ? "high" : "auto"}
         loading={eager ? "eager" : "lazy"}
-        src="/assets/khua-icon.png"
+        src="/assets/frameisle-icon.png"
       />
     </picture>
   );

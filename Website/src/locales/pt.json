@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Khua Player — Um leitor feito para a velocidade",
+    "title": "Frameisle Player — Um leitor feito para a velocidade",
     "description": "Um leitor rápido e de código aberto para Mac com chip Apple. Motion+, brilho adicional, legendas locais e reprodução de ficheiros danificados ou incompletos sempre que possível."
   },
   "nav": [
@@ -32,7 +32,7 @@
   },
   "performance": {
     "title": "Feito para o chip\ndo seu *Mac*.",
-    "description": "O Khua foi criado exclusivamente para chips Apple. Nos formatos compatíveis, o motor multimédia dedicado descodifica o vídeo e envia as imagens diretamente para o ecrã. Arranque rápido, 4K e HDR fluidos e mais recursos para outras tarefas.",
+    "description": "O Frameisle foi criado exclusivamente para chips Apple. Nos formatos compatíveis, o motor multimédia dedicado descodifica o vídeo e envia as imagens diretamente para o ecrã. Arranque rápido, 4K e HDR fluidos e mais recursos para outras tarefas.",
     "note": "Apenas para chips Apple. Os Mac Intel não são compatíveis.",
     "facts": [
       "Descodificação por hardware",
@@ -73,9 +73,9 @@
     }
   },
   "resilience": {
-    "title": "O ficheiro falha.\nO Khua tenta *continuar*.",
-    "description": "Uma transferência interrompida, uma gravação em curso ou um trecho danificado: o Khua tenta reproduzir tudo o que consegue ler. Repara em memória sem alterar o original, ignora partes irrecuperáveis e assinala-as na linha de tempo. Durante uma transferência, continua à medida que chegam dados.",
-    "note": "Nem todos os ficheiros danificados podem ser reproduzidos. O Khua explica quando não é possível.",
+    "title": "O ficheiro falha.\nO Frameisle tenta *continuar*.",
+    "description": "Uma transferência interrompida, uma gravação em curso ou um trecho danificado: o Frameisle tenta reproduzir tudo o que consegue ler. Repara em memória sem alterar o original, ignora partes irrecuperáveis e assinala-as na linha de tempo. Durante uma transferência, continua à medida que chegam dados.",
+    "note": "Nem todos os ficheiros danificados podem ser reproduzidos. O Frameisle explica quando não é possível.",
     "label": "Linha de tempo com cores do vídeo: danos em âmbar e vermelho; partes não descarregadas em cinzento.",
     "progress": "A descarregar {p}%",
     "done": "Transferência concluída",
@@ -90,7 +90,7 @@
   "subtitles": {
     "eyebrow": "Legendas no seu Mac",
     "title": "Sem legendas?\nAgora *há*.",
-    "description": "O Khua gera legendas a partir do áudio no seu Mac e traduz legendas novas ou existentes. A tradução aparece acima do original. As linhas surgem à medida que ficam prontas e o resultado pode ser guardado em SRT junto do vídeo.",
+    "description": "O Frameisle gera legendas a partir do áudio no seu Mac e traduz legendas novas ou existentes. A tradução aparece acima do original. As linhas surgem à medida que ficam prontas e o resultado pode ser guardado em SRT junto do vídeo.",
     "note": "Requer macOS 26. Os idiomas dependem do macOS, que poderá descarregar um modelo de idioma na primeira utilização.",
     "label": "Tradução em português acima da linha original em japonês.",
     "status": "A transcrever {p}% · legendas prontas até {t}",
@@ -119,7 +119,7 @@
   },
   "quickLook": {
     "title": "Prima Espaço.\nMesmo num *MKV*.",
-    "description": "Selecione um vídeo compatível no Finder e prima Espaço para o reproduzir ali mesmo, incluindo MKV. A extensão Vista rápida do Khua inclui o seu próprio motor e permite pré-visualizar mais formatos.",
+    "description": "Selecione um vídeo compatível no Finder e prima Espaço para o reproduzir ali mesmo, incluindo MKV. A extensão Vista rápida do Frameisle inclui o seu próprio motor e permite pré-visualizar mais formatos.",
     "label": "Ilustração: selecionar um MKV no Finder e premir Espaço para o reproduzir na Vista rápida.",
     "folder": "Filmes",
     "favorites": "Favoritos",
@@ -130,12 +130,12 @@
       "Documentos"
     ],
     "key": "Espaço",
-    "openWith": "Abrir com Khua"
+    "openWith": "Abrir com Frameisle"
   },
   "size": {
     "eyebrow": "Leve por natureza",
     "title": "Fechado, discreto.\nAberto, *leve*.",
-    "description": "Depois de fechar o Khua, não ficam agentes na barra de menus nem atualizadores em segundo plano. Os formatos compatíveis usam o motor multimédia, reduzindo o trabalho da CPU. A aplicação também é compacta.",
+    "description": "Depois de fechar o Frameisle, não ficam agentes na barra de menus nem atualizadores em segundo plano. Os formatos compatíveis usam o motor multimédia, reduzindo o trabalho da CPU. A aplicação também é compacta.",
     "note": "Atualmente, cerca de 20 MB."
   },
   "privacy": {
@@ -145,7 +145,7 @@
   },
   "openSource": {
     "title": "Código aberto.\nVeja por *dentro*.",
-    "description": "O código do Khua Player está no GitHub com licença MIT. Explore o funcionamento, compile a aplicação ou contribua com uma correção. Sugestões e relatos de problemas são bem-vindos.",
+    "description": "O código do Frameisle Player está no GitHub com licença MIT. Explore o funcionamento, compile a aplicação ou contribua com uma correção. Sugestões e relatos de problemas são bem-vindos.",
     "action": "Explorar no GitHub"
   },
   "details": {
@@ -192,9 +192,9 @@
   },
   "closing": {
     "eyebrow": "Quando quiser",
-    "title": "Descarregue Khua Player.\nPrima *reproduzir*.",
+    "title": "Descarregue Frameisle Player.\nPrima *reproduzir*.",
     "description": "Para Mac com chip Apple e macOS 14 ou posterior.",
-    "download": "Descarregar Khua Player"
+    "download": "Descarregar Frameisle Player"
   },
   "footer": {
     "tagline": "Um leitor rápido, privado e de código aberto para macOS.",
@@ -208,11 +208,11 @@
     "playMotion": "Retomar animações",
     "pauseMotion": "Pausar animações",
     "skip": "Ir para o conteúdo",
-    "home": "Página inicial do Khua Player",
+    "home": "Página inicial do Frameisle Player",
     "navigation": "Navegação principal",
-    "discover": "Descobrir Khua Player",
+    "discover": "Descobrir Frameisle Player",
     "formats": "Formatos compatíveis",
-    "download": "Descarregar o DMG mais recente do Khua Player"
+    "download": "Descarregar o DMG mais recente do Frameisle Player"
   },
   "releases": {
     "title": "Histórico de versões",
@@ -222,7 +222,7 @@
     "error": "Informações indisponíveis. Atualize a página dentro de instantes.",
     "latest": "Mais recente",
     "build": "Compilação",
-    "back": "← Voltar ao Khua Player",
+    "back": "← Voltar ao Frameisle Player",
     "source": "Código no GitHub",
     "englishNotes": "As notas desta versão estão disponíveis em inglês."
   },
@@ -237,7 +237,7 @@
       "Verifica as assinaturas do feed e dos pacotes de atualização antes da instalação."
     ],
     "0.5.1": [
-      "A aplicação chama-se Khua; a janela Sobre mostra Khua Player.",
+      "A aplicação chama-se Frameisle; a janela Sobre mostra Frameisle Player.",
       "Assinatura Developer ID e notarização da Apple, com comprovativos anexados à aplicação e à imagem de disco."
     ]
   }

@@ -2,9 +2,9 @@
 
 Effective date: September 28, 2026
 
-Khua does not use advertising SDKs or accounts and does not collect playback
+Frameisle does not use advertising SDKs or accounts and does not collect playback
 analytics. It does not transmit playback files, playback history, subtitles,
-or language preferences to Khua. Its runtime media stack is built without
+or language preferences to Frameisle. Its runtime media stack is built without
 network protocol support. Runtime network activity includes system-managed
 language-model downloads and the channel-specific update checks described below.
 Starting with version 0.6.1, the official direct-download build also measures
@@ -20,8 +20,8 @@ The **Clear All History** command removes playback positions and recent-file
 history managed by the app and the system.
 
 On supported macOS versions, subtitle generation and translation use Apple's
-on-device speech and translation services. Khua does not upload the selected
-media or subtitle text to a Khua server. macOS may download required language
+on-device speech and translation services. Frameisle does not upload the selected
+media or subtitle text to a Frameisle server. macOS may download required language
 models through its system services; those downloads follow Apple's prompts and
 system settings. No microphone recording is used. Generated or translated
 subtitles are written to a user-selected output location. Intermediate work and
@@ -43,8 +43,8 @@ transport metadata such as the requesting IP address. Mac App Store builds
 exclude Sparkle and update only through the store.
 
 The official direct-download channel enables this configuration starting with
-version 0.6.0. Its signed update feed is hosted at `khua.app`, and update packages
-are served from `downloads.khua.app`. Cloudflare provides website, feed, and
+version 0.6.0. Its signed update feed is hosted at `frameisle.example`, and update packages
+are served from `downloads.frameisle.example`. Cloudflare provides website, feed, and
 download hosting and may process ordinary request metadata to deliver and
 protect these services. The website does not add analytics or advertising
 scripts. Its language choice is stored in the browser's local storage.

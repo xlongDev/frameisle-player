@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Khua Player — 速さのためのメディアプレーヤー",
+    "title": "Frameisle Player — 速さのためのメディアプレーヤー",
     "description": "Appleシリコン専用の高速なオープンソースプレーヤー。Motion+、明るさの拡張、Mac上での字幕生成・翻訳に対応し、破損した動画も可能な限り再生します。"
   },
   "nav": [
@@ -32,7 +32,7 @@
   },
   "performance": {
     "title": "あなたのMacの\n*力*を引き出す。",
-    "description": "KhuaはAppleシリコン専用に設計されています。対応形式では専用メディアエンジンでデコードし、フレームを直接画面へ。すばやく開き、4KやHDRも滑らかに再生しながら、ほかの作業に余力を残します。",
+    "description": "FrameisleはAppleシリコン専用に設計されています。対応形式では専用メディアエンジンでデコードし、フレームを直接画面へ。すばやく開き、4KやHDRも滑らかに再生しながら、ほかの作業に余力を残します。",
     "note": "Appleシリコン専用です。Intel Macには対応していません。",
     "facts": [
       "ハードウェアデコード",
@@ -74,7 +74,7 @@
   },
   "resilience": {
     "title": "壊れた動画も、\nできる限り*再生*。",
-    "description": "途中で止まったダウンロード、録画中のファイル、一部が壊れた動画。Khuaは読み取れる部分をできる限り再生します。元のファイルを変更せずメモリ上で修復し、復元できない箇所は飛ばしてタイムラインに表示。ダウンロード中でも、データがそろったところから再生を続けます。",
+    "description": "途中で止まったダウンロード、録画中のファイル、一部が壊れた動画。Frameisleは読み取れる部分をできる限り再生します。元のファイルを変更せずメモリ上で修復し、復元できない箇所は飛ばしてタイムラインに表示。ダウンロード中でも、データがそろったところから再生を続けます。",
     "note": "すべての破損ファイルを再生できるわけではありません。再生できない場合は理由を表示します。",
     "label": "動画の色を使ったタイムライン。破損箇所は黄と赤、未ダウンロード部分は灰色で表示。",
     "progress": "ダウンロード中 {p}%",
@@ -119,7 +119,7 @@
   },
   "quickLook": {
     "title": "スペースで再生。\n*MKV*でも。",
-    "description": "Finderで対応する動画を選び、スペースキーを押すだけ。MKVもその場で再生できます。Khuaのクイックルック機能拡張は独自の再生エンジンを備え、プレビューできる形式を増やします。",
+    "description": "Finderで対応する動画を選び、スペースキーを押すだけ。MKVもその場で再生できます。Frameisleのクイックルック機能拡張は独自の再生エンジンを備え、プレビューできる形式を増やします。",
     "label": "FinderでMKVを選択し、スペースキーでクイックルック再生するイメージ。",
     "folder": "ムービー",
     "favorites": "よく使う項目",
@@ -130,12 +130,12 @@
       "書類"
     ],
     "key": "スペース",
-    "openWith": "Khuaで開く"
+    "openWith": "Frameisleで開く"
   },
   "size": {
     "eyebrow": "軽さも設計のうち",
     "title": "閉じれば静か。\n開けば*軽快*。",
-    "description": "Khuaを閉じると、メニューバーの常駐アプリやバックグラウンド更新も残りません。対応形式では専用メディアエンジンを活用してCPUの負担を抑えます。アプリ本体もコンパクトです。",
+    "description": "Frameisleを閉じると、メニューバーの常駐アプリやバックグラウンド更新も残りません。対応形式では専用メディアエンジンを活用してCPUの負担を抑えます。アプリ本体もコンパクトです。",
     "note": "現在は約20 MB。"
   },
   "privacy": {
@@ -145,7 +145,7 @@
   },
   "openSource": {
     "title": "オープンソース。\n中身も*見える*。",
-    "description": "Khua PlayerのソースはMITライセンスでGitHubに公開しています。仕組みを調べる、自分でビルドする、修正を送る。バグ報告やアイデアも歓迎です。",
+    "description": "Frameisle PlayerのソースはMITライセンスでGitHubに公開しています。仕組みを調べる、自分でビルドする、修正を送る。バグ報告やアイデアも歓迎です。",
     "action": "GitHubでソースを見る"
   },
   "details": {
@@ -192,9 +192,9 @@
   },
   "closing": {
     "eyebrow": "準備ができたら",
-    "title": "Khua Playerで、\n*再生*しよう。",
+    "title": "Frameisle Playerで、\n*再生*しよう。",
     "description": "macOS 14以降を搭載したAppleシリコンMac向け。",
-    "download": "Khua Playerをダウンロード"
+    "download": "Frameisle Playerをダウンロード"
   },
   "footer": {
     "tagline": "速く、プライバシーを大切にする、オープンソースのMacプレーヤー。",
@@ -208,11 +208,11 @@
     "playMotion": "アニメーションを再開",
     "pauseMotion": "アニメーションを停止",
     "skip": "本文へ移動",
-    "home": "Khua Playerホーム",
+    "home": "Frameisle Playerホーム",
     "navigation": "メインナビゲーション",
-    "discover": "Khua Playerについて",
+    "discover": "Frameisle Playerについて",
     "formats": "対応形式",
-    "download": "最新のKhua Player DMGをダウンロード"
+    "download": "最新のFrameisle Player DMGをダウンロード"
   },
   "releases": {
     "title": "リリース履歴",
@@ -222,7 +222,7 @@
     "error": "リリース情報を取得できません。しばらくして再読み込みしてください。",
     "latest": "最新版",
     "build": "ビルド",
-    "back": "← Khua Playerに戻る",
+    "back": "← Frameisle Playerに戻る",
     "source": "GitHubのソース",
     "englishNotes": "このバージョンの更新内容は英語で表示しています。"
   },
@@ -237,7 +237,7 @@
       "インストール前に更新フィードとパッケージの署名を検証します。"
     ],
     "0.5.1": [
-      "アプリ名はKhua、「このアプリについて」ではKhua Playerと表示します。",
+      "アプリ名はFrameisle、「このアプリについて」ではFrameisle Playerと表示します。",
       "Developer ID署名とApple公証を実施し、アプリとディスクイメージの両方に公証チケットを添付しました。"
     ]
   }

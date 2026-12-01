@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the editable source and deterministic Khua AppIcon export."""
+"""Validate the editable source and deterministic Frameisle AppIcon export."""
 
 from __future__ import annotations
 
@@ -101,20 +101,20 @@ def validate_png(path: Path, size: int) -> None:
 
 
 def validate_icon_composer_source() -> None:
-    document_path = ROOT / "KhuaPlayer.icon" / "icon.json"
+    document_path = ROOT / "Frameisle.icon" / "icon.json"
     document = json.loads(document_path.read_text(encoding="utf-8"))
     groups = document.get("groups")
     if not isinstance(groups, list) or len(groups) != 1:
-        fail("KhuaPlayer.icon must contain exactly one layer group")
+        fail("Frameisle.icon must contain exactly one layer group")
     group = groups[0]
     layers = group.get("layers")
     if not isinstance(layers, list):
-        fail("KhuaPlayer.icon layers are missing")
+        fail("Frameisle.icon layers are missing")
     referenced = {layer.get("image-name") for layer in layers}
     if referenced != EXPECTED_LAYERS:
         fail(f"unexpected Icon Composer layer set: {sorted(referenced)}")
 
-    assets_dir = ROOT / "KhuaPlayer.icon" / "Assets"
+    assets_dir = ROOT / "Frameisle.icon" / "Assets"
     available = {path.name for path in assets_dir.glob("*.png")}
     if available != EXPECTED_LAYERS:
         fail(f"unexpected Icon Composer assets: {sorted(available)}")
@@ -131,7 +131,7 @@ def validate_manifest() -> None:
     manifest = json.loads((ROOT / "export-manifest.json").read_text(encoding="utf-8"))
     if manifest.get("schemaVersion") != 1:
         fail("unsupported export-manifest.json schema")
-    master = ROOT / "KhuaPlayer-StaticMaster-1024.png"
+    master = ROOT / "Frameisle-StaticMaster-1024.png"
     validate_png(master, 1024)
     source = manifest.get("source", {})
     if source.get("file") != master.name or source.get("sha256") != sha256(master):

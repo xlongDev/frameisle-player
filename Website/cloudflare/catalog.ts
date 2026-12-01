@@ -1,5 +1,5 @@
 export const CATALOG_KEY = "channels/stable.json";
-export const DOWNLOAD_ORIGIN = "https://downloads.khua.app";
+export const DOWNLOAD_ORIGIN = "https://downloads.frameisle.example";
 
 export type Release = {
   version: string;
@@ -56,7 +56,7 @@ function notes(value: unknown): string[] {
 }
 
 export function artifactKey(release: Pick<Release, "version" | "build" | "sha256">): string {
-  return `releases/${release.version}/${release.build}/${release.sha256}/Khua-${release.version}.dmg`;
+  return `releases/${release.version}/${release.build}/${release.sha256}/Frameisle-${release.version}.dmg`;
 }
 
 export function parseRelease(value: unknown): Release {
@@ -67,7 +67,7 @@ export function parseRelease(value: unknown): Release {
   const sha256 = string(r.sha256, /^[a-f0-9]{64}$/);
   const url = string(r.url);
   if (url !== `${DOWNLOAD_ORIGIN}/${artifactKey({ version, build, sha256 })}`) {
-    throw new Error("Download URL must match the immutable Khua artifact path");
+    throw new Error("Download URL must match the immutable Frameisle artifact path");
   }
   if (r.architecture !== "arm64" || typeof r.automaticUpdates !== "boolean") {
     throw new Error("Unsupported release configuration");
@@ -113,8 +113,8 @@ function xml(value: string | number): string {
 // in the website history without ever removing updater support from an app.
 export function renderAppcast(releases: Release[]): string {
   const items = releases.filter((r) => r.automaticUpdates).map((r) => `    <item>
-      <title>Khua Player ${xml(r.version)}</title>
-      <link>https://khua.app/releases</link>
+      <title>Frameisle Player ${xml(r.version)}</title>
+      <link>https://frameisle.example/releases</link>
       <pubDate>${xml(new Date(r.releasedAt).toUTCString())}</pubDate>
       <sparkle:version>${r.build}</sparkle:version>
       <sparkle:shortVersionString>${xml(r.version)}</sparkle:shortVersionString>
@@ -126,9 +126,9 @@ export function renderAppcast(releases: Release[]): string {
   return `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
-    <title>Khua Player updates</title>
-    <link>https://khua.app</link>
-    <description>Signed stable updates for Khua Player.</description>
+    <title>Frameisle Player updates</title>
+    <link>https://frameisle.example</link>
+    <description>Signed stable updates for Frameisle Player.</description>
     <language>en</language>
 ${items}
   </channel>
