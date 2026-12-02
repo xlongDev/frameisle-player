@@ -21,7 +21,7 @@
           "Fixes subtitle size changes not taking effect for external SRT/ASS, embedded text, and PGS bitmap tracks; text subtitles are now scaled during compositing so authored inline \\fs styles are respected.",
           "Fixes the first presentation position of the font panel and keeps font, size, and position settings persistent.",
           "Disables subtitle controls when a video has no usable subtitle track, and improves PGS bitmap scaling quality and aspect-ratio mapping.",
-          "Uses baked-rounded RGBA production app icons and refreshes the DMG install window, volume icon, and volume name.",
+          "Uses baked-rounded RGBA production app icons and refreshes the DMG install window and volume icon; the volume name is now simply Frameisle, with the previously added DMG suffix removed.",
           "Ad-hoc signed and not notarized: right-click the app and choose Open on first launch. Automatic updates are disabled."
         ],
         "zh": [
@@ -29,7 +29,7 @@
           "修复外挂 SRT/ASS、内封文本和 PGS 位图字幕的大小调节不生效；文本字幕改为合成阶段缩放，兼容作者行内 \\fs 样式。",
           "修复字体面板首次弹出位置，并持久化字体、字号和字幕位置设置。",
           "无可用字幕轨时置灰字幕调节菜单；改善 PGS 位图缩放清晰度与宽高比映射。",
-          "生产 AppIcon 改为预设圆角 RGBA，并重新设计 DMG 安装窗口、磁盘图标与卷名。",
+          "生产 AppIcon 改为预设圆角 RGBA，并更新 DMG 安装窗口与磁盘图标；卷名恢复为 Frameisle，移除了此前误加的 DMG 后缀。",
           "当前为 ad-hoc 签名、尚未公证：首次打开请右键点击应用并选择「打开」。自动更新已关闭。"
         ]
       }
