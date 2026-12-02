@@ -144,7 +144,7 @@ targets:
         LSMinimumSystemVersion: "14.0"
         NSHighResolutionCapable: true
         LSApplicationCategoryType: public.app-category.video
-        NSHumanReadableCopyright: "Copyright © 2026 Khua contributors. Frameisle derivative © 2026."
+        NSHumanReadableCopyright: "Copyright © 2026 Khua contributors. Copyright © 2026 Frameisle contributors."
         NSSpeechRecognitionUsageDescription: "Frameisle generates subtitles from the audio of the media you open. Processing takes place on this Mac."
         # Folder and volume privacy prompts appear only when Frameisle scans the
         # folder of a video you opened. Translations: Resources/InfoPlist.xcstrings.

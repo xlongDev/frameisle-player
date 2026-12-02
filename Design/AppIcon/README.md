@@ -16,14 +16,18 @@ target.
   and optical vertical alignment. The discarded blueprint experiment is not
   included.
 - `Frameisle-StaticMaster-1024.png` is the approved 1024 px opaque sRGB
-  artwork. It contains no white rim.
-- `Frameisle-DisplayRounded-1024.png` is a display-only RGBA variant with the
-  same rounded silhouette macOS gives the desktop icon. Use it wherever the
-  app, README, or website draws the logo itself. Do not pre-mask the production
-  AppIcon: Apple's guidance is to ship square layers and let the system apply
-  the corner treatment (`app-icons.md › Icon shape`).
+  artwork. It contains no white rim and remains the full-bleed source from
+  which the rounded variant is generated.
+- `Frameisle-DisplayRounded-1024.png` is the baked-rounded RGBA master. It is
+  the production AppIcon source and also the artwork used wherever the app,
+  README, or website draws the logo itself. macOS normally recommends square
+  layers and applies its own corner mask (`app-icons.md › Icon shape`), but
+  third-party uninstallers read the raw PNG and showed Frameisle as a square.
+  Baking a macOS-like rounded silhouette keeps those surfaces consistent. The
+  artwork stays inside a safe area, so the system mask does not create a
+  second visible corner or clip the film frame.
 - `AppIcon.appiconset` is a directly usable, traditional macOS asset catalog
-  export. It is also the fallback that ships in the app.
+  export. It is also the icon set that ships in the app.
 - `export-manifest.json` records hashes and export settings for reproducibility.
 
 Icon Composer applies its own platform shell and edge treatment in previews and
@@ -35,8 +39,9 @@ this removes the unwanted white shell without changing the approved artwork.
 
 The exporter requires Python 3 and the pinned Pillow version. The optional
 layer-reconstruction tool also uses the pinned NumPy version. Every size is
-rendered directly from the 1024 px master with Lanczos resampling; the export
-is opaque RGB with a deterministic sRGB chunk.
+rendered directly from the baked-rounded 1024 px master with premultiplied
+Lanczos resampling, so the transparent corners do not gain a bright or dark
+halo. The export is RGBA with a deterministic sRGB chunk.
 
 From the directory containing this README:
 
@@ -52,8 +57,11 @@ From the public repository root, update the Xcode target after changing the
 master with:
 
 ```sh
-python3 Design/AppIcon/export_static_appicon.py \
-  --output Apps/Mac/Resources/Assets.xcassets/AppIcon.appiconset
+python3 Design/AppIcon/export_static_appicon.py
+rsync -a --delete Design/AppIcon/AppIcon.appiconset/ \
+  Apps/Mac/Resources/Assets.xcassets/AppIcon.appiconset/
+python3 Design/AppIcon/check_appicon.py \
+  --shipping Apps/Mac/Resources/Assets.xcassets/AppIcon.appiconset
 ```
 
 Edit `render_icon.py` to change the artwork, then rerun it to refresh the

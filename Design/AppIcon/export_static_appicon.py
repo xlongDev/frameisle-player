@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the production Frameisle AppIcon from its 1024 px master."""
+"""Export the production Frameisle AppIcon from its baked-rounded master."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ except ModuleNotFoundError as error:
 
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_MASTER = ROOT / "Frameisle-StaticMaster-1024.png"
+DEFAULT_MASTER = ROOT / "Frameisle-DisplayRounded-1024.png"
 DEFAULT_OUTPUT = ROOT / "AppIcon.appiconset"
 DEFAULT_MANIFEST = ROOT / "export-manifest.json"
 SIZES = (16, 32, 64, 128, 256, 512, 1024)
@@ -82,11 +82,30 @@ def validate_master(master_path: Path) -> Image.Image:
     source.load()
     if source.size != (1024, 1024):
         raise SystemExit(f"Master must be 1024x1024; found {source.size}")
-    if source.mode != "RGB":
-        raise SystemExit(f"Master must be an opaque RGB PNG; found {source.mode}")
+    if source.mode != "RGBA":
+        raise SystemExit(
+            "Master must be an RGBA PNG with a baked rounded silhouette; "
+            f"found {source.mode}"
+        )
+    alpha = source.getchannel("A")
+    if alpha.getextrema()[0] != 0:
+        raise SystemExit("Master must contain transparent pixels at the rounded corners")
+    corners = [(0, 0), (1023, 0), (0, 1023), (1023, 1023)]
+    if any(alpha.getpixel(position) != 0 for position in corners):
+        raise SystemExit("Master corners must be transparent")
+    if alpha.getpixel((512, 512)) != 255:
+        raise SystemExit("Master center must be fully opaque")
     if "srgb" not in source.info and "icc_profile" not in source.info:
         raise SystemExit("Master must declare an sRGB color profile")
     return source
+
+
+def resize_with_alpha(image: Image.Image, size: int) -> Image.Image:
+    """Downsample premultiplied RGBA to avoid halos at the rounded edge."""
+    premultiplied = image.convert("RGBa")
+    if size != image.width:
+        premultiplied = premultiplied.resize((size, size), Image.Resampling.LANCZOS)
+    return premultiplied.convert("RGBA")
 
 
 def render(master_path: Path, output: Path) -> dict[str, object]:
@@ -95,13 +114,7 @@ def render(master_path: Path, output: Path) -> dict[str, object]:
 
     files: list[dict[str, object]] = []
     for size in SIZES:
-        image = (
-            master.copy()
-            if size == 1024
-            else master.resize((size, size), Image.Resampling.LANCZOS)
-        )
-        if image.mode != "RGB":
-            image = image.convert("RGB")
+        image = resize_with_alpha(master, size)
         destination = output / f"AppIcon-{size}.png"
         save_png(image, destination)
         files.append(
@@ -110,7 +123,7 @@ def render(master_path: Path, output: Path) -> dict[str, object]:
                 "sha256": sha256(destination),
                 "width": size,
                 "height": size,
-                "mode": "RGB",
+                "mode": image.mode,
             }
         )
 
@@ -122,13 +135,14 @@ def render(master_path: Path, output: Path) -> dict[str, object]:
             "sha256": sha256(master_path),
             "width": 1024,
             "height": 1024,
-            "mode": "RGB",
+            "mode": master.mode,
             "colorSpace": "sRGB IEC61966-2.1",
         },
         "export": {
-            "alpha": False,
+            "alpha": True,
+            "shape": "baked-rounded",
             "colorSpace": "sRGB IEC61966-2.1",
-            "resampling": "Pillow LANCZOS; every size is rendered directly from the 1024 px master",
+            "resampling": "Pillow LANCZOS on premultiplied RGBA; every size is rendered directly from the 1024 px master",
             "pillowVersion": PIL.__version__,
         },
         "files": files,

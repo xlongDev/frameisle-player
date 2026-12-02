@@ -135,10 +135,12 @@ save_rgba(frame, ASSETS / "03-RearRibbons.png")
 save_rgba(key, ASSETS / "04-PlayTriangle.png")
 save_rgb(master, MASTER)
 
-# A display-only variant with a baked squircle edge. The production AppIcon
-# stays a full-bleed square so macOS can apply its own system mask; this asset
-# is for places where we draw the logo ourselves (About, Welcome, README,
-# website), where a raw square would look inconsistent with the desktop icon.
+# A baked-rounded variant. It is both the production AppIcon master and the
+# source for places where we draw the logo ourselves (About, Welcome, README,
+# website). Apple normally recommends square layers so the system can mask
+# them, but third-party uninstallers read the raw PNG and showed Frameisle as
+# a square; baking the macOS-like rounded silhouette keeps those surfaces
+# consistent without adding a white rim or a separate inner frame.
 display = master.copy().convert("RGBA")
 display_mask = Image.new("L", (N, N), 0)
 ImageDraw.Draw(display_mask).rounded_rectangle(

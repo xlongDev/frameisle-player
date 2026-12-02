@@ -141,7 +141,7 @@ enum PlayerCommand: Equatable {
     case selectSubtitleTrack(Int)
     case selectAudioTrack(Int)
     case setSubtitleScale(Double)
-    case setSubtitleFont(String)
+    case setSubtitleFont(String, Double)
     case setSubtitlePosition(Int)
     case toggleFrameInterpolation
     case setFrameInterpolation(Bool)
@@ -180,6 +180,9 @@ struct PlayerCommandContext: Equatable {
 enum SPSubtitleFontSettings {
     static let familyKey = "sp.subtitle.fontFamily"
     static let defaultFamily = "PingFang SC"
+    static let pointSizeKey = "sp.subtitle.fontPointSize"
+    static let defaultPointSize = 48.0
+    static let pointSizeRange = 12.0...144.0
 
     static var family: String {
         get {
@@ -188,6 +191,20 @@ enum SPSubtitleFontSettings {
             return stored.isEmpty ? defaultFamily : stored
         }
         set { UserDefaults.standard.set(newValue, forKey: familyKey) }
+    }
+
+    static var pointSize: Double {
+        get {
+            let stored = UserDefaults.standard.double(forKey: pointSizeKey)
+            return stored > 0 ? min(pointSizeRange.upperBound,
+                                    max(pointSizeRange.lowerBound, stored))
+                              : defaultPointSize
+        }
+        set {
+            UserDefaults.standard.set(min(pointSizeRange.upperBound,
+                                          max(pointSizeRange.lowerBound, newValue)),
+                                      forKey: pointSizeKey)
+        }
     }
 }
 
@@ -254,9 +271,13 @@ enum PlayerCommandPolicy {
                                                 : normalVolumePercentRange))
         case .setSubtitleScale(let value):
             return .setSubtitleScale(clamp(value, to: subtitleScaleRange))
-        case .setSubtitleFont(let family):
+        case .setSubtitleFont(let family, let pointSize):
             let trimmed = family.trimmingCharacters(in: .whitespacesAndNewlines)
-            return trimmed.isEmpty ? nil : .setSubtitleFont(trimmed)
+            guard !trimmed.isEmpty else { return nil }
+            return .setSubtitleFont(trimmed,
+                                    min(SPSubtitleFontSettings.pointSizeRange.upperBound,
+                                        max(SPSubtitleFontSettings.pointSizeRange.lowerBound,
+                                            pointSize)))
         case .setSubtitlePosition(let steps):
             return .setSubtitlePosition(
                 min(SPSubtitlePositionSettings.stepLimit,

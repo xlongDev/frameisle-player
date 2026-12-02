@@ -52,7 +52,7 @@ boundary. Only `dist/client` is public, never repository notes, source maps,
 signing materials, or `.build`. Privacy and license text are copied into that
 directory at build time, so these links do not depend on GitHub availability.
 Do not change repository visibility as part of website deployment.
-The source repository at `https://github.com/nake13/khuaplayer` is public.
+The source repository at `https://github.com/xlongDev/frameisle-player` is public.
 Source and issue links are always included in normal builds; no visibility
 environment variable is required. Shared GitHub destinations live in
 `src/repository.js`. Verify both links without GitHub authentication when

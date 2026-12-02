@@ -39750,6 +39750,112 @@
           }
         }
       }
+    },
+    "subtitle.menu.noTrack": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前影片没有可用字幕轨。字幕已压入画面，无法调整；可载入外挂字幕后再使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當前影片沒有可用字幕軌。字幕已壓入畫面，無法調整；可載入外掛字幕後再使用。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No subtitle track is available. Subtitles are burned into the picture and cannot be adjusted; load an external subtitle file to enable these options."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Untertitelspur verfügbar. Die Untertitel sind ins Bild eingebrannt und können nicht angepasst werden. Lade eine externe Untertiteldatei, um diese Optionen zu aktivieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay ninguna pista de subtítulos disponible. Los subtítulos están incrustados en la imagen y no se pueden ajustar; carga un archivo de subtítulos externo para habilitar estas opciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune piste de sous-titres disponible. Les sous-titres sont incrustés dans l’image et ne peuvent pas être ajustés ; chargez un fichier de sous-titres externe pour activer ces options."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada trek subtitel yang tersedia. Subtitel tertanam dalam gambar dan tidak dapat disesuaikan; muat file subtitel eksternal untuk mengaktifkan opsi ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna traccia dei sottotitoli disponibile. I sottotitoli sono incorporati nell’immagine e non possono essere modificati; carica un file di sottotitoli esterno per abilitare queste opzioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字幕トラックがありません。字幕は映像に焼き込まれているため調整できません。外部字幕ファイルを読み込むとこれらのオプションが有効になります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 가능한 자막 트랙이 없습니다. 자막이 화면에 포함되어 있어 조정할 수 없습니다. 외부 자막 파일을 불러오면 이러한 옵션을 사용할 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen ondertitelspur beschikbaar. Ondertitels zijn in het beeld gebrand en kunnen niet worden aangepast; laad een extern ondertitelbestand om deze opties in te schakelen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak dostępnej ścieżki napisów. Napisy są wpalone w obraz i nie można ich dostosować; wczytaj zewnętrzny plik napisów, aby włączyć te opcje."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma faixa de legendas disponível. As legendas estão gravadas na imagem e não podem ser ajustadas; carregue um arquivo de legendas externo para ativar estas opções."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет доступной дорожки субтитров. Субтитры встроены в изображение и не могут быть изменены; загрузите внешний файл субтитров, чтобы включить эти параметры."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีแทร็กคำบรรยายที่ใช้ได้ คำบรรยายถูกฝังอยู่ในภาพและปรับไม่ได้ โปรดโหลดไฟล์คำบรรยายภายนอกเพื่อเปิดใช้งานตัวเลือกเหล่านี้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılabilir altyazı parçası yok. Altyazılar görüntüye gömülü olduğundan ayarlanamaz; bu seçenekleri etkinleştirmek için harici bir altyazı dosyası yükleyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có track phụ đề nào khả dụng. Phụ đề được nung vào hình ảnh và không thể điều chỉnh; hãy tải tệp phụ đề bên ngoài để bật các tùy chọn này."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

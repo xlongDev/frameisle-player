@@ -6,6 +6,7 @@
 #include <dlfcn.h>
 #include <atomic>
 #include <algorithm>
+#include <cfloat>
 #include <cmath>
 #include <cstring>
 #include <mach/mach_time.h>
@@ -158,7 +159,12 @@ AssApi &assApi() {
     int _scanCacheOverlap;
     double _scanCachePx;
     double _fontScale;
+    double _fontPointSize;
     NSString *_fontFamily;
+    // libass reports changed==0 for a font-scale/style change because the
+    // script events themselves did not change. Without this flag the cached
+    // texture is reused and the on-screen glyphs never resize.
+    BOOL _styleRerenderPending;
     NSData *_codecPrivate;
     BOOL _overlapWarned;
 
@@ -212,7 +218,9 @@ AssApi &assApi() {
         _scanCacheValid = false;
         _codecPrivate = nil;
         _fontScale = 1.0;
+        _fontPointSize = 48.0;
         _fontFamily = @"PingFang SC";
+        _styleRerenderPending = NO;
         _externalPlainText = nil;
         _overlapWarned = NO;
         _pubLock = OS_UNFAIR_LOCK_INIT;
@@ -338,6 +346,12 @@ static uint64_t subtitleWatchdogDelayNs(double delayMs) {
     if (_track) A.process_force_style(_track);
 }
 
+// Subtitle scaling is applied at compositing time in SPPlayerCore. libass's
+// font_scale cannot override inline \fs tags or ScaledBorderAndShadow: no,
+// which are common in authored ASS files. Keep libass at authored size and
+// let the compositor scale the rendered texture so every subtitle responds.
+- (double)effectiveFontScale { return 1.0; }
+
 #pragma mark - Subtitle worker
 
 - (BOOL)workerEnsureAssReady {
@@ -370,7 +384,7 @@ static uint64_t subtitleWatchdogDelayNs(double delayMs) {
     A.set_fonts(_renderer, NULL, defaultFamily, ASS_FONTPROVIDER_CORETEXT, NULL, 1);
     A.set_hinting(_renderer, ASS_HINTING_LIGHT);
     A.set_margins(_renderer, 0, 0, 0, 0);
-    A.set_font_scale(_renderer, _fontScale > 0 ? _fontScale : 1.0);
+    A.set_font_scale(_renderer, [self effectiveFontScale]);
 
     A.set_cache_limits(_renderer, 2000, 32);
     return YES;
@@ -580,7 +594,7 @@ static uint64_t subtitleWatchdogDelayNs(double delayMs) {
                 }
             }
 
-            double fscale = _fontScale > 0 ? _fontScale : 1.0;
+            double fscale = [self effectiveFontScale];
             double dim = (fs * scaleF + 2 * pad) * fscale * vScale;
             estimatedPx += std::max(1, glyphs) * dim * dim;
             if (drawMax > 0) {
@@ -659,7 +673,10 @@ static uint64_t subtitleWatchdogDelayNs(double delayMs) {
         [self publishTexture:nil origin:CGPointZero gen:gen];
         return;
     }
-    if (changed == 0 && _texture && _sampleGate.lastRenderedUs() >= 0) {
+    const BOOL styleRerender = _styleRerenderPending;
+    _styleRerenderPending = NO;
+    if (changed == 0 && _texture && !styleRerender &&
+        _sampleGate.lastRenderedUs() >= 0) {
         [self completeRenderWindowStarted:renderStart gen:gen];
         _sampleGate.markRendered(us);
 
@@ -687,6 +704,8 @@ static uint64_t subtitleWatchdogDelayNs(double delayMs) {
     if (spDebug()) {
         if (_dbgShotLogs++ < 3) SPLOG(@"[Subtitle] 渲染 bbox=(%d,%d %dx%d) 视口=%dx%d",
                                   minX, minY, texW, texH, vw, vh);
+        if (styleRerender) SPLOG(@"[Subtitle] 样式重绘 bbox=%dx%d scale=%.2f",
+                                 texW, texH, [self effectiveFontScale]);
     }
     if (texW <= 0 || texH <= 0) {
         [self completeRenderWindowStarted:renderStart gen:gen];
@@ -804,10 +823,16 @@ static uint64_t subtitleWatchdogDelayNs(double delayMs) {
 - (void)setFontScale:(double)scale {
     dispatch_async(_assQueue, ^{
         self->_fontScale = scale;
-        if (self->_renderer) {
-            assApi().set_font_scale(self->_renderer, scale);
-            [self workerResetDynamicState];
-        }
+        self->_styleRerenderPending = YES;
+        // Size is applied at compositing time; no libass state to rebuild.
+    });
+}
+
+- (void)setFontPointSize:(double)pointSize {
+    dispatch_async(_assQueue, ^{
+        self->_fontPointSize = pointSize > 0 ? pointSize : 48.0;
+        self->_styleRerenderPending = YES;
+        // Size is applied at compositing time; no libass state to rebuild.
     });
 }
 
@@ -816,6 +841,7 @@ static uint64_t subtitleWatchdogDelayNs(double delayMs) {
     dispatch_async(_assQueue, ^{
         if ([self->_fontFamily isEqualToString:copied]) return;
         self->_fontFamily = copied;
+        self->_styleRerenderPending = YES;
         AssApi &A = assApi();
         if (self->_renderer) {
             A.set_fonts(self->_renderer, NULL, copied.UTF8String,
@@ -1222,6 +1248,8 @@ static inline uint8_t SPPremultiply(uint8_t color, uint8_t alpha) {
     int _texHeight;
     int _frameWidth;
     int _frameHeight;
+    double _scale;
+    BOOL _logNextScaleCanvas;
     std::vector<SPBitmapSubtitleCue> _cues;
 }
 
@@ -1231,6 +1259,8 @@ static inline uint8_t SPPremultiply(uint8_t color, uint8_t alpha) {
         _device = device;
         _texWidth = _texHeight = 0;
         _frameWidth = _frameHeight = 0;
+        _scale = 1.0;
+        _logNextScaleCanvas = NO;
     }
     return self;
 }
@@ -1314,26 +1344,94 @@ static inline uint8_t SPPremultiply(uint8_t color, uint8_t alpha) {
         }
         if (!_texture) return nil;
 
-        std::vector<uint8_t> clear((size_t)w * (size_t)h * 4, 0);
-        [_texture replaceRegion:MTLRegionMake2D(0, 0, w, h)
-                    mipmapLevel:0
-                      withBytes:clear.data()
-                    bytesPerRow:(NSUInteger)w * 4];
+        std::vector<uint8_t> canvas((size_t)w * (size_t)h * 4, 0);
+        const double scale = MAX(0.25, MIN(_scale > 0 ? _scale : 1.0, 3.0));
+        int drawnMinX = INT_MAX, drawnMinY = INT_MAX, drawnMaxX = 0, drawnMaxY = 0;
+
+        // Scale each cue around the bottom-center of its bounding box so the
+        // subtitle baseline stays planted while larger sizes grow upward.
+        double minX = DBL_MAX, minY = DBL_MAX, maxX = -DBL_MAX, maxY = -DBL_MAX;
+        for (const SPCopiedBitmapRect &rect : active->rects) {
+            minX = std::min(minX, (double)rect.x);
+            minY = std::min(minY, (double)rect.y);
+            maxX = std::max(maxX, (double)(rect.x + rect.width));
+            maxY = std::max(maxY, (double)(rect.y + rect.height));
+        }
+        const double cx = (minX + maxX) / 2.0;
+        const double anchorY = maxY; // bottom of the authored cue
+
+        auto sampleBGRA = [](const SPCopiedBitmapRect &r, int sx, int sy) {
+            sx = std::max(0, std::min(r.width - 1, sx));
+            sy = std::max(0, std::min(r.height - 1, sy));
+            const uint8_t *p = r.bgra.data() +
+                ((size_t)sy * (size_t)r.width + (size_t)sx) * 4;
+            return p;
+        };
 
         for (const SPCopiedBitmapRect &rect : active->rects) {
-            const int x0 = std::max(0, rect.x);
-            const int y0 = std::max(0, rect.y);
-            const int x1 = std::min(w, rect.x + rect.width);
-            const int y1 = std::min(h, rect.y + rect.height);
-            if (x1 <= x0 || y1 <= y0) continue;
-            const size_t offset = ((size_t)(y0 - rect.y) * (size_t)rect.width +
-                                   (size_t)(x0 - rect.x)) * 4;
-            [_texture replaceRegion:MTLRegionMake2D(x0, y0, x1 - x0, y1 - y0)
-                        mipmapLevel:0
-                          withBytes:rect.bgra.data() + offset
-                        bytesPerRow:(NSUInteger)rect.width * 4];
+            const double dx0 = cx + ((double)rect.x - cx) * scale;
+            const double dy0 = anchorY + ((double)rect.y - anchorY) * scale;
+            const double dx1 = cx + ((double)(rect.x + rect.width) - cx) * scale;
+            const double dy1 = anchorY + ((double)(rect.y + rect.height) - anchorY) * scale;
+            const int outX0 = std::max(0, (int)floor(dx0));
+            const int outY0 = std::max(0, (int)floor(dy0));
+            const int outX1 = std::min(w, (int)ceil(dx1));
+            const int outY1 = std::min(h, (int)ceil(dy1));
+            if (outX1 <= outX0 || outY1 <= outY0) continue;
+            drawnMinX = std::min(drawnMinX, outX0);
+            drawnMinY = std::min(drawnMinY, outY0);
+            drawnMaxX = std::max(drawnMaxX, outX1);
+            drawnMaxY = std::max(drawnMaxY, outY1);
+
+            // Bilinear resampling: nearest-neighbour visibly pixelates PGS
+            // glyphs when enlarged, so interpolate the four source texels.
+            for (int y = outY0; y < outY1; ++y) {
+                const double frameY = anchorY + ((double)y + 0.5 - anchorY) / scale;
+                const double srcYF = frameY - (double)rect.y;
+                const int sy0 = (int)floor(srcYF);
+                const int sy1 = sy0 + 1;
+                const double fy = srcYF - (double)sy0;
+                for (int x = outX0; x < outX1; ++x) {
+                    const double frameX = cx + ((double)x + 0.5 - cx) / scale;
+                    const double srcXF = frameX - (double)rect.x;
+                    const int sx0 = (int)floor(srcXF);
+                    const int sx1 = sx0 + 1;
+                    const double fx = srcXF - (double)sx0;
+                    const uint8_t *p00 = sampleBGRA(rect, sx0, sy0);
+                    const uint8_t *p10 = sampleBGRA(rect, sx1, sy0);
+                    const uint8_t *p01 = sampleBGRA(rect, sx0, sy1);
+                    const uint8_t *p11 = sampleBGRA(rect, sx1, sy1);
+                    uint8_t *dst = canvas.data() +
+                        ((size_t)y * (size_t)w + (size_t)x) * 4;
+                    for (int c = 0; c < 4; ++c) {
+                        double top = p00[c] * (1.0 - fx) + p10[c] * fx;
+                        double bot = p01[c] * (1.0 - fx) + p11[c] * fx;
+                        dst[c] = (uint8_t)std::lround(top * (1.0 - fy) + bot * fy);
+                    }
+                }
+            }
+        }
+        [_texture replaceRegion:MTLRegionMake2D(0, 0, w, h)
+                    mipmapLevel:0
+                      withBytes:canvas.data()
+                    bytesPerRow:(NSUInteger)w * 4];
+        if (_logNextScaleCanvas) {
+            _logNextScaleCanvas = NO;
+            if (spDebug() && drawnMinX < drawnMaxX) {
+                NSLog(@"[BitmapSub] 缩放后 bbox=%dx%d scale=%.2f 帧=%dx%d",
+                      drawnMaxX - drawnMinX, drawnMaxY - drawnMinY,
+                      scale, w, h);
+            }
         }
         return _texture;
+    }
+}
+
+- (void)setScale:(double)scale {
+    @synchronized (self) {
+        double next = MAX(0.25, MIN(scale > 0 ? scale : 1.0, 3.0));
+        if (fabs(next - _scale) > 0.001) _logNextScaleCanvas = YES;
+        _scale = next;
     }
 }
 

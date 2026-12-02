@@ -606,6 +606,7 @@ static bool spFlacNativeMd5Wanted(const AVCodecParameters *par, spresil::FlacStr
     std::atomic<bool> _subtitleIsBitmap;
     std::atomic<bool> _subtitleFontCustomizable;
     NSString *_subtitleFontFamily;
+    double _subtitleFontPointSize;
     BOOL _subtitleIsSRT;
     BOOL _subtitleIsMovText;
     BOOL _subtitleIsVTT;
@@ -1301,6 +1302,7 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
         _subtitleScale = 1.0;
         _subtitleVerticalOffset = 0.0;
         _subtitleFontFamily = @"PingFang SC";
+        _subtitleFontPointSize = 48.0;
         _subtitleActive = NO;
         _subtitleIsBitmap.store(false);
         _subtitleFontCustomizable.store(false);
@@ -1453,6 +1455,7 @@ static BOOL spProbeStreamEmitsBFrames(NSString *path) {
         _subtitleRenderer = [[SPSubtitleRenderer alloc] initWithDevice:_renderer.device
                                                                   logId:_spLogId];
         [_subtitleRenderer setFontFamily:_subtitleFontFamily];
+        [_subtitleRenderer setFontPointSize:_subtitleFontPointSize];
 
         __weak SPPlayerCore *weakSelf = self;
         _subtitleRenderer.publishCallback = ^{
@@ -5483,16 +5486,30 @@ static void spAudioRecoveryTrial(const SPAudioRecoveryRequest &req, const std::a
 
 - (double)subtitleVerticalOffset { return _subtitleVerticalOffset; }
 
-- (void)setSubtitleFontFamily:(NSString *)family {
+- (void)setSubtitleFontFamily:(NSString *)family pointSize:(double)pointSize {
     NSString *trimmed = [family stringByTrimmingCharactersInSet:
                          [NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    if (trimmed.length == 0 || [trimmed isEqualToString:_subtitleFontFamily]) return;
+    if (trimmed.length == 0) return;
+    const double size = MAX(12.0, MIN(pointSize > 0 ? pointSize : 48.0, 144.0));
+    const BOOL familyChanged = ![trimmed isEqualToString:_subtitleFontFamily];
+    const BOOL sizeChanged = fabs(size - _subtitleFontPointSize) > 0.01;
+    if (!familyChanged && !sizeChanged) return;
+
     _subtitleFontFamily = [trimmed copy];
-    [_subtitleRenderer setFontFamily:_subtitleFontFamily];
-    if (spDebug()) SPLOG(@"[Track] 字幕字体=%@", _subtitleFontFamily);
+    _subtitleFontPointSize = size;
+    if (familyChanged) [_subtitleRenderer setFontFamily:_subtitleFontFamily];
+    if (sizeChanged) [_subtitleRenderer setFontPointSize:size];
+    [self refreshSubtitleDisplay];
+    if (spDebug()) SPLOG(@"[Track] 字幕字体=%@ %.0fpt", _subtitleFontFamily,
+                         _subtitleFontPointSize);
+}
+
+- (void)setSubtitleFontFamily:(NSString *)family {
+    [self setSubtitleFontFamily:family pointSize:48.0];
 }
 
 - (NSString *)subtitleFontFamily { return _subtitleFontFamily ?: @"PingFang SC"; }
+- (double)subtitleFontPointSize { return _subtitleFontPointSize > 0 ? _subtitleFontPointSize : 48.0; }
 - (BOOL)subtitleFontCustomizable { return _subtitleFontCustomizable.load(); }
 
 #pragma mark - Generated subtitles
@@ -8119,23 +8136,40 @@ static void spApplyDecodeQoS() {
             if (px.width <= 0 || px.height <= 0) return;
             _lastViewportPx = px;
         }
+        // Bitmap cues are rendered into a full-frame transparent texture.
+        // Scale each cue inside that texture so glyphs grow in place, then keep
+        // the compositor rect full-frame to preserve the authored cue position.
+        CGFloat scale = MAX(0.25, MIN((CGFloat)_subtitleScale, 3.0));
+        [_bitmapSubtitleRenderer setScale:scale];
+
         id<MTLTexture> subTex = [_bitmapSubtitleRenderer textureForTime:ptsUs];
         if (subTex) {
             _renderer.subtitleTexture = subTex;
-            // Bitmap cue coordinates are native frame pixels. Stretch the
-            // full-frame texture to the viewport, then scale around the center
-            // so the subtitle size menu affects bitmap tracks too.
-            // ponytail: scales cue positions with the glyphs; per-rect scaling
-            // only if authored bitmap spacing must be preserved.
-            CGFloat scale = MAX(0.25, MIN((CGFloat)_subtitleScale, 3.0));
-            CGFloat w = _lastViewportPx.width * scale;
-            CGFloat h = _lastViewportPx.height * scale;
-            // ponytail: shift the whole composited frame; the shader discards
-            // out-of-viewport pixels, so authored cue positions stay intact.
-            CGFloat dy = (CGFloat)_subtitleVerticalOffset * _lastViewportPx.height;
-            _renderer.subtitleRect = CGRectMake((_lastViewportPx.width - w) / 2.0,
-                                                (_lastViewportPx.height - h) / 2.0 - dy,
-                                                w, h);
+            // Match the video's aspect-preserving "cover" transform. The PGS
+            // texture is the full video frame; stretching it to the raw viewport
+            // distorts glyphs whenever the viewport and frame ratios differ.
+            // Apply the same sx/sy the vertex shader uses for aspectMode 4
+            // (cover) so subtitle pixels align with video pixels.
+            CGFloat vw = _lastViewportPx.width;
+            CGFloat vh = _lastViewportPx.height;
+            CGFloat aspectV = (_videoWidth > 0 && _videoHeight > 0)
+                ? (CGFloat)_videoWidth * (_videoSar > 0 ? (CGFloat)_videoSar : 1.0)
+                  / (CGFloat)_videoHeight : vw / vh;
+            CGFloat aspectP = (vw > 0 && vh > 0) ? vw / vh : aspectV;
+            CGFloat sx = 1.0, sy = 1.0;
+            if (aspectV > aspectP) sx = aspectV / aspectP;
+            else sy = aspectP / aspectV;
+            CGFloat drawW = vw * sx, drawH = vh * sy;
+            CGFloat originX = (vw - drawW) / 2.0;
+            CGFloat originY = (vh - drawH) / 2.0;
+            // Bitmap scale grows around each cue; viewport offset shifts up.
+            CGFloat dy = (CGFloat)_subtitleVerticalOffset * vh;
+            _renderer.subtitleRect = CGRectMake(originX, originY - dy, drawW, drawH);
+            if (spDebug() && spAutomation()) {
+                NSLog(@"[Subtitle] 位图合成矩形=%.0fx%.0f @%.0f,%.0f aspectV=%.3f aspectP=%.3f scale=%.2f",
+                      drawW, drawH, originX, originY, aspectV, aspectP,
+                      MAX(0.25, MIN((CGFloat)_subtitleScale, 3.0)));
+            }
         } else if (_renderer.subtitleTexture) {
             _renderer.subtitleTexture = nil;
         }
@@ -8154,11 +8188,28 @@ static void spApplyDecodeQoS() {
     if (subTex) {
         _renderer.subtitleTexture = subTex;
         CGPoint o = _subtitleRenderer.textureOrigin;
-        // ponytail: shift the composited bbox instead of re-rendering through
-        // libass margins; this also respects authored ASS/top-anchored cues.
+        // Scale the composited texture around its bottom-center so authored
+        // inline \fs tags (which libass font_scale cannot override) still
+        // resize on screen. Bottom-center keeps bottom-anchored cues planted
+        // and lets larger sizes grow upward instead of off-screen.
+        // The font panel point size is relative to the 48 pt baseline and
+        // multiplies the subtitle-size menu factor, matching libass's former
+        // combined scale so both controls keep affecting on-screen size.
+        CGFloat pointScale = _subtitleFontPointSize > 0
+            ? (CGFloat)(_subtitleFontPointSize / 48.0) : 1.0;
+        CGFloat scale = MAX(0.25, MIN((CGFloat)_subtitleScale * pointScale, 9.0));
+        CGFloat w = (CGFloat)subTex.width * scale;
+        CGFloat h = (CGFloat)subTex.height * scale;
+        CGFloat cx = o.x + (CGFloat)subTex.width / 2.0;
+        CGFloat bottom = o.y + (CGFloat)subTex.height;
         // Viewport y grows downward, so a positive offset moves subtitles up.
         CGFloat dy = (CGFloat)_subtitleVerticalOffset * _lastViewportPx.height;
-        _renderer.subtitleRect = CGRectMake(o.x, o.y - dy, subTex.width, subTex.height);
+        _renderer.subtitleRect = CGRectMake(cx - w / 2.0, bottom - h - dy, w, h);
+        if (spDebug() && spAutomation()) {
+            NSLog(@"[Subtitle] 文本合成矩形=%.0fx%.0f scale=%.2f tex=%lux%lu",
+                  w, h, scale, (unsigned long)subTex.width,
+                  (unsigned long)subTex.height);
+        }
     } else if (_renderer.subtitleTexture) {
         _renderer.subtitleTexture = nil;
     }

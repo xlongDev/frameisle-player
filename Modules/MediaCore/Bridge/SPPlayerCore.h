@@ -212,11 +212,14 @@ NS_SWIFT_UI_ACTOR
 // 1.0 is the authored size, clamped to 0.25...3.0.
 - (void)setSubtitleScale:(double)scale;
 @property (nonatomic, readonly) double subtitleScale;
-// Font family overrides the font family of text subtitles, including authored
-// ASS; all other authored styling is preserved. Bitmap tracks keep their own
-// appearance.
-- (void)setSubtitleFontFamily:(NSString *)family;
+// Font family and point size override text subtitles, including authored ASS;
+// all other authored styling is preserved. Bitmap tracks keep their own
+// appearance. The point size is relative to the 48 pt baseline and combines
+// with subtitleScale.
+- (void)setSubtitleFontFamily:(NSString *)family pointSize:(double)pointSize;
+- (void)setSubtitleFontFamily:(NSString *)family; // uses the 48 pt baseline
 @property (nonatomic, readonly, copy) NSString *subtitleFontFamily;
+@property (nonatomic, readonly) double subtitleFontPointSize;
 @property (nonatomic, readonly) BOOL subtitleFontCustomizable;
 // Vertical offset as a fraction of frame height; positive moves subtitles up.
 // Clamped to -0.1...0.1 and applies to text and bitmap tracks.

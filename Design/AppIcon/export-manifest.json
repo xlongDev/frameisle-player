@@ -1,68 +1,69 @@
 {
   "schemaVersion": 1,
   "source": {
-    "file": "Frameisle-StaticMaster-1024.png",
-    "sha256": "89aae6b6a542546026214579414a47182e6221b4dded59e11b515f1ec2de4cf6",
+    "file": "Frameisle-DisplayRounded-1024.png",
+    "sha256": "6208d5cf4de23af4bd8afee95d23544ac21c548bb04750b22924cfaf302e5739",
     "width": 1024,
     "height": 1024,
-    "mode": "RGB",
+    "mode": "RGBA",
     "colorSpace": "sRGB IEC61966-2.1"
   },
   "export": {
-    "alpha": false,
+    "alpha": true,
+    "shape": "baked-rounded",
     "colorSpace": "sRGB IEC61966-2.1",
-    "resampling": "Pillow LANCZOS; every size is rendered directly from the 1024 px master",
+    "resampling": "Pillow LANCZOS on premultiplied RGBA; every size is rendered directly from the 1024 px master",
     "pillowVersion": "12.3.0"
   },
   "files": [
     {
       "file": "AppIcon-16.png",
-      "sha256": "2d239e2a582ead5af2bd69478d55a4e22a9cc5f89342031976e3793511e95335",
+      "sha256": "1a3f3ccf67b4873024102f8ddabca5b0a6d2ade3b9495761a749ab8a52eff9f5",
       "width": 16,
       "height": 16,
-      "mode": "RGB"
+      "mode": "RGBA"
     },
     {
       "file": "AppIcon-32.png",
-      "sha256": "64629e87c5d8fa8af8b55e55c1792879a1f3c013246ee5bf6d9f07147a084365",
+      "sha256": "b4cf59cee5d2bc1b8a1371124a49f076a733d0c5e946f70c43f46f46421c25cd",
       "width": 32,
       "height": 32,
-      "mode": "RGB"
+      "mode": "RGBA"
     },
     {
       "file": "AppIcon-64.png",
-      "sha256": "a320f478d545c07c5d764f16605307659e0e95beac83fb16e7579ef701d6c60f",
+      "sha256": "265b38b720921a16530c9e3c33d980dabb5cf1a3fe46de1e1e7c21d8aa91061a",
       "width": 64,
       "height": 64,
-      "mode": "RGB"
+      "mode": "RGBA"
     },
     {
       "file": "AppIcon-128.png",
-      "sha256": "32b58fb281307496336ace145807c55e9b9759990939befc76fe4599edbb13fa",
+      "sha256": "8f37dcdbdb499360b30c344e58a3974c1291a8332077b923a20e28b55cb36851",
       "width": 128,
       "height": 128,
-      "mode": "RGB"
+      "mode": "RGBA"
     },
     {
       "file": "AppIcon-256.png",
-      "sha256": "c54e831c609f64dc5a398fcd206067f888a780b7bd3fa422ed7a6f2b5e807c25",
+      "sha256": "e3686a04dc5b260499471dbae87d5d57d92c747a84200d9d655e6b1a3f8317a3",
       "width": 256,
       "height": 256,
-      "mode": "RGB"
+      "mode": "RGBA"
     },
     {
       "file": "AppIcon-512.png",
-      "sha256": "84412c7d344b3e6efc9c75e8c550de086f1ad6dcb0331e5308dfbfe6b275e432",
+      "sha256": "431302ba3b7eea19a4e083ff2ebc866fe2e8a634ae2bf182659eeeafed629604",
       "width": 512,
       "height": 512,
-      "mode": "RGB"
+      "mode": "RGBA"
     },
     {
       "file": "AppIcon-1024.png",
-      "sha256": "89aae6b6a542546026214579414a47182e6221b4dded59e11b515f1ec2de4cf6",
+      "sha256": "02f65970d3fff1f3ec387787c9782932ddddef06d0320647f6fe061c95ab7571",
       "width": 1024,
       "height": 1024,
-      "mode": "RGB"
+      "mode": "RGBA"
     }
   ]
 }

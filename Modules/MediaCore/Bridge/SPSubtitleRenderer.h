@@ -24,6 +24,7 @@
 
 - (void)setFontScale:(double)scale;
 - (void)setFontFamily:(NSString *)family;
+- (void)setFontPointSize:(double)pointSize;
 
 @property (nonatomic, readonly) BOOL hasSubtitles;
 
@@ -55,6 +56,7 @@ typedef struct {
                     ptsUs:(int64_t)ptsUs
                 durationUs:(int64_t)durationUs;
 - (id<MTLTexture>)textureForTime:(int64_t)us;
+- (void)setScale:(double)scale;
 - (void)reset;
 @property (nonatomic, readonly) BOOL hasSubtitles;
 @end

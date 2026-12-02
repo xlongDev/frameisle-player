@@ -38,6 +38,8 @@ __pycache__/
 
 # System and temporary files.
 .DS_Store
+# The DMG Finder layout is intentional distribution source data.
+!Design/Dmg/.DS_Store
 .claude/
 .wrangler/
 *.log

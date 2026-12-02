@@ -88,14 +88,18 @@ def png_properties(path: Path) -> tuple[int, int, int, int, bool]:
     return width, height, bit_depth, color_type, has_srgb
 
 
-def validate_png(path: Path, size: int) -> None:
+def validate_png(path: Path, size: int, *, mode: str = "RGBA") -> None:
     if not path.is_file():
         fail(f"missing PNG: {path}")
     width, height, bit_depth, color_type, has_srgb = png_properties(path)
+    expected_color_type = 2 if mode == "RGB" else 6
     if (width, height) != (size, size):
         fail(f"wrong dimensions for {path}: {width}x{height}")
-    if bit_depth != 8 or color_type != 2:
-        fail(f"{path} must be 8-bit opaque RGB; PNG color type is {color_type}")
+    if bit_depth != 8 or color_type != expected_color_type:
+        fail(
+            f"{path} must be 8-bit {mode}; PNG bit depth is {bit_depth}, "
+            f"color type is {color_type}"
+        )
     if not has_srgb:
         fail(f"missing sRGB declaration: {path}")
 
@@ -131,21 +135,25 @@ def validate_manifest() -> None:
     manifest = json.loads((ROOT / "export-manifest.json").read_text(encoding="utf-8"))
     if manifest.get("schemaVersion") != 1:
         fail("unsupported export-manifest.json schema")
-    master = ROOT / "Frameisle-StaticMaster-1024.png"
-    validate_png(master, 1024)
+    master = ROOT / "Frameisle-DisplayRounded-1024.png"
+    validate_png(master, 1024, mode="RGBA")
     source = manifest.get("source", {})
     if source.get("file") != master.name or source.get("sha256") != sha256(master):
-        fail("static master does not match export-manifest.json")
+        fail("baked-rounded master does not match export-manifest.json")
     if (
         source.get("width") != 1024
         or source.get("height") != 1024
-        or source.get("mode") != "RGB"
+        or source.get("mode") != "RGBA"
         or source.get("colorSpace") != "sRGB IEC61966-2.1"
     ):
-        fail("static master metadata is invalid in export-manifest.json")
+        fail("baked-rounded master metadata is invalid in export-manifest.json")
     export = manifest.get("export", {})
-    if export.get("alpha") is not False or export.get("colorSpace") != "sRGB IEC61966-2.1":
-        fail("production export must remain opaque sRGB")
+    if (
+        export.get("alpha") is not True
+        or export.get("shape") != "baked-rounded"
+        or export.get("colorSpace") != "sRGB IEC61966-2.1"
+    ):
+        fail("production export must be baked-rounded RGBA sRGB")
 
     records = manifest.get("files")
     if not isinstance(records, list):
@@ -169,13 +177,13 @@ def validate_manifest() -> None:
     for size in SIZES:
         filename = f"AppIcon-{size}.png"
         path = appiconset / filename
-        validate_png(path, size)
+        validate_png(path, size, mode="RGBA")
         record = by_name[filename]
         if record.get("sha256") != sha256(path):
             fail(f"hash mismatch in export-manifest.json: {filename}")
         if record.get("width") != size or record.get("height") != size:
             fail(f"dimension mismatch in export-manifest.json: {filename}")
-        if record.get("mode") != "RGB":
+        if record.get("mode") != "RGBA":
             fail(f"mode mismatch in export-manifest.json: {filename}")
 
 

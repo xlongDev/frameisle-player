@@ -78,22 +78,51 @@ OUTPUT_DIR="$(cd "$OUTPUT_DIR" && pwd -P)"
 [ ! -e "$OUTPUT_DIR/Frameisle-$VERSION.zip" ] || \
   die "release already exists: $OUTPUT_DIR/Frameisle-$VERSION.zip"
 
-STAGE="$(mktemp -d "${TMPDIR:-/tmp}/frameisle-unsigned.XXXXXX")"
-cleanup() { rm -rf "$STAGE"; }
+DMG_BACKGROUND="$ROOT/Design/Dmg/dmg-background.png"
+DMG_DS_STORE="$ROOT/Design/Dmg/.DS_Store"
+VOLUME_ICON_ICNS="$ROOT/Design/Dmg/Frameisle-VolumeIcon.icns"
+[ -f "$DMG_BACKGROUND" ] || die "DMG background is missing: $DMG_BACKGROUND"
+[ -f "$DMG_DS_STORE" ] || die "DMG Finder layout is missing: $DMG_DS_STORE"
+[ -f "$VOLUME_ICON_ICNS" ] || die "DMG volume icon is missing: $VOLUME_ICON_ICNS"
+SETFILE="$(xcrun -f SetFile 2>/dev/null || true)"
+[ -n "$SETFILE" ] && [ -x "$SETFILE" ] || die "SetFile is required to mark the DMG volume icon"
+
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/frameisle-unsigned.XXXXXX")"
+STAGE="$WORK/stage"
+mkdir -p "$STAGE"
+cleanup() { rm -rf "$WORK"; }
 trap cleanup EXIT
 
-echo "==> Staging app and Applications shortcut"
+echo "==> Staging app, Applications shortcut, and DMG artwork"
 ditto --norsrc --noextattr --noqtn "$APP" "$STAGE/Frameisle.app"
 ln -s /Applications "$STAGE/Applications"
 
-echo "==> Creating unsigned compressed disk image"
+# The committed DS_Store alias expects this exact hidden filename at the
+# volume root. Keeping it unique also avoids Finder's stale background cache
+# when the volume name is reused.
+cp "$DMG_BACKGROUND" "$STAGE/.frameisle-background.png"
+cp "$VOLUME_ICON_ICNS" "$STAGE/.VolumeIcon.icns"
+cp "$DMG_DS_STORE" "$STAGE/.DS_Store"
+
+echo "==> Creating styled unsigned disk image"
+RW_DMG="$WORK/frameisle-rw.dmg"
+MOUNT="$WORK/mount"
+mkdir -p "$MOUNT"
 hdiutil create \
   -quiet \
   -fs HFS+ \
-  -format UDZO \
-  -volname Frameisle \
+  -format UDRW \
+  -volname "Frameisle" \
   -srcfolder "$STAGE" \
-  "$OUTPUT_DIR/Frameisle-$VERSION.dmg"
+  "$RW_DMG"
+hdiutil attach -quiet -nobrowse -noautoopen -mountpoint "$MOUNT" "$RW_DMG"
+"$SETFILE" -a C "$MOUNT"
+
+hdiutil detach -quiet "$MOUNT"
+hdiutil convert -quiet "$RW_DMG" \
+  -format UDZO \
+  -imagekey zlib-level=9 \
+  -o "$OUTPUT_DIR/Frameisle-$VERSION.dmg"
 
 echo "==> Creating unsigned ZIP"
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUTPUT_DIR/Frameisle-$VERSION.zip"

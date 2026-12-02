@@ -350,7 +350,8 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
         let t0 = CFAbsoluteTimeGetCurrent()
         let c = SPPlayerCore(view: playerView)
         c.delegate = self
-        c.setSubtitleFontFamily(SPSubtitleFontSettings.family)
+        c.setSubtitleFontFamily(SPSubtitleFontSettings.family,
+                                pointSize: SPSubtitleFontSettings.pointSize)
         c.setSubtitleVerticalOffset(SPSubtitlePositionSettings.offset)
 
         core = c
@@ -2927,8 +2928,8 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
             core?.selectAudioTrack(at: index)
         case .setSubtitleScale(let scale):
             core?.setSubtitleScale(scale)
-        case .setSubtitleFont(let family):
-            core?.setSubtitleFontFamily(family)
+        case .setSubtitleFont(let family, let pointSize):
+            core?.setSubtitleFontFamily(family, pointSize: pointSize)
         case .setSubtitlePosition(let steps):
             core?.setSubtitleVerticalOffset(Double(steps) * SPSubtitlePositionSettings.stepFraction)
         case .setFrameInterpolation(let enabled):
@@ -3474,13 +3475,20 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
     }
 
     @objc func subtitleFontAction(_ sender: Any?) {
-        let current = NSFont(name: SPSubtitleFontSettings.family, size: 12)
-            ?? NSFont.systemFont(ofSize: 12)
+        let current = NSFont(name: SPSubtitleFontSettings.family,
+                             size: SPSubtitleFontSettings.pointSize)
+            ?? NSFont.systemFont(ofSize: SPSubtitleFontSettings.pointSize)
         NSFontManager.shared.target = self
         let panel = NSFontPanel.shared
         panel.setPanelFont(current, isMultiple: false)
-        placeFontPanelNearMenu()
         panel.orderFront(self)
+        // NSFontPanel restores its autosaved frame during the first orderFront,
+        // which would override a position set beforehand. Reapply once the
+        // panel is visible and again on the next turn to beat late restoration.
+        placeFontPanelNearMenu()
+        DispatchQueue.main.async { [weak self] in
+            self?.placeFontPanelNearMenu()
+        }
     }
 
     private func placeFontPanelNearMenu() {
@@ -3505,12 +3513,17 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
 
     @objc func changeFont(_ sender: Any?) {
         guard let manager = sender as? NSFontManager else { return }
-        let current = NSFont(name: SPSubtitleFontSettings.family, size: 12)
-            ?? NSFont.systemFont(ofSize: 12)
+        let current = NSFont(name: SPSubtitleFontSettings.family,
+                             size: SPSubtitleFontSettings.pointSize)
+            ?? NSFont.systemFont(ofSize: SPSubtitleFontSettings.pointSize)
         let converted = manager.convert(current)
         guard let family = converted.familyName, !family.isEmpty else { return }
+        let pointSize = min(SPSubtitleFontSettings.pointSizeRange.upperBound,
+                            max(SPSubtitleFontSettings.pointSizeRange.lowerBound,
+                                converted.pointSize))
         SPSubtitleFontSettings.family = family
-        perform(.setSubtitleFont(family))
+        SPSubtitleFontSettings.pointSize = pointSize
+        perform(.setSubtitleFont(family, pointSize))
     }
 
     @objc func frameInterpolationAction(_ sender: NSMenuItem) {
@@ -3524,8 +3537,31 @@ final class PlayerViewController: NSViewController, SPPlayerCoreDelegate, NSMenu
     }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-        if menuItem.action == #selector(subtitleFontAction(_:)) {
-            return core?.subtitleFontCustomizable ?? true
+        // A subtitle adjustment only does something when a subtitle is actually
+        // selected. Burned-in ("hard") subtitles expose no track at all, so
+        // leaving these items enabled is misleading. Keep "Load Subtitle"
+        // available so the user can still supply an external file.
+        let subtitleAction = menuItem.action == #selector(subtitleScaleAction(_:)) ||
+            menuItem.action == #selector(subtitlePositionAction(_:)) ||
+            menuItem.action == #selector(subtitleFontAction(_:))
+        if subtitleAction {
+            let hasExternal = activeExternalSubtitleURL != nil ||
+                (core?.subtitleFontCustomizable ?? false)
+            let hasEmbeddedSelected = (core?.currentSubtitleTrackIndex ?? -1) >= 0
+            let usable = hasExternal || hasEmbeddedSelected
+            if !usable {
+                menuItem.toolTip = L("subtitle.menu.noTrack")
+            } else {
+                menuItem.toolTip = nil
+            }
+            if menuItem.action == #selector(subtitleFontAction(_:)) {
+                // An explicit or auto-loaded external subtitle is always a text
+                // track. Trust that fact even if the core flag was briefly reset
+                // by a surrounding track switch while the load was in flight.
+                if hasExternal { return true }
+                return core?.subtitleFontCustomizable ?? true
+            }
+            return usable
         }
         if menuItem.action == #selector(frameInterpolationAction(_:)) {
             return hasVideoSession
@@ -4329,11 +4365,13 @@ extension PlayerViewController: NSMenuDelegate {
         case "sp.subtitleScale":
             let cur = core?.subtitleScale ?? 1.0
             for item in menu.items {
+                item.target = self
                 item.state = abs(Double(item.tag) / 100.0 - cur) < 0.01 ? .on : .off
             }
         case "sp.subtitlePosition":
             let cur = SPSubtitlePositionSettings.steps
             for item in menu.items {
+                item.target = self
                 item.state = item.tag == cur ? .on : .off
             }
         case "sp.recentPlays":

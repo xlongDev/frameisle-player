@@ -238,6 +238,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
             SPSoftwareUpdater.startIfConfigured()
         }
+        if ProcessInfo.processInfo.environment["SP_SUBSCALE_MENUTEST"] != nil {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                func findItem(_ action: Selector, in menu: NSMenu?) -> NSMenuItem? {
+                    guard let menu else { return nil }
+                    for item in menu.items {
+                        if item.action == action { return item }
+                        if let found = findItem(action, in: item.submenu) { return found }
+                    }
+                    return nil
+                }
+                let vc = MenuRouter.activePlayerVC()
+                for (label, sel) in [
+                    ("大小", #selector(PlayerViewController.subtitleScaleAction(_:))),
+                    ("位置", #selector(PlayerViewController.subtitlePositionAction(_:))),
+                    ("字体", #selector(PlayerViewController.subtitleFontAction(_:))),
+                ] {
+                    if let item = findItem(sel, in: NSApp.mainMenu), let vc {
+                        let enabled = vc.validateMenuItem(item)
+                        NSLog("[SubScaleMenuTest] %@菜单可用=%d", label, enabled ? 1 : 0)
+                    }
+                }
+                guard let menu = MenuRouter.findMenu(identifier: "sp.subtitleScale",
+                                                     in: NSApp.mainMenu),
+                      let item = menu.items.first(where: { $0.tag == 200 }),
+                      let action = item.action else {
+                    NSLog("[SubScaleMenuTest] 未找到 200% 菜单项")
+                    return
+                }
+                MenuRouter.activePlayerVC()?.menuNeedsUpdate(menu)
+                NSLog("[SubScaleMenuTest] action=%@ target=%@ enabled=%d",
+                      NSStringFromSelector(action),
+                      item.target.map { String(describing: type(of: $0)) } ?? "nil",
+                      item.isEnabled ? 1 : 0)
+                NSApp.sendAction(action, to: item.target, from: item)
+            }
+        }
 #endif
 #if SP_INTERNAL_BUILD && !SP_APP_STORE
         // Start internal responsiveness diagnostics after launch. The optional
