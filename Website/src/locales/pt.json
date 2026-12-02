@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Histórico de versões",
-    "intro": "Baixe a beta pública mais recente. O build é assinado ad hoc, mas não notarizado pela Apple; no primeiro acesso, clique com o botão direito e escolha «Abrir».",
+    "intro": "Baixe a beta pública mais recente. Os builds são assinados ad hoc, mas não notarizados pela Apple; após instalar, abra Ajustes do Sistema → Privacidade e Segurança → Segurança, clique em “Abrir assim mesmo” para o Frameisle e confirme com Touch ID ou sua senha.",
     "note": "Os builds públicos são distribuídos pelo GitHub Releases. As atualizações automáticas no app estão desativadas; verifique o GitHub Releases para novas versões.",
     "loading": "A carregar versões…",
     "error": "Ainda não há uma versão pública. Verifique o GitHub Releases.",

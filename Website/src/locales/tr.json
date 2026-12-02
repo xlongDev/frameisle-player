@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Sürüm geçmişi",
-    "intro": "En son herkese açık beta sürümünü indirin. Derleme ad-hoc imzalıdır ancak Apple tarafından noterleştirilmemiştir; ilk açılışta uygulamaya sağ tıklayıp «Aç»ı seçin.",
+    "intro": "En son herkese açık beta sürümünü indirin. Derlemeler ad-hoc imzalıdır ancak Apple tarafından noterleştirilmemiştir; kurulumdan sonra Sistem Ayarları → Gizlilik ve Güvenlik → Güvenlik bölümünü açın, Frameisle için «Yine de Aç» seçeneğine tıklayın ve Touch ID veya parolanızla onaylayın.",
     "note": "Herkese açık derlemeler GitHub Releases üzerinden dağıtılır. Uygulama içi otomatik güncellemeler kapalıdır; yeni sürümleri GitHub Releases’ten kontrol edin.",
     "loading": "Sürümler yükleniyor…",
     "error": "Henüz herkese açık bir sürüm yayınlanmadı. GitHub Releases’i kontrol edin.",

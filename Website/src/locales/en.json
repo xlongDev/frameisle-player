@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Release history",
-    "intro": "Download the latest public beta. Builds are ad-hoc signed but not notarized by Apple; on first launch, right-click the app and choose Open.",
+    "intro": "Download the latest public beta. Builds are ad-hoc signed but not notarized by Apple; after installing, open System Settings → Privacy & Security → Security, click “Open Anyway” for Frameisle, and confirm with Touch ID or your password.",
     "note": "Public builds are distributed through GitHub Releases. In-app automatic updates are disabled; check GitHub Releases for new versions.",
     "loading": "Loading releases…",
     "error": "No public release has been published yet. Check GitHub Releases for updates.",

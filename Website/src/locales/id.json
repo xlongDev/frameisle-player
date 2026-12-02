@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Riwayat versi",
-    "intro": "Unduh beta publik terbaru. Build ditandatangani ad-hoc tetapi belum dinotarisasi Apple; saat pertama membuka, klik kanan aplikasi dan pilih «Buka».",
+    "intro": "Unduh beta publik terbaru. Build ditandatangani ad-hoc tetapi belum dinotarisasi Apple; setelah memasang, buka Pengaturan Sistem → Privasi & Keamanan → Keamanan, klik “Tetap Buka” untuk Frameisle, lalu konfirmasi dengan Touch ID atau kata sandi Anda.",
     "note": "Build publik didistribusikan melalui GitHub Releases. Pembaruan otomatis di aplikasi dinonaktifkan; periksa GitHub Releases untuk versi baru.",
     "loading": "Memuat versi…",
     "error": "Belum ada rilis publik. Periksa GitHub Releases.",

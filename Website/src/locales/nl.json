@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Versiegeschiedenis",
-    "intro": "Download de nieuwste publieke bèta. De build is ad-hoc ondertekend maar niet door Apple genotariseerd; klik bij de eerste start met de rechtermuisknop en kies ‘Openen’.",
+    "intro": "Download de nieuwste publieke bèta. De builds zijn ad-hoc ondertekend maar niet door Apple genotariseerd; open na de installatie Systeeminstellingen → Privacy en beveiliging → Beveiliging, klik bij Frameisle op ‘Toch openen’ en bevestig met Touch ID of je wachtwoord.",
     "note": "Publieke builds worden via GitHub Releases verspreid. Automatische updates in de app zijn uitgeschakeld; kijk op GitHub Releases naar nieuwe versies.",
     "loading": "Versies laden…",
     "error": "Er is nog geen publieke versie uitgebracht. Bekijk GitHub Releases.",

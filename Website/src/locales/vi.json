@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Lịch sử phiên bản",
-    "intro": "Tải beta công khai mới nhất. Bản dựng được ký ad-hoc nhưng chưa được Apple chứng thực; khi mở lần đầu, nhấp chuột phải vào ứng dụng và chọn «Mở».",
+    "intro": "Tải beta công khai mới nhất. Bản dựng được ký ad-hoc nhưng chưa được Apple chứng thực; sau khi cài đặt, mở Cài đặt Hệ thống → Quyền riêng tư & Bảo mật → Bảo mật, nhấp vào «Vẫn mở» cho Frameisle và xác nhận bằng Touch ID hoặc mật khẩu của bạn.",
     "note": "Các bản dựng công khai được phân phối qua GitHub Releases. Tự động cập nhật trong ứng dụng hiện bị tắt; hãy kiểm tra GitHub Releases để xem phiên bản mới.",
     "loading": "Đang tải phiên bản…",
     "error": "Chưa có bản phát hành công khai. Hãy kiểm tra GitHub Releases.",

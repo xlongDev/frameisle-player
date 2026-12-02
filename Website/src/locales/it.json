@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Cronologia versioni",
-    "intro": "Scarica la beta pubblica più recente. La build è firmata ad hoc ma non notarizzata da Apple; al primo avvio fai clic destro sull’app e scegli «Apri».",
+    "intro": "Scarica la beta pubblica più recente. Le build sono firmate ad hoc ma non notarizzate da Apple; dopo l’installazione apri Impostazioni di Sistema → Privacy e sicurezza → Sicurezza, fai clic su «Apri comunque» per Frameisle e conferma con Touch ID o la tua password.",
     "note": "Le build pubbliche sono distribuite tramite GitHub Releases. Gli aggiornamenti automatici nell’app sono disattivati; controlla GitHub Releases per le nuove versioni.",
     "loading": "Caricamento versioni…",
     "error": "Non è ancora stata pubblicata alcuna versione pubblica. Controlla GitHub Releases.",

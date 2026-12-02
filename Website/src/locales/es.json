@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Historial de versiones",
-    "intro": "Descarga la beta pública más reciente. La compilación está firmada ad hoc pero no notarizada por Apple; al abrirla por primera vez, haz clic derecho y elige «Abrir».",
+    "intro": "Descarga la beta pública más reciente. Las compilaciones están firmadas ad hoc pero no notarizadas por Apple; tras instalar, abre Ajustes del Sistema → Privacidad y Seguridad → Seguridad, pulsa «Abrir de todos modos» en Frameisle y confirma con Touch ID o tu contraseña.",
     "note": "Las compilaciones públicas se distribuyen mediante GitHub Releases. Las actualizaciones automáticas están desactivadas; consulta GitHub Releases para ver las versiones nuevas.",
     "loading": "Cargando versiones…",
     "error": "Todavía no hay versiones públicas. Consulta GitHub Releases.",

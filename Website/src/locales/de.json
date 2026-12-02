@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Versionsverlauf",
-    "intro": "Lade die neueste öffentliche Beta. Der Build ist ad-hoc signiert, aber nicht von Apple notarisiert; klicke beim ersten Start mit der rechten Maustaste und wähle „Öffnen“.",
+    "intro": "Lade die neueste öffentliche Beta. Die Builds sind ad-hoc signiert, aber nicht von Apple notarisiert; öffne nach der Installation „Systemeinstellungen“ → „Datenschutz & Sicherheit“ → „Sicherheit“, klicke bei Frameisle auf „Trotzdem öffnen“ und bestätige mit Touch ID oder deinem Passwort.",
     "note": "Öffentliche Builds werden über GitHub Releases verteilt. Automatische Updates in der App sind deaktiviert; prüfe GitHub Releases auf neue Versionen.",
     "loading": "Versionen werden geladen…",
     "error": "Es ist noch keine öffentliche Version erschienen. Siehe GitHub Releases.",

@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Historia wersji",
-    "intro": "Pobierz najnowszą publiczną betę. Build jest podpisany ad hoc, ale nie notaryzowany przez Apple; przy pierwszym uruchomieniu kliknij prawym przyciskiem i wybierz «Otwórz».",
+    "intro": "Pobierz najnowszą publiczną betę. Buildy są podpisane ad hoc, ale nie notaryzowane przez Apple; po instalacji otwórz Ustawienia systemu → Prywatność i bezpieczeństwo → Bezpieczeństwo, kliknij „Otwórz mimo to” przy Frameisle i potwierdź Touch ID lub hasłem.",
     "note": "Publiczne buildy są dystrybuowane przez GitHub Releases. Automatyczne aktualizacje w aplikacji są wyłączone; nowe wersje sprawdzaj na GitHub Releases.",
     "loading": "Wczytywanie wersji…",
     "error": "Nie opublikowano jeszcze żadnej publicznej wersji. Sprawdź GitHub Releases.",

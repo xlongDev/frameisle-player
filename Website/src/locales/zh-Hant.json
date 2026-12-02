@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "版本記錄",
-    "intro": "下載最新的公開測試版。安裝包為 ad-hoc 簽名但未經 Apple 公證；首次開啟時請右鍵點擊 App 並選擇「開啟」。",
+    "intro": "下載最新的公開測試版。安裝包為 ad-hoc 簽名但未經 Apple 公證；安裝後請開啟「系統設定」→「隱私權與安全性」→「安全性」，點擊 Frameisle 的「仍要開啟」，再用觸控 ID 或密碼確認。",
     "note": "公開版本透過 GitHub Releases 散發。App 內自動更新目前停用，請至 GitHub Releases 查看新版本。",
     "loading": "正在取得版本資訊…",
     "error": "目前尚未發布公開版本，請至 GitHub Releases 查看。",

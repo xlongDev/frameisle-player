@@ -31,8 +31,11 @@ Scripts/package_unsigned_release.sh
 The script verifies the bundle identifier and version, then writes an unsigned
 DMG, ZIP, their SHA-256 files, and `release-info.json` under
 `.build/Unsigned/<version>-<build>/`. Release notes must say the build is not
-notarized and that macOS requires right-click → Open on first launch. Sparkle
-is inactive in these builds; updates are manual from GitHub Releases.
+notarized and that current macOS versions block the first launch: users must
+open System Settings → Privacy & Security → Security, choose “Open Anyway” for
+Frameisle, and authenticate with Touch ID or a password. Right-click → Open no
+longer bypasses Gatekeeper. Sparkle is inactive in these builds; updates are
+manual from GitHub Releases.
 
 CI also runs `Scripts/smoke_app_store_unsigned.sh`. It archives the exact
 `AppStore` configuration, including the `SP_APP_STORE` compilation condition,

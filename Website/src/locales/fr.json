@@ -220,7 +220,7 @@
   },
   "releases": {
     "title": "Historique des versions",
-    "intro": "Téléchargez la bêta publique la plus récente. Le build est signé ad hoc mais non notarié par Apple ; lors du premier lancement, faites un clic droit sur l’app et choisissez « Ouvrir ».",
+    "intro": "Téléchargez la bêta publique la plus récente. Les builds sont signés ad hoc mais non notariés par Apple ; après l’installation, ouvrez Réglages système → Confidentialité et sécurité → Sécurité, cliquez sur « Ouvrir quand même » pour Frameisle, puis confirmez avec Touch ID ou votre mot de passe.",
     "note": "Les versions publiques sont distribuées via GitHub Releases. Les mises à jour automatiques dans l’app sont désactivées ; consultez GitHub Releases pour les nouvelles versions.",
     "loading": "Chargement des versions…",
     "error": "Aucune version publique n’est encore disponible. Consultez GitHub Releases.",
